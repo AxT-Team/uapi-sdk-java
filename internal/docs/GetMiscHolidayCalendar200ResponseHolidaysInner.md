@@ -8,9 +8,9 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**date** | **String** | 事件日期（YYYY-MM-DD）。 |  [optional] |
+|**isWorkday** | **Boolean** | 仅 legal_workday_adjust 场景才会返回。 |  [optional] |
 |**name** | **String** | 事件名称。 |  [optional] |
 |**type** | [**TypeEnum**](#TypeEnum) | 事件类型。 |  [optional] |
-|**isWorkday** | **Boolean** | 仅 legal_workday_adjust 场景才会返回。 |  [optional] |
 
 
 

@@ -1,6 +1,6 @@
 # ConvertApi
 
-All URIs are relative to *https://uapis.cn/api/v1*
+All URIs are relative to *https://uapis.cn*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
@@ -28,7 +28,7 @@ import org.openapitools.client.api.ConvertApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     ConvertApi apiInstance = new ConvertApi(defaultClient);
     String time = "1698380645"; // String | 一个智能时间参数，可传入Unix时间戳（10位或13位）或标准日期字符串（如 '2023-10-27 10:30:00'），系统将自动识别并转换。
@@ -91,7 +91,7 @@ import org.openapitools.client.api.ConvertApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     ConvertApi apiInstance = new ConvertApi(defaultClient);
     PostConvertJsonRequest postConvertJsonRequest = new PostConvertJsonRequest(); // PostConvertJsonRequest | 这是一个JSON对象，里面必须包含一个名为 `content` 的字段。这个字段的值，就是你希望格式化的、原始的JSON字符串。

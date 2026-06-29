@@ -8,10 +8,10 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
+|**height** | **BigDecimal** |  |  [optional] |
 |**left** | **BigDecimal** |  |  [optional] |
 |**top** | **BigDecimal** |  |  [optional] |
 |**width** | **BigDecimal** |  |  [optional] |
-|**height** | **BigDecimal** |  |  [optional] |
 
 
 

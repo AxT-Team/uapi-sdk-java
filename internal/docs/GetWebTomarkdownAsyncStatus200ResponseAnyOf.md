@@ -7,12 +7,12 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**taskId** | **String** |  |  [optional] |
-|**status** | **String** |  |  [optional] |
-|**url** | **String** |  |  [optional] |
-|**progress** | **Integer** |  |  [optional] |
 |**createdAt** | **String** |  |  [optional] |
 |**message** | **String** |  |  [optional] |
+|**progress** | **Integer** |  |  [optional] |
+|**status** | **String** |  |  [optional] |
+|**taskId** | **String** |  |  [optional] |
+|**url** | **String** |  |  [optional] |
 
 
 

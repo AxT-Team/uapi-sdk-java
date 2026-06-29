@@ -7,8 +7,8 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**error** | **String** | 错误描述 |  [optional] |
 |**code** | [**CodeEnum**](#CodeEnum) | 错误码 |  [optional] |
+|**error** | **String** | 错误描述 |  [optional] |
 
 
 

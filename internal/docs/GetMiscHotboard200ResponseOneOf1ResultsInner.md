@@ -7,8 +7,8 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**title** | **String** |  |  [optional] |
 |**hotValue** | **String** |  |  [optional] |
+|**title** | **String** |  |  [optional] |
 |**url** | **String** |  |  [optional] |
 
 

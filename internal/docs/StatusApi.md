@@ -1,6 +1,6 @@
 # StatusApi
 
-All URIs are relative to *https://uapis.cn/api/v1*
+All URIs are relative to *https://uapis.cn*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
@@ -28,7 +28,7 @@ import org.openapitools.client.api.StatusApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     StatusApi apiInstance = new StatusApi(defaultClient);
     String authorization = "Bearer sk-xxx"; // String | Bearer类型的API密钥认证头。例如：`Bearer sk-xxx`
@@ -91,7 +91,7 @@ import org.openapitools.client.api.StatusApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     StatusApi apiInstance = new StatusApi(defaultClient);
     String path = "/api/v1/image/motou"; // String | （可选）如果你想查询某个特定的端点，请提供它的路径，例如 '/api/v1/image/motou'。如果留空，则返回所有端点的统计列表。

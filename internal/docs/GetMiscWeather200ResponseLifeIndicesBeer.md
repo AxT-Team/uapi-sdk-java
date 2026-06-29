@@ -8,9 +8,9 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**level** | **String** |  |  [optional] |
-|**brief** | **String** |  |  [optional] |
 |**advice** | **String** |  |  [optional] |
+|**brief** | **String** |  |  [optional] |
+|**level** | **String** |  |  [optional] |
 
 
 

@@ -8,9 +8,9 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**width** | **BigDecimal** | 视频宽度。 |  [optional] |
 |**height** | **BigDecimal** | 视频高度。 |  [optional] |
 |**rotate** | **BigDecimal** | 旋转角度。 |  [optional] |
+|**width** | **BigDecimal** | 视频宽度。 |  [optional] |
 
 
 

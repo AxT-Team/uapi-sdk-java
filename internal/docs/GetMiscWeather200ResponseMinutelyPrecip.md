@@ -8,9 +8,9 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
+|**data** | [**List&lt;GetMiscWeather200ResponseMinutelyPrecipDataInner&gt;**](GetMiscWeather200ResponseMinutelyPrecipDataInner.md) | 精确到2分钟的数据点 |  [optional] |
 |**summary** | **String** | 降水描述 |  [optional] |
 |**updateTime** | **String** | 更新时间 |  [optional] |
-|**data** | [**List&lt;GetMiscWeather200ResponseMinutelyPrecipDataInner&gt;**](GetMiscWeather200ResponseMinutelyPrecipDataInner.md) | 精确到2分钟的数据点 |  [optional] |
 
 
 

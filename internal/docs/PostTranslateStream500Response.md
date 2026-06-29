@@ -7,8 +7,8 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**error** | **String** | 错误描述 |  [optional] |
 |**code** | **String** |  |  [optional] |
+|**error** | **String** | 错误描述 |  [optional] |
 
 
 

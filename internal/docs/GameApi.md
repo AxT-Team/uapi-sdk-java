@@ -1,13 +1,16 @@
 # GameApi
 
-All URIs are relative to *https://uapis.cn/api/v1*
+All URIs are relative to *https://uapis.cn*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
 | [**getGameEpicFree**](GameApi.md#getGameEpicFree) | **GET** /game/epic-free | Epic 免费游戏 |
 | [**getGameMinecraftHistoryid**](GameApi.md#getGameMinecraftHistoryid) | **GET** /game/minecraft/historyid | 查询 MC 曾用名 |
+| [**getGameMinecraftMods**](GameApi.md#getGameMinecraftMods) | **GET** /game/minecraft/mods | 搜索 MC Mod/插件 |
 | [**getGameMinecraftServerstatus**](GameApi.md#getGameMinecraftServerstatus) | **GET** /game/minecraft/serverstatus | 查询 MC 服务器 |
 | [**getGameMinecraftUserinfo**](GameApi.md#getGameMinecraftUserinfo) | **GET** /game/minecraft/userinfo | 查询 MC 玩家 |
+| [**getGameMinecraftVersion**](GameApi.md#getGameMinecraftVersion) | **GET** /game/minecraft/version | Minecraft 最新版本 |
+| [**getGameSteamServers**](GameApi.md#getGameSteamServers) | **GET** /game/steam/servers | 查询 Steam 游戏服务器 |
 | [**getGameSteamSummary**](GameApi.md#getGameSteamSummary) | **GET** /game/steam/summary | 查询 Steam 用户 |
 
 
@@ -31,7 +34,7 @@ import org.openapitools.client.api.GameApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     GameApi apiInstance = new GameApi(defaultClient);
     try {
@@ -90,7 +93,7 @@ import org.openapitools.client.api.GameApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     GameApi apiInstance = new GameApi(defaultClient);
     String name = "ExamplePlayer"; // String | 玩家的 Minecraft 用户名。使用此参数查询时，会返回所有匹配用户的列表（包括当前用户名或曾用名匹配的玩家）。
@@ -137,6 +140,78 @@ No authorization required
 | **404** | 用户未找到。我们根据你提供的 UUID 未能找到对应的 Minecraft 玩家。请确认 UUID 是否正确。 |  -  |
 | **502** | 服务暂时不可用，请稍后重试。 |  -  |
 
+<a id="getGameMinecraftMods"></a>
+# **getGameMinecraftMods**
+> GetGameMinecraftMods200Response getGameMinecraftMods(query, source, type, limit, enrich)
+
+搜索 MC Mod/插件
+
+想给你的启动器、服务器面板或资源推荐页加上 Mod/插件搜索？这个接口一次帮你检索 Modrinth 与 SpigotMC 上的资源。  ## 功能概述 传入关键词，即可拿到资源名称、简介、作者、下载量、评分、项目页和下载地址。可以用 &#x60;source&#x60; 指定只搜某个平台，用 &#x60;type&#x60; 过滤资源类型，用 &#x60;limit&#x60; 控制每个平台返回的数量。  ## 使用须知 &gt; [!NOTE] &gt; 默认会补全作者名与下载直链。如果只想要更快的基础搜索结果，设置 &#x60;enrich&#x3D;false&#x60; 即可降低延迟。
+
+### Example
+```java
+// Import classes:
+import org.openapitools.client.ApiClient;
+import org.openapitools.client.ApiException;
+import org.openapitools.client.Configuration;
+import org.openapitools.client.models.*;
+import org.openapitools.client.api.GameApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://uapis.cn");
+
+    GameApi apiInstance = new GameApi(defaultClient);
+    String query = "sodium"; // String | 搜索关键词，也可使用别名 `q`。
+    String source = "all"; // String | 搜索来源，默认 all。
+    String type = "mod"; // String | 资源类型过滤，例如 mod 或 plugin。
+    Integer limit = 10; // Integer | 每个来源返回的最大条数，默认 10，最大 50。
+    Boolean enrich = true; // Boolean | 是否补全下载直链与作者名，默认 true；传 false 可降低延迟。
+    try {
+      GetGameMinecraftMods200Response result = apiInstance.getGameMinecraftMods(query, source, type, limit, enrich);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling GameApi#getGameMinecraftMods");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **query** | **String**| 搜索关键词，也可使用别名 &#x60;q&#x60;。 | |
+| **source** | **String**| 搜索来源，默认 all。 | [optional] [default to all] [enum: all, modrinth, spigotmc] |
+| **type** | **String**| 资源类型过滤，例如 mod 或 plugin。 | [optional] |
+| **limit** | **Integer**| 每个来源返回的最大条数，默认 10，最大 50。 | [optional] [default to 10] |
+| **enrich** | **Boolean**| 是否补全下载直链与作者名，默认 true；传 false 可降低延迟。 | [optional] [default to true] |
+
+### Return type
+
+[**GetGameMinecraftMods200Response**](GetGameMinecraftMods200Response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | 搜索成功，返回聚合后的资源列表。 |  -  |
+| **400** | 缺少 query 参数。 |  -  |
+| **502** | 搜索服务暂时不可用，请稍后重试。 |  -  |
+
 <a id="getGameMinecraftServerstatus"></a>
 # **getGameMinecraftServerstatus**
 > GetGameMinecraftServerstatus200Response getGameMinecraftServerstatus(server)
@@ -157,7 +232,7 @@ import org.openapitools.client.api.GameApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     GameApi apiInstance = new GameApi(defaultClient);
     String server = "play.minedhype.com"; // String | Minecraft服务器的地址，可以是域名（如 `hypixel.net`）或 `IP:端口` 的形式（如 `mc.example.com:25565`）。如果省略端口，将默认使用 `25565`。
@@ -222,7 +297,7 @@ import org.openapitools.client.api.GameApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     GameApi apiInstance = new GameApi(defaultClient);
     String username = "Notch"; // String | 玩家的 Minecraft 游戏内名称（正版ID）。
@@ -267,6 +342,134 @@ No authorization required
 | **404** | 玩家未找到。根据你提供的用户名，未能找到对应的 Minecraft 玩家。请检查拼写是否正确。 |  -  |
 | **502** | 暂时无法获取相关游戏数据，请稍后重试。 |  -  |
 
+<a id="getGameMinecraftVersion"></a>
+# **getGameMinecraftVersion**
+> GetGameMinecraftVersion200Response getGameMinecraftVersion()
+
+Minecraft 最新版本
+
+需要在启动器、服务器面板或机器人里实时显示 Minecraft 的最新版本？这个接口帮你一键拿到当前的正式版和快照版。  ## 功能概述 无需任何参数，直接返回最新正式版（latest release）、最新快照版（latest snapshot）以及完整的版本列表。适合做版本提示、更新检测或服务端版本看板。  ## 使用须知 &gt; [!NOTE] &gt; 数据会随新版本发布而更新，建议在客户端适当缓存，无需高频轮询。
+
+### Example
+```java
+// Import classes:
+import org.openapitools.client.ApiClient;
+import org.openapitools.client.ApiException;
+import org.openapitools.client.Configuration;
+import org.openapitools.client.models.*;
+import org.openapitools.client.api.GameApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://uapis.cn");
+
+    GameApi apiInstance = new GameApi(defaultClient);
+    try {
+      GetGameMinecraftVersion200Response result = apiInstance.getGameMinecraftVersion();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling GameApi#getGameMinecraftVersion");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**GetGameMinecraftVersion200Response**](GetGameMinecraftVersion200Response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | 查询成功，返回当前最新版本信息。 |  -  |
+| **503** | 服务暂时不可用，请稍后重试。 |  -  |
+
+<a id="getGameSteamServers"></a>
+# **getGameSteamServers**
+> GetGameSteamServers200Response getGameSteamServers(appid, name, limit)
+
+查询 Steam 游戏服务器
+
+想在自己的面板或社区里展示某款游戏的在线服务器？这个接口支持查询使用 A2S/Steam 服务器列表的多人游戏，例如 SCUM、ARK、Rust、CS2 等。  ## 功能概述 传入游戏的 Steam AppID，即可获取当前在线的服务器列表，包含名称、IP、端口、当前/最大人数、地图等信息。你还可以用 &#x60;name&#x60; 做服务器名称模糊搜索，用 &#x60;limit&#x60; 控制返回数量。  ## 常见 AppID - SCUM：&#x60;513710&#x60; - ARK：&#x60;346110&#x60; - Rust：&#x60;252490&#x60; - Counter-Strike 2：&#x60;730&#x60;  ## 使用须知 &gt; [!NOTE] &gt; 不确定游戏的 AppID？可以在 Steam 商店页地址中找到，或参考上面的常见 AppID 列表。
+
+### Example
+```java
+// Import classes:
+import org.openapitools.client.ApiClient;
+import org.openapitools.client.ApiException;
+import org.openapitools.client.Configuration;
+import org.openapitools.client.models.*;
+import org.openapitools.client.api.GameApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://uapis.cn");
+
+    GameApi apiInstance = new GameApi(defaultClient);
+    Integer appid = 513710; // Integer | Steam 游戏 AppID，必须是正整数。
+    String name = "SCUM"; // String | 服务器名称关键词，可选，支持模糊搜索。
+    Integer limit = 20; // Integer | 返回数量上限，默认 20，最大 100。
+    try {
+      GetGameSteamServers200Response result = apiInstance.getGameSteamServers(appid, name, limit);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling GameApi#getGameSteamServers");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **appid** | **Integer**| Steam 游戏 AppID，必须是正整数。 | |
+| **name** | **String**| 服务器名称关键词，可选，支持模糊搜索。 | [optional] |
+| **limit** | **Integer**| 返回数量上限，默认 20，最大 100。 | [optional] [default to 20] |
+
+### Return type
+
+[**GetGameSteamServers200Response**](GetGameSteamServers200Response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | 查询成功，返回匹配的游戏服务器列表。 |  -  |
+| **400** | 参数错误，例如缺少 appid 或 appid 不是有效正整数。 |  -  |
+| **401** | 服务暂时不可用，请稍后重试。 |  -  |
+| **502** | 服务暂时不可用，请稍后重试。 |  -  |
+
 <a id="getGameSteamSummary"></a>
 # **getGameSteamSummary**
 > GetGameSteamSummary200Response getGameSteamSummary(steamid, id, id3, key)
@@ -287,7 +490,7 @@ import org.openapitools.client.api.GameApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     GameApi apiInstance = new GameApi(defaultClient);
     String steamid = "76561197960287930"; // String | 用户的 Steam 标识。可以是以下任意一种格式： - 纯数字的 **SteamID64** - 用户的 **自定义 URL 名称** (Vanity URL) - 完整的 **个人资料链接** (包含 SteamID64 或自定义名称) - 好友代码 (如 `22202`)

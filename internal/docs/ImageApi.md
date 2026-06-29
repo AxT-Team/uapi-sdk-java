@@ -1,6 +1,6 @@
 # ImageApi
 
-All URIs are relative to *https://uapis.cn/api/v1*
+All URIs are relative to *https://uapis.cn*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
@@ -40,7 +40,7 @@ import org.openapitools.client.api.ImageApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     ImageApi apiInstance = new ImageApi(defaultClient);
     String email = "shuakami@sdjz.wiki"; // String | 用户的 Email 地址。如果未提供 `hash` 参数，则此参数为必需。
@@ -83,7 +83,7 @@ No authorization required
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: image/*, application/json
+ - **Accept**: image/png, application/json
 
 ### HTTP response details
 | Status code | Description | Response headers |
@@ -94,7 +94,7 @@ No authorization required
 
 <a id="getImageBingDaily"></a>
 # **getImageBingDaily**
-> File getImageBingDaily(date, resolution, format)
+> File getImageBingDaily(date, random, resolution, format)
 
 获取必应每日壁纸
 
@@ -112,14 +112,15 @@ import org.openapitools.client.api.ImageApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     ImageApi apiInstance = new ImageApi(defaultClient);
     String date = "date_example"; // String | 壁纸日期，格式是 `YYYY-MM-DD`。不传时返回当天壁纸。
+    Boolean random = false; // Boolean | 是否每次请求随机返回一张历史壁纸。传 `true` 时生效；不能和 `date` 同时使用。不传或传 `false` 时保持默认当天/指定日期逻辑。
     String resolution = "4k"; // String | 返回图片的目标分辨率。可以传 `4k` 或 `1080`，不传时默认是 `4k`。
     String format = "image"; // String | 响应格式。可以传 `image`、`json` 或 `redirect`。不传时默认是 `image`。
     try {
-      File result = apiInstance.getImageBingDaily(date, resolution, format);
+      File result = apiInstance.getImageBingDaily(date, random, resolution, format);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ImageApi#getImageBingDaily");
@@ -137,6 +138,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **date** | **String**| 壁纸日期，格式是 &#x60;YYYY-MM-DD&#x60;。不传时返回当天壁纸。 | [optional] |
+| **random** | **Boolean**| 是否每次请求随机返回一张历史壁纸。传 &#x60;true&#x60; 时生效；不能和 &#x60;date&#x60; 同时使用。不传或传 &#x60;false&#x60; 时保持默认当天/指定日期逻辑。 | [optional] [default to false] |
 | **resolution** | **String**| 返回图片的目标分辨率。可以传 &#x60;4k&#x60; 或 &#x60;1080&#x60;，不传时默认是 &#x60;4k&#x60;。 | [optional] [default to 4k] [enum: 4k, 1080] |
 | **format** | **String**| 响应格式。可以传 &#x60;image&#x60;、&#x60;json&#x60; 或 &#x60;redirect&#x60;。不传时默认是 &#x60;image&#x60;。 | [optional] [default to image] [enum: image, json, redirect] |
 
@@ -182,7 +184,7 @@ import org.openapitools.client.api.ImageApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     ImageApi apiInstance = new ImageApi(defaultClient);
     String date = "2026-04-05"; // String | 壁纸日期，格式是 `YYYY-MM-DD`。传了以后会按日期精确查询，并且忽略 `page` 和 `page_size`。
@@ -253,7 +255,7 @@ import org.openapitools.client.api.ImageApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     ImageApi apiInstance = new ImageApi(defaultClient);
     String qq = "10001"; // String | 你想要摸头的对象的QQ号码。
@@ -319,7 +321,7 @@ import org.openapitools.client.api.ImageApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     ImageApi apiInstance = new ImageApi(defaultClient);
     String text = "https://www.bilibili.com/video/BV1uT4y1P7CX/"; // String | 你希望编码到二维码中的任何文本内容，比如一个URL、一段话或者一个JSON字符串。
@@ -393,7 +395,7 @@ import org.openapitools.client.api.ImageApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     ImageApi apiInstance = new ImageApi(defaultClient);
     String url = "https://ts3.tc.mm.bing.net/th?id=ORMS.44196851bb1757ec3f66572811fe8e07&pid=Wdp&w=612&h=304&qlt=90&c=1&rs=1&dpr=1.25&p=0"; // String | 需要转换为Base64的、可公开访问的图片URL地址。
@@ -457,7 +459,7 @@ import org.openapitools.client.api.ImageApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     ImageApi apiInstance = new ImageApi(defaultClient);
     File _file = new File("/path/to/file"); // File | 支持PNG, JPG, JPEG等常见图片格式。文件大小不超过15MB。
@@ -496,7 +498,7 @@ No authorization required
 ### HTTP request headers
 
  - **Content-Type**: multipart/form-data
- - **Accept**: image/*, application/json
+ - **Accept**: image/png, application/json
 
 ### HTTP response details
 | Status code | Description | Response headers |
@@ -525,11 +527,11 @@ import org.openapitools.client.api.ImageApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     ImageApi apiInstance = new ImageApi(defaultClient);
-    Integer width = 56; // Integer | 目标宽度，单位是像素。可以单独传，也可以和 `height` 一起传。与 `max_width`、`max_height` 互斥。
-    Integer height = 56; // Integer | 目标高度，单位是像素。可以单独传，也可以和 `width` 一起传。与 `max_width`、`max_height` 互斥。
+    Integer width = 800; // Integer | 目标宽度，单位是像素。可以单独传，也可以和 `height` 一起传。与 `max_width`、`max_height` 互斥。
+    Integer height = 600; // Integer | 目标高度，单位是像素。可以单独传，也可以和 `width` 一起传。与 `max_width`、`max_height` 互斥。
     Integer maxWidth = 56; // Integer | 最大宽度，单位是像素。只有在不传 `width`、`height` 时才生效，会按原比例缩放。
     Integer maxHeight = 56; // Integer | 最大高度，单位是像素。只有在不传 `width`、`height` 时才生效，会按原比例缩放。
     String format = "bmp"; // String | 输出格式。可以传 `bmp`、`rgb565` 或 `rgb888`，不传时默认是 `bmp`。
@@ -611,7 +613,7 @@ import org.openapitools.client.api.ImageApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     ImageApi apiInstance = new ImageApi(defaultClient);
     PostImageFrombase64Request postImageFrombase64Request = new PostImageFrombase64Request(); // PostImageFrombase64Request | 
@@ -657,7 +659,7 @@ No authorization required
 
 <a id="postImageMotou"></a>
 # **postImageMotou**
-> File postImageMotou(imageUrl, _file, bgColor)
+> File postImageMotou(bgColor, _file, imageUrl)
 
 生成摸摸头GIF
 
@@ -675,14 +677,14 @@ import org.openapitools.client.api.ImageApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     ImageApi apiInstance = new ImageApi(defaultClient);
-    URI imageUrl = new URI(); // URI | 图片的URL地址。如果提供此项，将优先使用该URL的图片。
-    File _file = new File("/path/to/file"); // File | 上传的图片文件。支持JPG、PNG、GIF等常见格式。
     String bgColor = "white"; // String | GIF的背景颜色。可选值为 'white', 'black', 'transparent'。
+    File _file = new File("/path/to/file"); // File | 上传的图片文件。支持JPG、PNG、GIF等常见格式。
+    URI imageUrl = new URI(); // URI | 图片的URL地址。如果提供此项，将优先使用该URL的图片。
     try {
-      File result = apiInstance.postImageMotou(imageUrl, _file, bgColor);
+      File result = apiInstance.postImageMotou(bgColor, _file, imageUrl);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ImageApi#postImageMotou");
@@ -699,9 +701,9 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **imageUrl** | **URI**| 图片的URL地址。如果提供此项，将优先使用该URL的图片。 | [optional] |
-| **_file** | **File**| 上传的图片文件。支持JPG、PNG、GIF等常见格式。 | [optional] |
 | **bgColor** | **String**| GIF的背景颜色。可选值为 &#39;white&#39;, &#39;black&#39;, &#39;transparent&#39;。 | [optional] [enum: white, black, transparent] |
+| **_file** | **File**| 上传的图片文件。支持JPG、PNG、GIF等常见格式。 | [optional] |
+| **imageUrl** | **URI**| 图片的URL地址。如果提供此项，将优先使用该URL的图片。 | [optional] |
 
 ### Return type
 
@@ -737,13 +739,18 @@ No authorization required
 import org.openapitools.client.ApiClient;
 import org.openapitools.client.ApiException;
 import org.openapitools.client.Configuration;
+import org.openapitools.client.auth.*;
 import org.openapitools.client.models.*;
 import org.openapitools.client.api.ImageApi;
 
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
+    
+    // Configure HTTP bearer authorization: BearerAuth
+    HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
+    BearerAuth.setBearerToken("BEARER TOKEN");
 
     ImageApi apiInstance = new ImageApi(defaultClient);
     File _file = new File("/path/to/file"); // File | 要检测的图片文件。支持 JPG、JPEG、PNG、GIF、WebP 格式，最大 20MB。
@@ -775,7 +782,7 @@ public class Example {
 
 ### Authorization
 
-No authorization required
+[BearerAuth](../README.md#BearerAuth)
 
 ### HTTP request headers
 
@@ -792,7 +799,7 @@ No authorization required
 
 <a id="postImageOcr"></a>
 # **postImageOcr**
-> PostImageOcr200Response postImageOcr(_file, url, imageBase64, imageName, needLocation, returnMarkdown, enableCls)
+> PostImageOcr200Response postImageOcr(enableCls, _file, imageBase64, imageName, needLocation, returnMarkdown, url)
 
 通用 OCR 文字识别
 
@@ -810,18 +817,18 @@ import org.openapitools.client.api.ImageApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     ImageApi apiInstance = new ImageApi(defaultClient);
+    String enableCls = "true"; // String | 是否开启额外的文字方向校正。请传 `true` 或 `false`，不传时默认是 `false`。
     File _file = new File("/path/to/file"); // File | 待识别的图片文件。支持 JPG、JPEG、PNG、BMP、GIF、WebP 等常见格式，最大不超过 10MB。请勿与 url 或 image_base64 同时提交。
-    URI url = new URI(); // URI | 公网可直接访问的图片地址。请勿与 file 或 image_base64 同时提交。
     String imageBase64 = "imageBase64_example"; // String | 图片的 Base64 字符串。可以传完整 Data URI，也可以只传纯 Base64 内容。请勿与 file 或 url 同时提交。
     String imageName = "imageName_example"; // String | 自定义图片文件名。传链接或纯 Base64 时建议一起传，便于保留或推断扩展名。
     String needLocation = "true"; // String | 是否返回文字坐标信息。请传 `true` 或 `false`，不传时默认是 `true`。
     String returnMarkdown = "true"; // String | 是否额外返回整理后的 Markdown 文本。请传 `true` 或 `false`，不传时默认是 `false`。
-    String enableCls = "true"; // String | 是否开启额外的文字方向校正。请传 `true` 或 `false`，不传时默认是 `false`。
+    URI url = new URI(); // URI | 公网可直接访问的图片地址。请勿与 file 或 image_base64 同时提交。
     try {
-      PostImageOcr200Response result = apiInstance.postImageOcr(_file, url, imageBase64, imageName, needLocation, returnMarkdown, enableCls);
+      PostImageOcr200Response result = apiInstance.postImageOcr(enableCls, _file, imageBase64, imageName, needLocation, returnMarkdown, url);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ImageApi#postImageOcr");
@@ -838,13 +845,13 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
+| **enableCls** | **String**| 是否开启额外的文字方向校正。请传 &#x60;true&#x60; 或 &#x60;false&#x60;，不传时默认是 &#x60;false&#x60;。 | [optional] [default to false] [enum: true, false] |
 | **_file** | **File**| 待识别的图片文件。支持 JPG、JPEG、PNG、BMP、GIF、WebP 等常见格式，最大不超过 10MB。请勿与 url 或 image_base64 同时提交。 | [optional] |
-| **url** | **URI**| 公网可直接访问的图片地址。请勿与 file 或 image_base64 同时提交。 | [optional] |
 | **imageBase64** | **String**| 图片的 Base64 字符串。可以传完整 Data URI，也可以只传纯 Base64 内容。请勿与 file 或 url 同时提交。 | [optional] |
 | **imageName** | **String**| 自定义图片文件名。传链接或纯 Base64 时建议一起传，便于保留或推断扩展名。 | [optional] |
 | **needLocation** | **String**| 是否返回文字坐标信息。请传 &#x60;true&#x60; 或 &#x60;false&#x60;，不传时默认是 &#x60;true&#x60;。 | [optional] [default to true] [enum: true, false] |
 | **returnMarkdown** | **String**| 是否额外返回整理后的 Markdown 文本。请传 &#x60;true&#x60; 或 &#x60;false&#x60;，不传时默认是 &#x60;false&#x60;。 | [optional] [default to false] [enum: true, false] |
-| **enableCls** | **String**| 是否开启额外的文字方向校正。请传 &#x60;true&#x60; 或 &#x60;false&#x60;，不传时默认是 &#x60;false&#x60;。 | [optional] [default to false] [enum: true, false] |
+| **url** | **URI**| 公网可直接访问的图片地址。请勿与 file 或 image_base64 同时提交。 | [optional] |
 
 ### Return type
 
@@ -889,7 +896,7 @@ import org.openapitools.client.api.ImageApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     ImageApi apiInstance = new ImageApi(defaultClient);
     PostImageSpeechlessRequest postImageSpeechlessRequest = new PostImageSpeechlessRequest(); // PostImageSpeechlessRequest | 包含表情包文字内容的JSON对象。至少需要提供上方或下方文字之一。
@@ -953,7 +960,7 @@ import org.openapitools.client.api.ImageApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     ImageApi apiInstance = new ImageApi(defaultClient);
     String format = "png"; // String | 输出图像的目标格式。支持的值：`png`, `jpeg`, `jpg`, `gif`, `tiff`, `bmp`。
@@ -996,7 +1003,7 @@ No authorization required
 ### HTTP request headers
 
  - **Content-Type**: multipart/form-data
- - **Accept**: image/*, application/json
+ - **Accept**: image/png, application/json
 
 ### HTTP response details
 | Status code | Description | Response headers |

@@ -7,14 +7,14 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**taskId** | **String** |  |  [optional] |
-|**status** | **String** |  |  [optional] |
-|**url** | **String** |  |  [optional] |
-|**progress** | **Integer** |  |  [optional] |
 |**createdAt** | **String** |  |  [optional] |
 |**message** | **String** |  |  [optional] |
-|**startedAt** | **String** |  |  [optional] |
+|**progress** | **Integer** |  |  [optional] |
+|**status** | **String** |  |  [optional] |
+|**taskId** | **String** |  |  [optional] |
+|**url** | **String** |  |  [optional] |
 |**elapsed** | **BigDecimal** |  |  [optional] |
+|**startedAt** | **String** |  |  [optional] |
 |**completedAt** | **String** |  |  [optional] |
 |**duration** | **BigDecimal** |  |  [optional] |
 |**result** | [**GetWebTomarkdownAsyncStatus200ResponseAnyOf2Result**](GetWebTomarkdownAsyncStatus200ResponseAnyOf2Result.md) |  |  [optional] |

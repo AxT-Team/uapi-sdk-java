@@ -7,19 +7,19 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
+|**archiveCount** | **Integer** |  |  [optional] |
+|**articleCount** | **Integer** |  |  [optional] |
+|**birthday** | **String** |  |  [optional] |
+|**face** | **String** |  |  [optional] |
+|**follower** | **Integer** |  |  [optional] |
+|**following** | **Integer** |  |  [optional] |
+|**level** | **Integer** |  |  [optional] |
 |**mid** | **Integer** |  |  [optional] |
 |**name** | **String** |  |  [optional] |
 |**sex** | **String** |  |  [optional] |
-|**face** | **String** |  |  [optional] |
 |**sign** | **String** |  |  [optional] |
-|**level** | **Integer** |  |  [optional] |
-|**birthday** | **String** |  |  [optional] |
-|**vipType** | **Integer** |  |  [optional] |
 |**vipStatus** | **Integer** |  |  [optional] |
-|**following** | **Integer** |  |  [optional] |
-|**follower** | **Integer** |  |  [optional] |
-|**archiveCount** | **Integer** |  |  [optional] |
-|**articleCount** | **Integer** |  |  [optional] |
+|**vipType** | **Integer** |  |  [optional] |
 
 
 

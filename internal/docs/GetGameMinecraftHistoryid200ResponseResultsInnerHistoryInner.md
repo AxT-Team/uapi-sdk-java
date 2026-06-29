@@ -7,8 +7,8 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**name** | **String** |  |  [optional] |
 |**changedToAt** | **String** |  |  [optional] |
+|**name** | **String** |  |  [optional] |
 
 
 

@@ -8,9 +8,9 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
+|**face** | **String** | UP主头像的URL。 |  [optional] |
 |**mid** | **BigDecimal** | UP主的UID。 |  [optional] |
 |**name** | **String** | UP主昵称。 |  [optional] |
-|**face** | **String** | UP主头像的URL。 |  [optional] |
 
 
 

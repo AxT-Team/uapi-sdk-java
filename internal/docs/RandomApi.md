@@ -1,6 +1,6 @@
 # RandomApi
 
-All URIs are relative to *https://uapis.cn/api/v1*
+All URIs are relative to *https://uapis.cn*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
@@ -16,7 +16,7 @@ All URIs are relative to *https://uapis.cn/api/v1*
 
 答案之书
 
-想要获得人生问题的神秘答案吗？答案之书API提供了一个神奇8球风格的问答服务，你可以提问并获得随机的神秘答案。  ## 功能概述 通过向答案之书提问，你将获得一个充满智慧（或许）的随机答案。这个API支持通过查询参数或POST请求体两种方式提问。  ## 使用须知  &gt; [!TIP] &gt; **提问技巧** &gt; - 提出明确的问题会获得更好的体验 &gt; - 问题不能为空 &gt; - 支持中文问题 &gt; - 答案具有随机性，仅供娱乐参考
+想要获得人生问题的神秘答案吗？答案之书API提供了一个神奇8球风格的问答服务，你可以提问并获得随机的神秘答案。  ## 功能概述 通过向答案之书提问，你将获得一个充满智慧（或许）的随机答案。这个API支持通过查询参数或POST请求体两种方式提问。
 
 ### Example
 ```java
@@ -30,7 +30,7 @@ import org.openapitools.client.api.RandomApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     RandomApi apiInstance = new RandomApi(defaultClient);
     String question = "我今天会有好运吗？"; // String | 你想要提问的问题。问题不能为空。
@@ -94,7 +94,7 @@ import org.openapitools.client.api.RandomApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     RandomApi apiInstance = new RandomApi(defaultClient);
     String category = "acg"; // String | （可选）指定图片主类别。  **支持的主类别：** - `acg`（二次元动漫，UapiPro服务器） - `landscape`（风景图，外部图床） - `anime`（混合动漫） - `pc_wallpaper`（电脑壁纸，外部图床） - `mobile_wallpaper`（手机壁纸，外部图床） - `general_anime`（动漫图，外部图床） - `ai_drawing`（AI绘画，外部图床） - `bq`（表情包/趣图，UapiPro服务器） - `furry`（福瑞，UapiPro服务器）  > [!TIP] > 如果不指定，将从所有图片中随机抽取（不包含 `ikun` 和 `ai_drawing`）。 
@@ -160,7 +160,7 @@ import org.openapitools.client.api.RandomApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     RandomApi apiInstance = new RandomApi(defaultClient);
     Integer length = 16; // Integer | 你希望生成的字符串的长度。有效范围是 1 到 1024。
@@ -226,7 +226,7 @@ import org.openapitools.client.api.RandomApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     RandomApi apiInstance = new RandomApi(defaultClient);
     PostAnswerbookAskRequest postAnswerbookAskRequest = new PostAnswerbookAskRequest(); // PostAnswerbookAskRequest | 

@@ -7,21 +7,21 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**date** | **String** |  |  [optional] |
-|**market** | **String** |  |  [optional] |
-|**title** | **String** |  |  [optional] |
-|**subtitle** | **String** |  |  [optional] |
-|**headline** | **String** |  |  [optional] |
-|**description** | **String** |  |  [optional] |
 |**copyright** | **String** |  |  [optional] |
 |**copyrightLink** | **String** |  |  [optional] |
-|**quizId** | **String** |  |  [optional] |
-|**trivia** | [**FormatJsonTrivia**](FormatJsonTrivia.md) |  |  [optional] |
-|**resolution** | **String** |  |  [optional] |
-|**imageUrl** | **String** |  |  [optional] |
-|**imageUrl4k** | **String** |  |  [optional] |
-|**imageUrl1080** | **String** |  |  [optional] |
+|**date** | **String** |  |  [optional] |
+|**description** | **String** |  |  [optional] |
 |**fetchedAt** | **String** |  |  [optional] |
+|**headline** | **String** |  |  [optional] |
+|**imageUrl** | **String** |  |  [optional] |
+|**imageUrl1080** | **String** |  |  [optional] |
+|**imageUrl4k** | **String** |  |  [optional] |
+|**market** | **String** |  |  [optional] |
+|**quizId** | **String** |  |  [optional] |
+|**resolution** | **String** |  |  [optional] |
+|**subtitle** | **String** |  |  [optional] |
+|**title** | **String** |  |  [optional] |
+|**trivia** | [**FormatJsonTrivia**](FormatJsonTrivia.md) |  |  [optional] |
 |**updatedAt** | **String** |  |  [optional] |
 
 

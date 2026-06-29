@@ -1,6 +1,6 @@
 # NetworkApi
 
-All URIs are relative to *https://uapis.cn/api/v1*
+All URIs are relative to *https://uapis.cn*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
@@ -36,7 +36,7 @@ import org.openapitools.client.api.NetworkApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     NetworkApi apiInstance = new NetworkApi(defaultClient);
     String domain = "cn.bing.com"; // String | 你需要查询的域名，例如 'cn.bing.com'。
@@ -102,7 +102,7 @@ import org.openapitools.client.api.NetworkApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     NetworkApi apiInstance = new NetworkApi(defaultClient);
     String domain = "baidu.com"; // String | 需要查询的域名或URL
@@ -166,7 +166,7 @@ import org.openapitools.client.api.NetworkApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     NetworkApi apiInstance = new NetworkApi(defaultClient);
     String ip = "cn.bing.com"; // String | 你需要查询的公网IP地址或域名（支持IPv4和IPv6）。
@@ -233,7 +233,7 @@ import org.openapitools.client.api.NetworkApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     NetworkApi apiInstance = new NetworkApi(defaultClient);
     String source = "commercial"; // String | 查询结果类型。不传时返回标准结果；如果设置为 `commercial`，将返回更完整的地理位置信息，但响应时间可能会稍长。
@@ -297,7 +297,7 @@ import org.openapitools.client.api.NetworkApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     NetworkApi apiInstance = new NetworkApi(defaultClient);
     String host = "cn.bing.com"; // String | 你需要 Ping 的目标主机，可以是域名或IP地址。
@@ -361,7 +361,7 @@ import org.openapitools.client.api.NetworkApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     NetworkApi apiInstance = new NetworkApi(defaultClient);
     try {
@@ -421,7 +421,7 @@ import org.openapitools.client.api.NetworkApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     NetworkApi apiInstance = new NetworkApi(defaultClient);
     String host = "cn.bing.com"; // String | 需要扫描的目标主机，可以是域名或IP地址。
@@ -489,7 +489,7 @@ import org.openapitools.client.api.NetworkApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     NetworkApi apiInstance = new NetworkApi(defaultClient);
     String url = "https://cn.bing.com"; // String | 你需要检查其可访问性状态的完整URL。
@@ -553,7 +553,7 @@ import org.openapitools.client.api.NetworkApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     NetworkApi apiInstance = new NetworkApi(defaultClient);
     String domain = "google.com"; // String | 你需要查询WHOIS信息的域名。
@@ -619,7 +619,7 @@ import org.openapitools.client.api.NetworkApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     NetworkApi apiInstance = new NetworkApi(defaultClient);
     String domain = "qq.com"; // String | 需要查询的域名。

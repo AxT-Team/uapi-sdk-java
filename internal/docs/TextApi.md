@@ -1,6 +1,6 @@
 # TextApi
 
-All URIs are relative to *https://uapis.cn/api/v1*
+All URIs are relative to *https://uapis.cn*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
@@ -39,7 +39,7 @@ import org.openapitools.client.api.TextApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     TextApi apiInstance = new TextApi(defaultClient);
     String text = "hello world"; // String | 需要计算哈希值的文本
@@ -102,7 +102,7 @@ import org.openapitools.client.api.TextApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     TextApi apiInstance = new TextApi(defaultClient);
     PostTextAesDecryptRequest postTextAesDecryptRequest = new PostTextAesDecryptRequest(); // PostTextAesDecryptRequest | 
@@ -166,7 +166,7 @@ import org.openapitools.client.api.TextApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     TextApi apiInstance = new TextApi(defaultClient);
     PostTextAesDecryptAdvancedRequest postTextAesDecryptAdvancedRequest = new PostTextAesDecryptAdvancedRequest(); // PostTextAesDecryptAdvancedRequest | 
@@ -229,7 +229,7 @@ import org.openapitools.client.api.TextApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     TextApi apiInstance = new TextApi(defaultClient);
     PostTextAesEncryptRequest postTextAesEncryptRequest = new PostTextAesEncryptRequest(); // PostTextAesEncryptRequest | 
@@ -293,7 +293,7 @@ import org.openapitools.client.api.TextApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     TextApi apiInstance = new TextApi(defaultClient);
     PostTextAesEncryptAdvancedRequest postTextAesEncryptAdvancedRequest = new PostTextAesEncryptAdvancedRequest(); // PostTextAesEncryptAdvancedRequest | 
@@ -356,7 +356,7 @@ import org.openapitools.client.api.TextApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     TextApi apiInstance = new TextApi(defaultClient);
     PostTextAnalyzeRequest postTextAnalyzeRequest = new PostTextAnalyzeRequest(); // PostTextAnalyzeRequest | 
@@ -419,7 +419,7 @@ import org.openapitools.client.api.TextApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     TextApi apiInstance = new TextApi(defaultClient);
     PostTextBase64DecodeRequest postTextBase64DecodeRequest = new PostTextBase64DecodeRequest(); // PostTextBase64DecodeRequest | 
@@ -482,7 +482,7 @@ import org.openapitools.client.api.TextApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     TextApi apiInstance = new TextApi(defaultClient);
     PostTextBase64EncodeRequest postTextBase64EncodeRequest = new PostTextBase64EncodeRequest(); // PostTextBase64EncodeRequest | 
@@ -545,7 +545,7 @@ import org.openapitools.client.api.TextApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     TextApi apiInstance = new TextApi(defaultClient);
     PostTextConvertRequest postTextConvertRequest = new PostTextConvertRequest(); // PostTextConvertRequest | 
@@ -608,7 +608,7 @@ import org.openapitools.client.api.TextApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     TextApi apiInstance = new TextApi(defaultClient);
     PostTextMarkdownToHtmlRequest postTextMarkdownToHtmlRequest = new PostTextMarkdownToHtmlRequest(); // PostTextMarkdownToHtmlRequest | 请求体使用 `application/json`。`text` 必填；`format` 和 `sanitize` 可选。
@@ -674,7 +674,7 @@ import org.openapitools.client.api.TextApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     TextApi apiInstance = new TextApi(defaultClient);
     PostTextMarkdownToPdfRequest postTextMarkdownToPdfRequest = new PostTextMarkdownToPdfRequest(); // PostTextMarkdownToPdfRequest | 请求体使用 `application/json`。`text` 必填，`theme` 和 `paper_size` 可选。
@@ -742,7 +742,7 @@ import org.openapitools.client.api.TextApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     TextApi apiInstance = new TextApi(defaultClient);
     PostTextMd5Request postTextMd5Request = new PostTextMd5Request(); // PostTextMd5Request | 
@@ -805,7 +805,7 @@ import org.openapitools.client.api.TextApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     TextApi apiInstance = new TextApi(defaultClient);
     PostTextMd5VerifyRequest postTextMd5VerifyRequest = new PostTextMd5VerifyRequest(); // PostTextMd5VerifyRequest | 

@@ -1,6 +1,6 @@
 # WebParseApi
 
-All URIs are relative to *https://uapis.cn/api/v1*
+All URIs are relative to *https://uapis.cn*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
@@ -30,7 +30,7 @@ import org.openapitools.client.api.WebParseApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     WebParseApi apiInstance = new WebParseApi(defaultClient);
     String taskId = "a1b2c3d4-e5f6-47a8-b9c0-d1e2f3a4b5c6"; // String | 任务ID（由提交接口返回）
@@ -93,7 +93,7 @@ import org.openapitools.client.api.WebParseApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     WebParseApi apiInstance = new WebParseApi(defaultClient);
     URI url = new URI(); // URI | 需要提取图片的网页URL
@@ -157,7 +157,7 @@ import org.openapitools.client.api.WebParseApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     WebParseApi apiInstance = new WebParseApi(defaultClient);
     URI url = new URI(); // URI | 需要提取元数据的网页URL
@@ -221,7 +221,7 @@ import org.openapitools.client.api.WebParseApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     WebParseApi apiInstance = new WebParseApi(defaultClient);
     String url = "https://example.com"; // String | 需要转换的网页URL。URL必须经过编码。

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="uapi.ClientTest" time="0.315" tests="1" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="17"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="GBK"/>
+    <property name="java.class.path" value="C:\Users\Shuakami_Projects\darf\uapi-sdk\sdks\java\target\test-classes;C:\Users\Shuakami_Projects\darf\uapi-sdk\sdks\java\target\classes;C:\Users\win11\.m2\repository\com\squareup\okhttp3\okhttp\4.12.0\okhttp-4.12.0.jar;C:\Users\win11\.m2\repository\com\squareup\okio\okio\3.6.0\okio-3.6.0.jar;C:\Users\win11\.m2\repository\com\squareup\okio\okio-jvm\3.6.0\okio-jvm-3.6.0.jar;C:\Users\win11\.m2\repository\org\jetbrains\kotlin\kotlin-stdlib-common\1.9.10\kotlin-stdlib-common-1.9.10.jar;C:\Users\win11\.m2\repository\org\jetbrains\kotlin\kotlin-stdlib-jdk8\1.8.21\kotlin-stdlib-jdk8-1.8.21.jar;C:\Users\win11\.m2\repository\org\jetbrains\kotlin\kotlin-stdlib\1.8.21\kotlin-stdlib-1.8.21.jar;C:\Users\win11\.m2\repository\org\jetbrains\annotations\13.0\annotations-13.0.jar;C:\Users\win11\.m2\repository\org\jetbrains\kotlin\kotlin-stdlib-jdk7\1.8.21\kotlin-stdlib-jdk7-1.8.21.jar;C:\Users\win11\.m2\repository\com\google\code\gson\gson\2.11.0\gson-2.11.0.jar;C:\Users\win11\.m2\repository\com\google\errorprone\error_prone_annotations\2.27.0\error_prone_annotations-2.27.0.jar;C:\Users\win11\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.2\junit-jupiter-5.10.2.jar;C:\Users\win11\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.2\junit-jupiter-api-5.10.2.jar;C:\Users\win11\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\win11\.m2\repository\org\junit\platform\junit-platform-commons\1.10.2\junit-platform-commons-1.10.2.jar;C:\Users\win11\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\win11\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.2\junit-jupiter-params-5.10.2.jar;C:\Users\win11\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.2\junit-jupiter-engine-5.10.2.jar;C:\Users\win11\.m2\repository\org\junit\platform\junit-platform-engine\1.10.2\junit-platform-engine-1.10.2.jar;"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="user.timezone" value="Asia/Shanghai"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="java.vm.specification.version" value="17"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="CN"/>
+    <property name="sun.boot.library.path" value="C:\Users\win11\scoop\apps\temurin17-jdk\current\bin"/>
+    <property name="sun.java.command" value="C:\Users\win11\AppData\Local\Temp\surefire3330578826163196395\surefirebooter-20260416111423721_3.jar C:\Users\win11\AppData\Local\Temp\surefire3330578826163196395 2026-04-16T11-14-23_330-jvmRun1 surefire-20260416111423721_1tmp surefire_0-20260416111423721_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="C:\Users\Shuakami_Projects\darf\uapi-sdk\sdks\java\target\test-classes;C:\Users\Shuakami_Projects\darf\uapi-sdk\sdks\java\target\classes;C:\Users\win11\.m2\repository\com\squareup\okhttp3\okhttp\4.12.0\okhttp-4.12.0.jar;C:\Users\win11\.m2\repository\com\squareup\okio\okio\3.6.0\okio-3.6.0.jar;C:\Users\win11\.m2\repository\com\squareup\okio\okio-jvm\3.6.0\okio-jvm-3.6.0.jar;C:\Users\win11\.m2\repository\org\jetbrains\kotlin\kotlin-stdlib-common\1.9.10\kotlin-stdlib-common-1.9.10.jar;C:\Users\win11\.m2\repository\org\jetbrains\kotlin\kotlin-stdlib-jdk8\1.8.21\kotlin-stdlib-jdk8-1.8.21.jar;C:\Users\win11\.m2\repository\org\jetbrains\kotlin\kotlin-stdlib\1.8.21\kotlin-stdlib-1.8.21.jar;C:\Users\win11\.m2\repository\org\jetbrains\annotations\13.0\annotations-13.0.jar;C:\Users\win11\.m2\repository\org\jetbrains\kotlin\kotlin-stdlib-jdk7\1.8.21\kotlin-stdlib-jdk7-1.8.21.jar;C:\Users\win11\.m2\repository\com\google\code\gson\gson\2.11.0\gson-2.11.0.jar;C:\Users\win11\.m2\repository\com\google\errorprone\error_prone_annotations\2.27.0\error_prone_annotations-2.27.0.jar;C:\Users\win11\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.2\junit-jupiter-5.10.2.jar;C:\Users\win11\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.2\junit-jupiter-api-5.10.2.jar;C:\Users\win11\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\win11\.m2\repository\org\junit\platform\junit-platform-commons\1.10.2\junit-platform-commons-1.10.2.jar;C:\Users\win11\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\win11\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.2\junit-jupiter-params-5.10.2.jar;C:\Users\win11\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.2\junit-jupiter-engine-5.10.2.jar;C:\Users\win11\.m2\repository\org\junit\platform\junit-platform-engine\1.10.2\junit-platform-engine-1.10.2.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\win11"/>
+    <property name="user.language" value="zh"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2025-10-21"/>
+    <property name="java.home" value="C:\Users\win11\scoop\apps\temurin17-jdk\current"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="C:\Users\Shuakami_Projects\darf\uapi-sdk\sdks\java"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="C:\Users\win11\AppData\Local\Temp\surefire3330578826163196395\surefirebooter-20260416111423721_3.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="17.0.17+10"/>
+    <property name="user.name" value="win11"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="GBK"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Temurin-17.0.17+10"/>
+    <property name="localRepository" value="C:\Users\win11\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="C:\Users\win11\AppData\Local\Temp\"/>
+    <property name="java.version" value="17.0.17"/>
+    <property name="user.dir" value="C:\Users\Shuakami_Projects\darf\uapi-sdk\sdks\java"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="native.encoding" value="GBK"/>
+    <property name="java.library.path" value="C:\Users\win11\scoop\apps\temurin17-jdk\current\bin;C:\Windows\Sun\Java\bin;C:\Windows\system32;C:\Windows;C:\Program Files\PowerShell\7;C:\Users\win11\.codex\tmp\arg0\codex-arg0F48off;C:\Program Files\Microsoft VS Code\bin;C:\Users\win11\AppData\Local\Programs\Python\Python311\Scripts\;C:\Users\win11\AppData\Local\Programs\Python\Python311\;C:\Users\win11\AppData\Roaming\npm;C:\Program Files\Eclipse Adoptium\jdk-21.0.7.6-hotspot\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files\dotnet\;C:\Program Files\Rust stable MSVC 1.87\bin;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files\Sunshine;C:\Program Files\Sunshine\tools;C:\Program Files\Eclipse Adoptium\jdk-21.0.7.6-hotspot\bin;C:\Program Files\CMake\bin;C:\mingw64\bin;C:\Program Files\GitHub CLI\;C:\Program Files\MiKTeX\miktex\bin\x64\;C:\lib\duckdb;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files\Pandoc\;C:\Program Files\Go\bin;D:\SoftWare\微信web开发者工具\dll;C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin;C:\Program Files (x86)\Gpg4win\..\GnuPG\bin;C:\Program Files\Tailscale\;C:\Program Files\PowerShell\7\;C:\Users\win11\AppData\Local\Muse Hub\lib;C:\Users\win11\scoop\apps\llvm\current\bin;C:\Users\win11\scoop\apps\temurin17-jdk\current\bin;C:\Users\win11\AppData\Local\Programs\Python\Python313\Scripts;C:\Users\win11\AppData\Local\Programs\Python\Python313;C:\Users\win11\scoop\apps\perl\current\perl\site\bin;C:\Users\win11\scoop\apps\perl\current\perl\bin;C:\Users\win11\scoop\shims;C:\Users\win11\AppData\Local\pnpm;C:\Users\win11\.cargo\bin;C:\Program Files\Eclipse Adoptium\jdk-21.0.7.6-hotspot\\bin;C:\Program Files\NASM;C:\msys64\mingw64\bin;C:\Program Files\PostgreSQL\17\bin;C:\Users\win11\AppData\Local\Microsoft\WinGet\Links;C:\Users\win11\AppData\Local\Programs\Qoder\bin;C:\Users\win11\go\bin;C:\Users\win11\.bun\bin;C:\Users\win11\AppData\Local\Programs\Windsurf\bin;C:\Users\win11\.dotnet\tools;C:\Users\win11\apache-maven-3.9.11\bin;C:\Users\win11\AppData\Local\Programs\Kiro\bin;C:\adb\platform-tools;C:\Users\win11\AppData\Local\Programs\Antigravity\bin;C:\Users\win11\AppData\Local\Programs\Zed\bin;C:\Users\win11\.local\bin;C:\Users\win11\AppData\Local\Programs\Ollama;C:\Users\win11\AppData\Local\PowerToys\DSCModules\;C:\Users\win11\AppData\Local\Programs\cursor\resources\app\bin;C:\Users\win11\AppData\Local\OpenAI\Codex\bin;C:\Program Files\WindowsApps\OpenAI.Codex_26.409.7971.0_x64__2p2nqsd0c76g0\app\resources;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="17.0.17+10"/>
+    <property name="java.specification.maintenance.version" value="1"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="61.0"/>
+  </properties>
+  <testcase name="smoke" classname="uapi.ClientTest" time="0.294"/>
+</testsuite>

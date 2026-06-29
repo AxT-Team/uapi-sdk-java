@@ -1,6 +1,6 @@
 # SocialApi
 
-All URIs are relative to *https://uapis.cn/api/v1*
+All URIs are relative to *https://uapis.cn*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
@@ -35,7 +35,7 @@ import org.openapitools.client.api.SocialApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     SocialApi apiInstance = new SocialApi(defaultClient);
     String repo = "torvalds/linux"; // String | 目标仓库的标识，格式为 `owner/repo`。
@@ -81,7 +81,7 @@ No authorization required
 
 <a id="getGithubUser"></a>
 # **getGithubUser**
-> GetGithubUser200Response getGithubUser(user, activity, activityScope, org)
+> GetGithubUser200Response getGithubUser(user, activity, activityScope, org, pinned, repos, reposLimit)
 
 查询 GitHub 用户信息
 
@@ -99,15 +99,18 @@ import org.openapitools.client.api.SocialApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     SocialApi apiInstance = new SocialApi(defaultClient);
     String user = "torvalds"; // String | GitHub 用户名（必需符合 GitHub 命名规范：仅限字母、数字、连字符，最长 39 位）。
     Boolean activity = false; // Boolean | 是否获取最近一年的贡献活动数据（如贡献图、时间线）。传入 true 开启，其他值均视为不开启。
     String activityScope = "all"; // String | 活动数据范围。可选 all 或 organization。只有开启 activity 时才有意义。
     String org = "org_example"; // String | 组织登录名。如果传入此参数，会自动视为开启 organization 级别的贡献查询，切勿再同时传 activity_scope=all。
+    Boolean pinned = false; // Boolean | 是否附带该用户在 GitHub 主页展示的 pinned 仓库数据。传入 true 开启，其他值均视为不开启。
+    Boolean repos = false; // Boolean | 是否附带该用户最近活跃的公开仓库列表。传入 true 开启，其他值均视为不开启。
+    Integer reposLimit = 6; // Integer | 公开仓库列表的返回数量。只有开启 repos 时才有意义；如果单独传入 repos_limit，也会自动视为开启 repos。
     try {
-      GetGithubUser200Response result = apiInstance.getGithubUser(user, activity, activityScope, org);
+      GetGithubUser200Response result = apiInstance.getGithubUser(user, activity, activityScope, org, pinned, repos, reposLimit);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling SocialApi#getGithubUser");
@@ -128,6 +131,9 @@ public class Example {
 | **activity** | **Boolean**| 是否获取最近一年的贡献活动数据（如贡献图、时间线）。传入 true 开启，其他值均视为不开启。 | [optional] [default to false] |
 | **activityScope** | **String**| 活动数据范围。可选 all 或 organization。只有开启 activity 时才有意义。 | [optional] [default to all] [enum: all, organization] |
 | **org** | **String**| 组织登录名。如果传入此参数，会自动视为开启 organization 级别的贡献查询，切勿再同时传 activity_scope&#x3D;all。 | [optional] |
+| **pinned** | **Boolean**| 是否附带该用户在 GitHub 主页展示的 pinned 仓库数据。传入 true 开启，其他值均视为不开启。 | [optional] [default to false] |
+| **repos** | **Boolean**| 是否附带该用户最近活跃的公开仓库列表。传入 true 开启，其他值均视为不开启。 | [optional] [default to false] |
+| **reposLimit** | **Integer**| 公开仓库列表的返回数量。只有开启 repos 时才有意义；如果单独传入 repos_limit，也会自动视为开启 repos。 | [optional] [default to 6] |
 
 ### Return type
 
@@ -170,7 +176,7 @@ import org.openapitools.client.api.SocialApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     SocialApi apiInstance = new SocialApi(defaultClient);
     String mid = "483307278"; // String | B站用户的mid（用户ID）
@@ -243,7 +249,7 @@ import org.openapitools.client.api.SocialApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     SocialApi apiInstance = new SocialApi(defaultClient);
     String mid = "672328094"; // String | 主播的用户ID (`mid`)。与 `room_id` 任选其一。
@@ -307,11 +313,11 @@ import org.openapitools.client.api.SocialApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     SocialApi apiInstance = new SocialApi(defaultClient);
     String oid = "1706416465"; // String | 目标评论区的ID。对于视频，这通常就是它的 `aid`。
-    String sort = "hot"; // String | 排序方式。支持 `0/time`（按时间）、`1/like`（按点赞）、`2/reply`（按回复数）、`3/hot/hottest/最热`（按最热）。默认为 `0/time`。
+    String sort = "time"; // String | 排序方式。支持 `0/time`（按时间）、`1/like`（按点赞）、`2/reply`（按回复数）、`3/hot/hottest/最热`（按最热）。默认为 `0/time`。
     String ps = "5"; // String | 每页获取的评论数量，范围是1到20。默认为 `20`。
     String pn = "1"; // String | 要获取的页码，从1开始。默认为 `1`。
     try {
@@ -333,7 +339,7 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **oid** | **String**| 目标评论区的ID。对于视频，这通常就是它的 &#x60;aid&#x60;。 | |
-| **sort** | **String**| 排序方式。支持 &#x60;0/time&#x60;（按时间）、&#x60;1/like&#x60;（按点赞）、&#x60;2/reply&#x60;（按回复数）、&#x60;3/hot/hottest/最热&#x60;（按最热）。默认为 &#x60;0/time&#x60;。 | [optional] |
+| **sort** | **String**| 排序方式。支持 &#x60;0/time&#x60;（按时间）、&#x60;1/like&#x60;（按点赞）、&#x60;2/reply&#x60;（按回复数）、&#x60;3/hot/hottest/最热&#x60;（按最热）。默认为 &#x60;0/time&#x60;。 | [optional] [enum: time, like, reply, hot] |
 | **ps** | **String**| 每页获取的评论数量，范围是1到20。默认为 &#x60;20&#x60;。 | [optional] |
 | **pn** | **String**| 要获取的页码，从1开始。默认为 &#x60;1&#x60;。 | [optional] |
 
@@ -375,7 +381,7 @@ import org.openapitools.client.api.SocialApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     SocialApi apiInstance = new SocialApi(defaultClient);
     String uid = "483307278"; // String | Bilibili用户的UID
@@ -440,7 +446,7 @@ import org.openapitools.client.api.SocialApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     SocialApi apiInstance = new SocialApi(defaultClient);
     String aid = "75836761"; // String | 视频的AV号 (aid)，纯数字格式。`aid`和`bvid`任选其一即可。
@@ -504,7 +510,7 @@ import org.openapitools.client.api.SocialApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     SocialApi apiInstance = new SocialApi(defaultClient);
     String groupId = "526357265"; // String | QQ群号，长度5-12位
@@ -562,13 +568,18 @@ No authorization required
 import org.openapitools.client.ApiClient;
 import org.openapitools.client.ApiException;
 import org.openapitools.client.Configuration;
+import org.openapitools.client.auth.*;
 import org.openapitools.client.models.*;
 import org.openapitools.client.api.SocialApi;
 
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
+    
+    // Configure HTTP bearer authorization: BearerAuth
+    HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
+    BearerAuth.setBearerToken("BEARER TOKEN");
 
     SocialApi apiInstance = new SocialApi(defaultClient);
     String qq = "10001"; // String | 需要查询的QQ号
@@ -598,7 +609,7 @@ public class Example {
 
 ### Authorization
 
-No authorization required
+[BearerAuth](../README.md#BearerAuth)
 
 ### HTTP request headers
 

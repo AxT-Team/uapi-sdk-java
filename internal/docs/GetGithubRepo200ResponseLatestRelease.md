@@ -8,12 +8,12 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**tagName** | **String** | 版本标签 |  [optional] |
-|**name** | **String** | 发布名称 |  [optional] |
-|**publishedAt** | **OffsetDateTime** | 发布时间 |  [optional] |
-|**htmlUrl** | **String** | Release 页面链接 |  [optional] |
-|**prerelease** | **Boolean** | 是否为预发布版本 |  [optional] |
 |**draft** | **Boolean** | 是否为草稿 |  [optional] |
+|**htmlUrl** | **String** | Release 页面链接 |  [optional] |
+|**name** | **String** | 发布名称 |  [optional] |
+|**prerelease** | **Boolean** | 是否为预发布版本 |  [optional] |
+|**publishedAt** | **OffsetDateTime** | 发布时间 |  [optional] |
+|**tagName** | **String** | 版本标签 |  [optional] |
 
 
 

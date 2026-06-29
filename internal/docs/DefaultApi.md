@@ -1,6 +1,6 @@
 # DefaultApi
 
-All URIs are relative to *https://uapis.cn/api/v1*
+All URIs are relative to *https://uapis.cn*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
@@ -31,7 +31,7 @@ import org.openapitools.client.api.DefaultApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     DefaultApi apiInstance = new DefaultApi(defaultClient);
     try {
@@ -89,7 +89,7 @@ import org.openapitools.client.api.DefaultApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     DefaultApi apiInstance = new DefaultApi(defaultClient);
     String keyword = "喵"; // String | 要分析的关键词，最长1,000字符。
@@ -153,7 +153,7 @@ import org.openapitools.client.api.DefaultApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     DefaultApi apiInstance = new DefaultApi(defaultClient);
     PostSearchAggregateRequest postSearchAggregateRequest = new PostSearchAggregateRequest(); // PostSearchAggregateRequest | 
@@ -219,7 +219,7 @@ import org.openapitools.client.api.DefaultApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     DefaultApi apiInstance = new DefaultApi(defaultClient);
     PostSensitiveWordAnalyzeRequest postSensitiveWordAnalyzeRequest = new PostSensitiveWordAnalyzeRequest(); // PostSensitiveWordAnalyzeRequest | 包含待检测关键词列表 `keywords` 的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。
@@ -284,7 +284,7 @@ import org.openapitools.client.api.DefaultApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     DefaultApi apiInstance = new DefaultApi(defaultClient);
     PostSensitiveWordQuickCheckRequest postSensitiveWordQuickCheckRequest = new PostSensitiveWordQuickCheckRequest(); // PostSensitiveWordQuickCheckRequest | 包含待检测文本 'text' 的JSON对象

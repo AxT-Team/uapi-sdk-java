@@ -7,10 +7,10 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**text** | **String** | 待转换的文本内容 |  |
 |**from** | [**FromEnum**](#FromEnum) | 源格式类型 |  |
-|**to** | [**ToEnum**](#ToEnum) | 目标格式类型 |  |
 |**options** | **Map&lt;String, Object&gt;** | 可选参数（预留，当前未使用） |  [optional] |
+|**text** | **String** | 待转换的文本内容 |  |
+|**to** | [**ToEnum**](#ToEnum) | 目标格式类型 |  |
 
 
 

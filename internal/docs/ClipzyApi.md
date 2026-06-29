@@ -1,6 +1,6 @@
 # ClipzyApi
 
-All URIs are relative to *https://uapis.cn/api/v1*
+All URIs are relative to *https://uapis.cn*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
@@ -29,7 +29,7 @@ import org.openapitools.client.api.ClipzyApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     ClipzyApi apiInstance = new ClipzyApi(defaultClient);
     String id = "PREF0Zv8Yj"; // String | 片段的唯一 ID。
@@ -93,7 +93,7 @@ import org.openapitools.client.api.ClipzyApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     ClipzyApi apiInstance = new ClipzyApi(defaultClient);
     String id = "PREF0Zv8Yj"; // String | 片段的唯一 ID。
@@ -130,7 +130,7 @@ No authorization required
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: text/plain, application/json
+ - **Accept**: text/plain; charset=utf-8, application/json
 
 ### HTTP response details
 | Status code | Description | Response headers |
@@ -160,7 +160,7 @@ import org.openapitools.client.api.ClipzyApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     ClipzyApi apiInstance = new ClipzyApi(defaultClient);
     PostClipzyStoreRequest postClipzyStoreRequest = new PostClipzyStoreRequest(); // PostClipzyStoreRequest | 包含加密数据和可选的TTL。

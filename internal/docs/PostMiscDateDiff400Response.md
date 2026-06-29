@@ -8,8 +8,8 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**errorCode** | **String** |  |  [optional] |
-|**errorMessage** | **String** |  |  [optional] |
 |**errorDetails** | **String** |  |  [optional] |
+|**errorMessage** | **String** |  |  [optional] |
 
 
 

@@ -1,6 +1,6 @@
 # TranslateApi
 
-All URIs are relative to *https://uapis.cn/api/v1*
+All URIs are relative to *https://uapis.cn*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
@@ -30,7 +30,7 @@ import org.openapitools.client.api.TranslateApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     TranslateApi apiInstance = new TranslateApi(defaultClient);
     try {
@@ -88,7 +88,7 @@ import org.openapitools.client.api.TranslateApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     TranslateApi apiInstance = new TranslateApi(defaultClient);
     String targetLang = "sq"; // String | 目标语言代码。请从[支持的语言列表](#enum-list)中选择一个语言代码。
@@ -111,7 +111,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **targetLang** | **String**| 目标语言代码。请从[支持的语言列表](#enum-list)中选择一个语言代码。 | [enum: sq, ga, et, ar, am, az, be, bg, eu, is, pl, bs-Latn, fa, da, de, ru, fr, tl, fi, fy, km, ka, gu, ht, ko, ha, kk, nl, gl, ca, cs, ky, kn, tlh, hr, otq, co, ku, la, lo, lv, lt, ro, lb, mg, mt, mr, ms, ml, mi, mk, mn, bn, my, mww, hmn, xh, zu, ne, no, pa, ps, pt, ny, ja, sv, sr-Latn, sr-Cyrl, st, sm, si, eo, sk, sl, sw, gd, so, ceb, te, ta, th, tg, tr, cy, zh-lzh, ur, uk, uz, haw, es, he, el, sd, hu, sn, hy, ig, it, yi, hi, id, en, su, jw, yua, yo, vi, zh, zh-TW] |
+| **targetLang** | **String**| 目标语言代码。请从[支持的语言列表](#enum-list)中选择一个语言代码。 | [enum: sq, ga, et, ar, am, az, be, bg, eu, is, pl, bs-Latn, fa, da, de, ru, fr, tl, fi, fy, km, ka, gu, ht, ko, ha, kk, nl, gl, ca, cs, ky, kn, tlh, hr, otq, co, ku, la, lo, lv, lt, ro, lb, mg, mt, mr, ms, ml, mi, mk, mn, bn, my, mww, hmn, xh, zu, ne, false, pa, ps, pt, ny, ja, sv, sr-Latn, sr-Cyrl, st, sm, si, eo, sk, sl, sw, gd, so, ceb, te, ta, th, tg, tr, cy, zh-lzh, ur, uk, uz, haw, es, he, el, sd, hu, sn, hy, ig, it, yi, hi, id, en, su, jw, yua, yo, vi, zh, zh-TW] |
 | **postAiTranslateRequest** | [**PostAiTranslateRequest**](PostAiTranslateRequest.md)|  | |
 
 ### Return type
@@ -156,7 +156,7 @@ import org.openapitools.client.api.TranslateApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     TranslateApi apiInstance = new TranslateApi(defaultClient);
     PostTranslateStreamRequest postTranslateStreamRequest = new PostTranslateStreamRequest(); // PostTranslateStreamRequest | 
@@ -220,7 +220,7 @@ import org.openapitools.client.api.TranslateApi;
 public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
-    defaultClient.setBasePath("https://uapis.cn/api/v1");
+    defaultClient.setBasePath("https://uapis.cn");
 
     TranslateApi apiInstance = new TranslateApi(defaultClient);
     String toLang = "sq"; // String | 目标语言代码。请从[支持的语言列表](#enum-list)中选择一个语言代码。
@@ -243,7 +243,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **toLang** | **String**| 目标语言代码。请从[支持的语言列表](#enum-list)中选择一个语言代码。 | [enum: sq, ga, et, ar, am, az, be, bg, eu, is, pl, bs-Latn, fa, da, de, ru, fr, tl, fi, fy, km, ka, gu, ht, ko, ha, kk, nl, gl, ca, cs, ky, kn, tlh, hr, otq, co, ku, la, lo, lv, lt, ro, lb, mg, mt, mr, ms, ml, mi, mk, mn, bn, my, mww, hmn, xh, zu, ne, no, pa, ps, pt, ny, ja, sv, sr-Latn, sr-Cyrl, st, sm, si, eo, sk, sl, sw, gd, so, ceb, te, ta, th, tg, tr, cy, zh-lzh, ur, uk, uz, haw, es, he, el, sd, hu, sn, hy, ig, it, yi, hi, id, en, su, jw, yua, yo, vi, zh, zh-TW] |
+| **toLang** | **String**| 目标语言代码。请从[支持的语言列表](#enum-list)中选择一个语言代码。 | [enum: sq, ga, et, ar, am, az, be, bg, eu, is, pl, bs-Latn, fa, da, de, ru, fr, tl, fi, fy, km, ka, gu, ht, ko, ha, kk, nl, gl, ca, cs, ky, kn, tlh, hr, otq, co, ku, la, lo, lv, lt, ro, lb, mg, mt, mr, ms, ml, mi, mk, mn, bn, my, mww, hmn, xh, zu, ne, false, pa, ps, pt, ny, ja, sv, sr-Latn, sr-Cyrl, st, sm, si, eo, sk, sl, sw, gd, so, ceb, te, ta, th, tg, tr, cy, zh-lzh, ur, uk, uz, haw, es, he, el, sd, hu, sn, hy, ig, it, yi, hi, id, en, su, jw, yua, yo, vi, zh, zh-TW] |
 | **postTranslateTextRequest** | [**PostTranslateTextRequest**](PostTranslateTextRequest.md)|  | |
 
 ### Return type

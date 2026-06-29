@@ -7,8 +7,8 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**question** | **String** |  |  [optional] |
 |**answer** | **String** |  |  [optional] |
+|**question** | **String** |  |  [optional] |
 
 
 
