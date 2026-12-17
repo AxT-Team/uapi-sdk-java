@@ -50,7 +50,7 @@ import org.openapitools.client.JSON;
 /**
  * PostTextMarkdownToHtmlRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-06-29T17:01:09.525839700+08:00[Asia/Hong_Kong]", comments = "Generator version: 7.17.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T19:41:11.771960566Z[Etc/UTC]", comments = "Generator version: 7.17.0")
 public class PostTextMarkdownToHtmlRequest {
   /**
    * 响应格式。传 &#x60;json&#x60; 时返回 JSON 包裹的 HTML 片段；传 &#x60;html&#x60; 时直接返回 &#x60;text/html&#x60;，并且响应内容会自动带完整的网页结构，适合浏览器预览或直接保存为网页文件。默认是 &#x60;json&#x60;。

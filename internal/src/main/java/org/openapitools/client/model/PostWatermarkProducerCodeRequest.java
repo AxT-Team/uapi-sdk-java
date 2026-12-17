@@ -50,7 +50,7 @@ import org.openapitools.client.JSON;
 /**
  * PostWatermarkProducerCodeRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-06-29T17:01:09.525839700+08:00[Asia/Hong_Kong]", comments = "Generator version: 7.17.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T19:41:11.771960566Z[Etc/UTC]", comments = "Generator version: 7.17.0")
 public class PostWatermarkProducerCodeRequest {
   /**
    * 主体绑定的证件类型。组织需使用统一社会信用代码；个人可选身份证、手机号、护照或网号。

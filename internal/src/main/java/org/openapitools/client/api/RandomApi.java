@@ -239,7 +239,7 @@ public class RandomApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> 成功！将随机图片以图片二进制 (image/jpeg) 直接返回给客户端，可直接在 &lt;img&gt; 标签中使用。 </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> 成功！将随机图片以图片二进制 (image/jpeg) 直接返回给客户端，可直接在 &#x60;&lt;img&gt;&#x60; 标签中使用。 </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> 未找到指定类别的图片。 </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> 服务器内部错误。 </td><td>  -  </td></tr>
      </table>
@@ -316,7 +316,7 @@ public class RandomApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> 成功！将随机图片以图片二进制 (image/jpeg) 直接返回给客户端，可直接在 &lt;img&gt; 标签中使用。 </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> 成功！将随机图片以图片二进制 (image/jpeg) 直接返回给客户端，可直接在 &#x60;&lt;img&gt;&#x60; 标签中使用。 </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> 未找到指定类别的图片。 </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> 服务器内部错误。 </td><td>  -  </td></tr>
      </table>
@@ -339,7 +339,7 @@ public class RandomApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> 成功！将随机图片以图片二进制 (image/jpeg) 直接返回给客户端，可直接在 &lt;img&gt; 标签中使用。 </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> 成功！将随机图片以图片二进制 (image/jpeg) 直接返回给客户端，可直接在 &#x60;&lt;img&gt;&#x60; 标签中使用。 </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> 未找到指定类别的图片。 </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> 服务器内部错误。 </td><td>  -  </td></tr>
      </table>
@@ -364,7 +364,7 @@ public class RandomApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> 成功！将随机图片以图片二进制 (image/jpeg) 直接返回给客户端，可直接在 &lt;img&gt; 标签中使用。 </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> 成功！将随机图片以图片二进制 (image/jpeg) 直接返回给客户端，可直接在 &#x60;&lt;img&gt;&#x60; 标签中使用。 </td><td>  -  </td></tr>
         <tr><td> 404 </td><td> 未找到指定类别的图片。 </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> 服务器内部错误。 </td><td>  -  </td></tr>
      </table>

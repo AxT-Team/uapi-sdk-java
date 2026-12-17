@@ -26,7 +26,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import org.openapitools.client.model.GetSocialBilibiliLiveroom200ResponseNewPendants;
-import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -55,7 +54,7 @@ import org.openapitools.client.JSON;
 /**
  * GetSocialBilibiliLiveroom200Response
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-06-29T17:01:09.525839700+08:00[Asia/Hong_Kong]", comments = "Generator version: 7.17.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T19:41:11.771960566Z[Etc/UTC]", comments = "Generator version: 7.17.0")
 public class GetSocialBilibiliLiveroom200Response {
   public static final String SERIALIZED_NAME_AREA_ID = "area_id";
   @SerializedName(SERIALIZED_NAME_AREA_ID)
@@ -580,20 +579,9 @@ public class GetSocialBilibiliLiveroom200Response {
         Objects.equals(this.userCover, getSocialBilibiliLiveroom200Response.userCover);
   }
 
-  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
-    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
-  }
-
   @Override
   public int hashCode() {
     return Objects.hash(areaId, areaName, attention, background, description, hotWords, isPortrait, keyframe, liveStatus, liveTime, newPendants, online, parentAreaId, parentAreaName, roomId, shortId, tags, title, uid, userCover);
-  }
-
-  private static <T> int hashCodeNullable(JsonNullable<T> a) {
-    if (a == null) {
-      return 1;
-    }
-    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override

@@ -170,6 +170,39 @@ public class Client {
         if ("arrayBuffer".equals(responseKind)) return raw;
         return text;
     }
+    public AiAndModelsApi aiAndModels() { return new AiAndModelsApi(); }
+    public class AiAndModelsApi {
+        public Object getAiModels(Map<String, Object> args) throws Exception {
+            Map<String, Object> q = new HashMap<>();
+            Map<String, Object> body = new HashMap<>();
+            Boolean disableCache = readDisableCache(args);
+            if ("query".equals("query") && args != null && args.containsKey("q")) q.put("q", args.get("q"));
+            if ("query".equals("query") && args != null && args.containsKey("provider")) q.put("provider", args.get("provider"));
+            if ("query".equals("query") && args != null && args.containsKey("type")) q.put("type", args.get("type"));
+            if ("query".equals("query") && args != null && args.containsKey("modality")) q.put("modality", args.get("modality"));
+            if ("query".equals("query") && args != null && args.containsKey("capability")) q.put("capability", args.get("capability"));
+            if ("query".equals("query") && args != null && args.containsKey("sort")) q.put("sort", args.get("sort"));
+            if ("query".equals("query") && args != null && args.containsKey("order")) q.put("order", args.get("order"));
+            if ("query".equals("query") && args != null && args.containsKey("page")) q.put("page", args.get("page"));
+            if ("query".equals("query") && args != null && args.containsKey("limit")) q.put("limit", args.get("limit"));
+            if (args != null && args.containsKey("_t")) q.put("_t", args.get("_t"));
+            String path = "/api/v1/ai/models";
+            String responseKind = "json";
+            return request("GET", path, q, body.isEmpty() ? null : body, disableCache, false, Arrays.asList(), responseKind);
+        }
+    }
+    public BillingApi billing() { return new BillingApi(); }
+    public class BillingApi {
+        public Object getBillingBalance(Map<String, Object> args) throws Exception {
+            Map<String, Object> q = new HashMap<>();
+            Map<String, Object> body = new HashMap<>();
+            Boolean disableCache = readDisableCache(args);
+            if (args != null && args.containsKey("_t")) q.put("_t", args.get("_t"));
+            String path = "/api/v1/billing/balance";
+            String responseKind = "json";
+            return request("GET", path, q, body.isEmpty() ? null : body, disableCache, false, Arrays.asList(), responseKind);
+        }
+    }
     public ClipzyZaiXianJianTieBanApi clipzyZaiXianJianTieBan() { return new ClipzyZaiXianJianTieBanApi(); }
     public class ClipzyZaiXianJianTieBanApi {
         public Object getClipzyGet(Map<String, Object> args) throws Exception {
@@ -277,8 +310,65 @@ public class Client {
             Boolean disableCache = readDisableCache(args);
             if ("query".equals("query") && args != null && args.containsKey("word")) q.put("word", args.get("word"));
             if ("query".equals("query") && args != null && args.containsKey("lang")) q.put("lang", args.get("lang"));
+            if ("query".equals("query") && args != null && args.containsKey("engine")) q.put("engine", args.get("engine"));
             if (args != null && args.containsKey("_t")) q.put("_t", args.get("_t"));
             String path = "/api/v1/dictionary/lookup";
+            String responseKind = "json";
+            return request("GET", path, q, body.isEmpty() ? null : body, disableCache, false, Arrays.asList(), responseKind);
+        }
+        public Object getDictionarySuggest(Map<String, Object> args) throws Exception {
+            Map<String, Object> q = new HashMap<>();
+            Map<String, Object> body = new HashMap<>();
+            Boolean disableCache = readDisableCache(args);
+            if ("query".equals("query") && args != null && args.containsKey("q")) q.put("q", args.get("q"));
+            if ("query".equals("query") && args != null && args.containsKey("limit")) q.put("limit", args.get("limit"));
+            if (args != null && args.containsKey("_t")) q.put("_t", args.get("_t"));
+            String path = "/api/v1/dictionary/suggest";
+            String responseKind = "json";
+            return request("GET", path, q, body.isEmpty() ? null : body, disableCache, false, Arrays.asList(), responseKind);
+        }
+    }
+    public FoodApi food() { return new FoodApi(); }
+    public class FoodApi {
+        public Object getFoodIngredient(Map<String, Object> args) throws Exception {
+            Map<String, Object> q = new HashMap<>();
+            Map<String, Object> body = new HashMap<>();
+            Boolean disableCache = readDisableCache(args);
+            if ("query".equals("query") && args != null && args.containsKey("keyword")) q.put("keyword", args.get("keyword"));
+            if ("query".equals("query") && args != null && args.containsKey("page")) q.put("page", args.get("page"));
+            if (args != null && args.containsKey("_t")) q.put("_t", args.get("_t"));
+            String path = "/api/v1/food/ingredient";
+            String responseKind = "json";
+            return request("GET", path, q, body.isEmpty() ? null : body, disableCache, false, Arrays.asList(), responseKind);
+        }
+        public Object getFoodIngredientDetail(Map<String, Object> args) throws Exception {
+            Map<String, Object> q = new HashMap<>();
+            Map<String, Object> body = new HashMap<>();
+            Boolean disableCache = readDisableCache(args);
+            if ("query".equals("query") && args != null && args.containsKey("name")) q.put("name", args.get("name"));
+            if ("query".equals("query") && args != null && args.containsKey("code")) q.put("code", args.get("code"));
+            if (args != null && args.containsKey("_t")) q.put("_t", args.get("_t"));
+            String path = "/api/v1/food/ingredient/detail";
+            String responseKind = "json";
+            return request("GET", path, q, body.isEmpty() ? null : body, disableCache, false, Arrays.asList(), responseKind);
+        }
+        public Object getFoodRecipe(Map<String, Object> args) throws Exception {
+            Map<String, Object> q = new HashMap<>();
+            Map<String, Object> body = new HashMap<>();
+            Boolean disableCache = readDisableCache(args);
+            if ("query".equals("query") && args != null && args.containsKey("keyword")) q.put("keyword", args.get("keyword"));
+            if (args != null && args.containsKey("_t")) q.put("_t", args.get("_t"));
+            String path = "/api/v1/food/recipe";
+            String responseKind = "json";
+            return request("GET", path, q, body.isEmpty() ? null : body, disableCache, false, Arrays.asList(), responseKind);
+        }
+        public Object getFoodRecipeDetail(Map<String, Object> args) throws Exception {
+            Map<String, Object> q = new HashMap<>();
+            Map<String, Object> body = new HashMap<>();
+            Boolean disableCache = readDisableCache(args);
+            if ("query".equals("query") && args != null && args.containsKey("id")) q.put("id", args.get("id"));
+            if (args != null && args.containsKey("_t")) q.put("_t", args.get("_t"));
+            String path = "/api/v1/food/recipe/detail";
             String responseKind = "json";
             return request("GET", path, q, body.isEmpty() ? null : body, disableCache, false, Arrays.asList(), responseKind);
         }
@@ -291,6 +381,16 @@ public class Client {
             Boolean disableCache = readDisableCache(args);
             if (args != null && args.containsKey("_t")) q.put("_t", args.get("_t"));
             String path = "/api/v1/game/epic-free";
+            String responseKind = "json";
+            return request("GET", path, q, body.isEmpty() ? null : body, disableCache, false, Arrays.asList(), responseKind);
+        }
+        public Object getGameMinecraftBedrockstatus(Map<String, Object> args) throws Exception {
+            Map<String, Object> q = new HashMap<>();
+            Map<String, Object> body = new HashMap<>();
+            Boolean disableCache = readDisableCache(args);
+            if ("query".equals("query") && args != null && args.containsKey("server")) q.put("server", args.get("server"));
+            if (args != null && args.containsKey("_t")) q.put("_t", args.get("_t"));
+            String path = "/api/v1/game/minecraft/bedrockstatus";
             String responseKind = "json";
             return request("GET", path, q, body.isEmpty() ? null : body, disableCache, false, Arrays.asList(), responseKind);
         }
@@ -397,6 +497,7 @@ public class Client {
             if ("query".equals("query") && args != null && args.containsKey("date")) q.put("date", args.get("date"));
             if ("query".equals("query") && args != null && args.containsKey("random")) q.put("random", args.get("random"));
             if ("query".equals("query") && args != null && args.containsKey("resolution")) q.put("resolution", args.get("resolution"));
+            if ("query".equals("query") && args != null && args.containsKey("market")) q.put("market", args.get("market"));
             if ("query".equals("query") && args != null && args.containsKey("format")) q.put("format", args.get("format"));
             if (args != null && args.containsKey("_t")) q.put("_t", args.get("_t"));
             String path = "/api/v1/image/bing-daily";
@@ -492,6 +593,26 @@ public class Client {
             String path = "/api/v1/image/frombase64";
             String responseKind = "json";
             return request("POST", path, q, body.isEmpty() ? null : body, disableCache, false, Arrays.asList(), responseKind);
+        }
+        public Object postImageMatting(Map<String, Object> args) throws Exception {
+            Map<String, Object> q = new HashMap<>();
+            Map<String, Object> body = new HashMap<>();
+            Boolean disableCache = readDisableCache(args);
+            if (args != null && args.containsKey("_t")) q.put("_t", args.get("_t"));
+            if (args != null && args.containsKey("background_color")) body.put("background_color", args.get("background_color"));
+            if (args != null && args.containsKey("feather_px")) body.put("feather_px", args.get("feather_px"));
+            if (args != null && args.containsKey("file")) body.put("file", args.get("file"));
+            if (args != null && args.containsKey("image_base64")) body.put("image_base64", args.get("image_base64"));
+            if (args != null && args.containsKey("image_name")) body.put("image_name", args.get("image_name"));
+            if (args != null && args.containsKey("jpeg_quality")) body.put("jpeg_quality", args.get("jpeg_quality"));
+            if (args != null && args.containsKey("model")) body.put("model", args.get("model"));
+            if (args != null && args.containsKey("out_format")) body.put("out_format", args.get("out_format"));
+            if (args != null && args.containsKey("output")) body.put("output", args.get("output"));
+            if (args != null && args.containsKey("threshold")) body.put("threshold", args.get("threshold"));
+            if (args != null && args.containsKey("url")) body.put("url", args.get("url"));
+            String path = "/api/v1/image/matting";
+            String responseKind = "json";
+            return request("POST", path, q, body.isEmpty() ? null : body, disableCache, true, Arrays.asList("file"), responseKind);
         }
         public Object postImageMotou(Map<String, Object> args) throws Exception {
             Map<String, Object> q = new HashMap<>();
@@ -605,6 +726,7 @@ public class Client {
             if ("query".equals("query") && args != null && args.containsKey("year")) q.put("year", args.get("year"));
             if ("query".equals("query") && args != null && args.containsKey("timezone")) q.put("timezone", args.get("timezone"));
             if ("query".equals("query") && args != null && args.containsKey("holiday_type")) q.put("holiday_type", args.get("holiday_type"));
+            if ("query".equals("query") && args != null && args.containsKey("region")) q.put("region", args.get("region"));
             if ("query".equals("query") && args != null && args.containsKey("include_nearby")) q.put("include_nearby", args.get("include_nearby"));
             if ("query".equals("query") && args != null && args.containsKey("nearby_limit")) q.put("nearby_limit", args.get("nearby_limit"));
             if ("query".equals("query") && args != null && args.containsKey("exclude_past")) q.put("exclude_past", args.get("exclude_past"));
@@ -723,6 +845,7 @@ public class Client {
             if ("query".equals("query") && args != null && args.containsKey("tracking_number")) q.put("tracking_number", args.get("tracking_number"));
             if ("query".equals("query") && args != null && args.containsKey("carrier_code")) q.put("carrier_code", args.get("carrier_code"));
             if ("query".equals("query") && args != null && args.containsKey("phone")) q.put("phone", args.get("phone"));
+            if ("query".equals("query") && args != null && args.containsKey("refresh")) q.put("refresh", args.get("refresh"));
             if (args != null && args.containsKey("_t")) q.put("_t", args.get("_t"));
             String path = "/api/v1/misc/tracking/query";
             String responseKind = "json";
@@ -901,6 +1024,40 @@ public class Client {
             String responseKind = "json";
             return request("GET", path, q, body.isEmpty() ? null : body, disableCache, false, Arrays.asList(), responseKind);
         }
+        public Object getSayingDaily(Map<String, Object> args) throws Exception {
+            Map<String, Object> q = new HashMap<>();
+            Map<String, Object> body = new HashMap<>();
+            Boolean disableCache = readDisableCache(args);
+            if ("query".equals("query") && args != null && args.containsKey("source")) q.put("source", args.get("source"));
+            if ("query".equals("query") && args != null && args.containsKey("category")) q.put("category", args.get("category"));
+            if ("query".equals("query") && args != null && args.containsKey("tag")) q.put("tag", args.get("tag"));
+            if (args != null && args.containsKey("_t")) q.put("_t", args.get("_t"));
+            String path = "/api/v1/saying/daily";
+            String responseKind = "json";
+            return request("GET", path, q, body.isEmpty() ? null : body, disableCache, false, Arrays.asList(), responseKind);
+        }
+        public Object getSayingList(Map<String, Object> args) throws Exception {
+            Map<String, Object> q = new HashMap<>();
+            Map<String, Object> body = new HashMap<>();
+            Boolean disableCache = readDisableCache(args);
+            if ("query".equals("query") && args != null && args.containsKey("source")) q.put("source", args.get("source"));
+            if (args != null && args.containsKey("_t")) q.put("_t", args.get("_t"));
+            String path = "/api/v1/saying/list";
+            String responseKind = "json";
+            return request("GET", path, q, body.isEmpty() ? null : body, disableCache, false, Arrays.asList(), responseKind);
+        }
+        public Object getSayingMoment(Map<String, Object> args) throws Exception {
+            Map<String, Object> q = new HashMap<>();
+            Map<String, Object> body = new HashMap<>();
+            Boolean disableCache = readDisableCache(args);
+            if ("query".equals("query") && args != null && args.containsKey("source")) q.put("source", args.get("source"));
+            if ("query".equals("query") && args != null && args.containsKey("category")) q.put("category", args.get("category"));
+            if ("query".equals("query") && args != null && args.containsKey("tag")) q.put("tag", args.get("tag"));
+            if (args != null && args.containsKey("_t")) q.put("_t", args.get("_t"));
+            String path = "/api/v1/saying/moment";
+            String responseKind = "json";
+            return request("GET", path, q, body.isEmpty() ? null : body, disableCache, false, Arrays.asList(), responseKind);
+        }
         public Object getSayingRandom(Map<String, Object> args) throws Exception {
             Map<String, Object> q = new HashMap<>();
             Map<String, Object> body = new HashMap<>();
@@ -914,6 +1071,33 @@ public class Client {
             String path = "/api/v1/saying/random";
             String responseKind = "json";
             return request("GET", path, q, body.isEmpty() ? null : body, disableCache, false, Arrays.asList(), responseKind);
+        }
+        public Object getSayingRecommend(Map<String, Object> args) throws Exception {
+            Map<String, Object> q = new HashMap<>();
+            Map<String, Object> body = new HashMap<>();
+            Boolean disableCache = readDisableCache(args);
+            if ("query".equals("query") && args != null && args.containsKey("scene")) q.put("scene", args.get("scene"));
+            if ("query".equals("query") && args != null && args.containsKey("source")) q.put("source", args.get("source"));
+            if ("query".equals("query") && args != null && args.containsKey("category")) q.put("category", args.get("category"));
+            if ("query".equals("query") && args != null && args.containsKey("tag")) q.put("tag", args.get("tag"));
+            if (args != null && args.containsKey("_t")) q.put("_t", args.get("_t"));
+            String path = "/api/v1/saying/recommend";
+            String responseKind = "json";
+            return request("GET", path, q, body.isEmpty() ? null : body, disableCache, false, Arrays.asList(), responseKind);
+        }
+        public Object postSayingMatch(Map<String, Object> args) throws Exception {
+            Map<String, Object> q = new HashMap<>();
+            Map<String, Object> body = new HashMap<>();
+            Boolean disableCache = readDisableCache(args);
+            if (args != null && args.containsKey("_t")) q.put("_t", args.get("_t"));
+            if (args != null && args.containsKey("category")) body.put("category", args.get("category"));
+            if (args != null && args.containsKey("limit")) body.put("limit", args.get("limit"));
+            if (args != null && args.containsKey("source")) body.put("source", args.get("source"));
+            if (args != null && args.containsKey("tag")) body.put("tag", args.get("tag"));
+            if (args != null && args.containsKey("text")) body.put("text", args.get("text"));
+            String path = "/api/v1/saying/match";
+            String responseKind = "json";
+            return request("POST", path, q, body.isEmpty() ? null : body, disableCache, false, Arrays.asList(), responseKind);
         }
     }
     public RandomApi random() { return new RandomApi(); }
@@ -1071,6 +1255,25 @@ public class Client {
     }
     public StatusApi status() { return new StatusApi(); }
     public class StatusApi {
+        public Object getStatusInfo(Map<String, Object> args) throws Exception {
+            Map<String, Object> q = new HashMap<>();
+            Map<String, Object> body = new HashMap<>();
+            Boolean disableCache = readDisableCache(args);
+            if (args != null && args.containsKey("_t")) q.put("_t", args.get("_t"));
+            String path = "/api/v1/status/info";
+            String responseKind = "json";
+            return request("GET", path, q, body.isEmpty() ? null : body, disableCache, false, Arrays.asList(), responseKind);
+        }
+        public Object getStatusOverview(Map<String, Object> args) throws Exception {
+            Map<String, Object> q = new HashMap<>();
+            Map<String, Object> body = new HashMap<>();
+            Boolean disableCache = readDisableCache(args);
+            if ("query".equals("query") && args != null && args.containsKey("days")) q.put("days", args.get("days"));
+            if (args != null && args.containsKey("_t")) q.put("_t", args.get("_t"));
+            String path = "/api/v1/status/overview";
+            String responseKind = "json";
+            return request("GET", path, q, body.isEmpty() ? null : body, disableCache, false, Arrays.asList(), responseKind);
+        }
         public Object getStatusRatelimit(Map<String, Object> args) throws Exception {
             Map<String, Object> q = new HashMap<>();
             Map<String, Object> body = new HashMap<>();
@@ -1340,6 +1543,24 @@ public class Client {
             return request("POST", path, q, body.isEmpty() ? null : body, disableCache, false, Arrays.asList(), responseKind);
         }
     }
+    public DaiMaZhiXingApi daiMaZhiXing() { return new DaiMaZhiXingApi(); }
+    public class DaiMaZhiXingApi {
+        public Object postExecutionRun(Map<String, Object> args) throws Exception {
+            Map<String, Object> q = new HashMap<>();
+            Map<String, Object> body = new HashMap<>();
+            Boolean disableCache = readDisableCache(args);
+            if (args != null && args.containsKey("_t")) q.put("_t", args.get("_t"));
+            if (args != null && args.containsKey("code")) body.put("code", args.get("code"));
+            if (args != null && args.containsKey("language")) body.put("language", args.get("language"));
+            if (args != null && args.containsKey("network")) body.put("network", args.get("network"));
+            if (args != null && args.containsKey("packs")) body.put("packs", args.get("packs"));
+            if (args != null && args.containsKey("stdin")) body.put("stdin", args.get("stdin"));
+            if (args != null && args.containsKey("timeout_ms")) body.put("timeout_ms", args.get("timeout_ms"));
+            String path = "/api/v1/execution/run";
+            String responseKind = "json";
+            return request("POST", path, q, body.isEmpty() ? null : body, disableCache, false, Arrays.asList(), responseKind);
+        }
+    }
     public MinGanCiShiBieApi minGanCiShiBie() { return new MinGanCiShiBieApi(); }
     public class MinGanCiShiBieApi {
         public Object getSensitiveWordAnalyzeQuery(Map<String, Object> args) throws Exception {
@@ -1357,6 +1578,7 @@ public class Client {
             Map<String, Object> body = new HashMap<>();
             Boolean disableCache = readDisableCache(args);
             if (args != null && args.containsKey("_t")) q.put("_t", args.get("_t"));
+            if (args != null && args.containsKey("keyword")) body.put("keyword", args.get("keyword"));
             if (args != null && args.containsKey("keywords")) body.put("keywords", args.get("keywords"));
             String path = "/api/v1/sensitive-word/analyze";
             String responseKind = "json";

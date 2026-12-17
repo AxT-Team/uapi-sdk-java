@@ -51,7 +51,7 @@ import org.openapitools.client.JSON;
 /**
  * 当前文字片段的矩形坐标。只有在 &#x60;need_location&#x3D;true&#x60; 时才会返回。
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-06-29T17:01:09.525839700+08:00[Asia/Hong_Kong]", comments = "Generator version: 7.17.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T19:41:11.771960566Z[Etc/UTC]", comments = "Generator version: 7.17.0")
 public class PostImageOcr200ResponseWordsResultInnerLocation {
   public static final String SERIALIZED_NAME_HEIGHT = "height";
   @SerializedName(SERIALIZED_NAME_HEIGHT)

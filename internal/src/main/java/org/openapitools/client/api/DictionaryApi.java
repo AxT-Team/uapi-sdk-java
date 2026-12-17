@@ -33,6 +33,8 @@ import org.openapitools.client.model.GetDictionaryAudio502Response;
 import org.openapitools.client.model.GetDictionaryLookup200Response;
 import org.openapitools.client.model.GetDictionaryLookup404Response;
 import org.openapitools.client.model.GetDictionaryLookup502Response;
+import org.openapitools.client.model.GetDictionarySuggest200Response;
+import org.openapitools.client.model.GetDictionarySuggest502Response;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -240,6 +242,7 @@ public class DictionaryApi {
      * Build call for getDictionaryLookup
      * @param word 要查询的英文单词，长度不超过 64 个字符。 (required)
      * @param lang 目标语种。目前仅支持 en（默认）。 (optional, default to en)
+     * @param engine 查询引擎。设为 local 时走高速模式，延迟更低；不传则使用默认查询方式。 (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -255,7 +258,7 @@ public class DictionaryApi {
      * Interactive API reference
      * @see <a href="https://uapis.cn/docs/api-reference/get-dictionary-lookup">单词查询 Documentation</a>
      */
-    public okhttp3.Call getDictionaryLookupCall(@javax.annotation.Nonnull String word, @javax.annotation.Nullable String lang, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call getDictionaryLookupCall(@javax.annotation.Nonnull String word, @javax.annotation.Nullable String lang, @javax.annotation.Nullable String engine, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -288,6 +291,10 @@ public class DictionaryApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("lang", lang));
         }
 
+        if (engine != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("engine", engine));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -308,13 +315,13 @@ public class DictionaryApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getDictionaryLookupValidateBeforeCall(@javax.annotation.Nonnull String word, @javax.annotation.Nullable String lang, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getDictionaryLookupValidateBeforeCall(@javax.annotation.Nonnull String word, @javax.annotation.Nullable String lang, @javax.annotation.Nullable String engine, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'word' is set
         if (word == null) {
             throw new ApiException("Missing the required parameter 'word' when calling getDictionaryLookup(Async)");
         }
 
-        return getDictionaryLookupCall(word, lang, _callback);
+        return getDictionaryLookupCall(word, lang, engine, _callback);
 
     }
 
@@ -323,6 +330,7 @@ public class DictionaryApi {
      * 想在自己的背单词应用、阅读插件或聊天机器人里加个查词功能？输入一个英文单词，就能立刻拿到一本详尽的“微型词典”。  ## 功能概述 传入你要查询的英文单词，接口会返回一整份全方位的词条数据。数据结构是高度动态的——如果某个单词没有常见词组或近义词，对应的字段会自动省略，方便前端精简渲染。  ## 返回内容涵盖 - **音标与发音** (&#x60;phonetics&#x60;)：包含英式（UK）与美式（US）音标，以及可直接在前端播放的发音音频链接。 - **中文释义** (&#x60;definitions&#x60;)：按词性归类的中文翻译。 - **英英释义** (&#x60;english_definitions&#x60;)：英文原汁原味的解释及附带的短例句。 - **词形变化** (&#x60;word_forms&#x60;)：复数、过去式、比较级等形态转换。 - **词组与近义词** (&#x60;phrases&#x60; / &#x60;synonyms&#x60;)：常见的搭配词组，以及按词性归类的近义词。 - **双语例句** (&#x60;examples&#x60;)：真实语境下的中英双语例句。
      * @param word 要查询的英文单词，长度不超过 64 个字符。 (required)
      * @param lang 目标语种。目前仅支持 en（默认）。 (optional, default to en)
+     * @param engine 查询引擎。设为 local 时走高速模式，延迟更低；不传则使用默认查询方式。 (optional)
      * @return GetDictionaryLookup200Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -337,8 +345,8 @@ public class DictionaryApi {
      * Interactive API reference
      * @see <a href="https://uapis.cn/docs/api-reference/get-dictionary-lookup">单词查询 Documentation</a>
      */
-    public GetDictionaryLookup200Response getDictionaryLookup(@javax.annotation.Nonnull String word, @javax.annotation.Nullable String lang) throws ApiException {
-        ApiResponse<GetDictionaryLookup200Response> localVarResp = getDictionaryLookupWithHttpInfo(word, lang);
+    public GetDictionaryLookup200Response getDictionaryLookup(@javax.annotation.Nonnull String word, @javax.annotation.Nullable String lang, @javax.annotation.Nullable String engine) throws ApiException {
+        ApiResponse<GetDictionaryLookup200Response> localVarResp = getDictionaryLookupWithHttpInfo(word, lang, engine);
         return localVarResp.getData();
     }
 
@@ -347,6 +355,7 @@ public class DictionaryApi {
      * 想在自己的背单词应用、阅读插件或聊天机器人里加个查词功能？输入一个英文单词，就能立刻拿到一本详尽的“微型词典”。  ## 功能概述 传入你要查询的英文单词，接口会返回一整份全方位的词条数据。数据结构是高度动态的——如果某个单词没有常见词组或近义词，对应的字段会自动省略，方便前端精简渲染。  ## 返回内容涵盖 - **音标与发音** (&#x60;phonetics&#x60;)：包含英式（UK）与美式（US）音标，以及可直接在前端播放的发音音频链接。 - **中文释义** (&#x60;definitions&#x60;)：按词性归类的中文翻译。 - **英英释义** (&#x60;english_definitions&#x60;)：英文原汁原味的解释及附带的短例句。 - **词形变化** (&#x60;word_forms&#x60;)：复数、过去式、比较级等形态转换。 - **词组与近义词** (&#x60;phrases&#x60; / &#x60;synonyms&#x60;)：常见的搭配词组，以及按词性归类的近义词。 - **双语例句** (&#x60;examples&#x60;)：真实语境下的中英双语例句。
      * @param word 要查询的英文单词，长度不超过 64 个字符。 (required)
      * @param lang 目标语种。目前仅支持 en（默认）。 (optional, default to en)
+     * @param engine 查询引擎。设为 local 时走高速模式，延迟更低；不传则使用默认查询方式。 (optional)
      * @return ApiResponse&lt;GetDictionaryLookup200Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -361,8 +370,8 @@ public class DictionaryApi {
      * Interactive API reference
      * @see <a href="https://uapis.cn/docs/api-reference/get-dictionary-lookup">单词查询 Documentation</a>
      */
-    public ApiResponse<GetDictionaryLookup200Response> getDictionaryLookupWithHttpInfo(@javax.annotation.Nonnull String word, @javax.annotation.Nullable String lang) throws ApiException {
-        okhttp3.Call localVarCall = getDictionaryLookupValidateBeforeCall(word, lang, null);
+    public ApiResponse<GetDictionaryLookup200Response> getDictionaryLookupWithHttpInfo(@javax.annotation.Nonnull String word, @javax.annotation.Nullable String lang, @javax.annotation.Nullable String engine) throws ApiException {
+        okhttp3.Call localVarCall = getDictionaryLookupValidateBeforeCall(word, lang, engine, null);
         Type localVarReturnType = new TypeToken<GetDictionaryLookup200Response>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -372,6 +381,7 @@ public class DictionaryApi {
      * 想在自己的背单词应用、阅读插件或聊天机器人里加个查词功能？输入一个英文单词，就能立刻拿到一本详尽的“微型词典”。  ## 功能概述 传入你要查询的英文单词，接口会返回一整份全方位的词条数据。数据结构是高度动态的——如果某个单词没有常见词组或近义词，对应的字段会自动省略，方便前端精简渲染。  ## 返回内容涵盖 - **音标与发音** (&#x60;phonetics&#x60;)：包含英式（UK）与美式（US）音标，以及可直接在前端播放的发音音频链接。 - **中文释义** (&#x60;definitions&#x60;)：按词性归类的中文翻译。 - **英英释义** (&#x60;english_definitions&#x60;)：英文原汁原味的解释及附带的短例句。 - **词形变化** (&#x60;word_forms&#x60;)：复数、过去式、比较级等形态转换。 - **词组与近义词** (&#x60;phrases&#x60; / &#x60;synonyms&#x60;)：常见的搭配词组，以及按词性归类的近义词。 - **双语例句** (&#x60;examples&#x60;)：真实语境下的中英双语例句。
      * @param word 要查询的英文单词，长度不超过 64 个字符。 (required)
      * @param lang 目标语种。目前仅支持 en（默认）。 (optional, default to en)
+     * @param engine 查询引擎。设为 local 时走高速模式，延迟更低；不传则使用默认查询方式。 (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -387,10 +397,164 @@ public class DictionaryApi {
      * Interactive API reference
      * @see <a href="https://uapis.cn/docs/api-reference/get-dictionary-lookup">单词查询 Documentation</a>
      */
-    public okhttp3.Call getDictionaryLookupAsync(@javax.annotation.Nonnull String word, @javax.annotation.Nullable String lang, final ApiCallback<GetDictionaryLookup200Response> _callback) throws ApiException {
+    public okhttp3.Call getDictionaryLookupAsync(@javax.annotation.Nonnull String word, @javax.annotation.Nullable String lang, @javax.annotation.Nullable String engine, final ApiCallback<GetDictionaryLookup200Response> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getDictionaryLookupValidateBeforeCall(word, lang, _callback);
+        okhttp3.Call localVarCall = getDictionaryLookupValidateBeforeCall(word, lang, engine, _callback);
         Type localVarReturnType = new TypeToken<GetDictionaryLookup200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getDictionarySuggest
+     * @param q 要联想的英文前缀，长度不超过 64 个字符（也支持使用参数名 word）。 (required)
+     * @param limit 最多返回多少条候选词。默认 10，最大 30。 (optional, default to 10)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 查询成功，返回单词推荐列表。如果没有匹配项，suggestions 将为空数组。 </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> 参数错误。例如 q 参数为空、长度超限，或 limit 不在合法范围内。 </td><td>  -  </td></tr>
+        <tr><td> 502 </td><td> 服务暂时不可用，请稍后重试。 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/get-dictionary-suggest">词典推荐语 Documentation</a>
+     */
+    public okhttp3.Call getDictionarySuggestCall(@javax.annotation.Nonnull String q, @javax.annotation.Nullable Integer limit, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/dictionary/suggest";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (q != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("q", q));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getDictionarySuggestValidateBeforeCall(@javax.annotation.Nonnull String q, @javax.annotation.Nullable Integer limit, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'q' is set
+        if (q == null) {
+            throw new ApiException("Missing the required parameter 'q' when calling getDictionarySuggest(Async)");
+        }
+
+        return getDictionarySuggestCall(q, limit, _callback);
+
+    }
+
+    /**
+     * 词典推荐语
+     * 想在查词框里加上“边输入边联想”的丝滑体验？用户刚敲下几个字母，就能立刻看到相关的候选词，这就是这个接口的拿手好戏。  ## 功能概述 传入用户正在输入的前缀 &#x60;q&#x60;（也兼容参数名 &#x60;word&#x60;），接口会快速返回一组匹配的候选单词，并附带简短的中文释义。用户选中某个词后，你可以再拿它去调用[单词查询](/docs/api-reference/get-dictionary-lookup)接口获取完整的词条详情。  ## 返回内容涵盖 - **query**：本次实际参与匹配的查询前缀。 - **count**：返回的候选词数量。 - **suggestions**：推荐列表数组。每项包含 &#x60;word&#x60;（候选词）和可选的 &#x60;meaning&#x60;（简短释义）。  ## 使用须知 **空结果处理** 当输入的前缀没有匹配到任何单词时，接口会正常返回 HTTP 200，并且 &#x60;suggestions&#x60; 会是一个空数组 &#x60;[]&#x60;。在前端对接时，直接将候选列表置空即可，无需将其当做异常错误来处理。
+     * @param q 要联想的英文前缀，长度不超过 64 个字符（也支持使用参数名 word）。 (required)
+     * @param limit 最多返回多少条候选词。默认 10，最大 30。 (optional, default to 10)
+     * @return GetDictionarySuggest200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 查询成功，返回单词推荐列表。如果没有匹配项，suggestions 将为空数组。 </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> 参数错误。例如 q 参数为空、长度超限，或 limit 不在合法范围内。 </td><td>  -  </td></tr>
+        <tr><td> 502 </td><td> 服务暂时不可用，请稍后重试。 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/get-dictionary-suggest">词典推荐语 Documentation</a>
+     */
+    public GetDictionarySuggest200Response getDictionarySuggest(@javax.annotation.Nonnull String q, @javax.annotation.Nullable Integer limit) throws ApiException {
+        ApiResponse<GetDictionarySuggest200Response> localVarResp = getDictionarySuggestWithHttpInfo(q, limit);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 词典推荐语
+     * 想在查词框里加上“边输入边联想”的丝滑体验？用户刚敲下几个字母，就能立刻看到相关的候选词，这就是这个接口的拿手好戏。  ## 功能概述 传入用户正在输入的前缀 &#x60;q&#x60;（也兼容参数名 &#x60;word&#x60;），接口会快速返回一组匹配的候选单词，并附带简短的中文释义。用户选中某个词后，你可以再拿它去调用[单词查询](/docs/api-reference/get-dictionary-lookup)接口获取完整的词条详情。  ## 返回内容涵盖 - **query**：本次实际参与匹配的查询前缀。 - **count**：返回的候选词数量。 - **suggestions**：推荐列表数组。每项包含 &#x60;word&#x60;（候选词）和可选的 &#x60;meaning&#x60;（简短释义）。  ## 使用须知 **空结果处理** 当输入的前缀没有匹配到任何单词时，接口会正常返回 HTTP 200，并且 &#x60;suggestions&#x60; 会是一个空数组 &#x60;[]&#x60;。在前端对接时，直接将候选列表置空即可，无需将其当做异常错误来处理。
+     * @param q 要联想的英文前缀，长度不超过 64 个字符（也支持使用参数名 word）。 (required)
+     * @param limit 最多返回多少条候选词。默认 10，最大 30。 (optional, default to 10)
+     * @return ApiResponse&lt;GetDictionarySuggest200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 查询成功，返回单词推荐列表。如果没有匹配项，suggestions 将为空数组。 </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> 参数错误。例如 q 参数为空、长度超限，或 limit 不在合法范围内。 </td><td>  -  </td></tr>
+        <tr><td> 502 </td><td> 服务暂时不可用，请稍后重试。 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/get-dictionary-suggest">词典推荐语 Documentation</a>
+     */
+    public ApiResponse<GetDictionarySuggest200Response> getDictionarySuggestWithHttpInfo(@javax.annotation.Nonnull String q, @javax.annotation.Nullable Integer limit) throws ApiException {
+        okhttp3.Call localVarCall = getDictionarySuggestValidateBeforeCall(q, limit, null);
+        Type localVarReturnType = new TypeToken<GetDictionarySuggest200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 词典推荐语 (asynchronously)
+     * 想在查词框里加上“边输入边联想”的丝滑体验？用户刚敲下几个字母，就能立刻看到相关的候选词，这就是这个接口的拿手好戏。  ## 功能概述 传入用户正在输入的前缀 &#x60;q&#x60;（也兼容参数名 &#x60;word&#x60;），接口会快速返回一组匹配的候选单词，并附带简短的中文释义。用户选中某个词后，你可以再拿它去调用[单词查询](/docs/api-reference/get-dictionary-lookup)接口获取完整的词条详情。  ## 返回内容涵盖 - **query**：本次实际参与匹配的查询前缀。 - **count**：返回的候选词数量。 - **suggestions**：推荐列表数组。每项包含 &#x60;word&#x60;（候选词）和可选的 &#x60;meaning&#x60;（简短释义）。  ## 使用须知 **空结果处理** 当输入的前缀没有匹配到任何单词时，接口会正常返回 HTTP 200，并且 &#x60;suggestions&#x60; 会是一个空数组 &#x60;[]&#x60;。在前端对接时，直接将候选列表置空即可，无需将其当做异常错误来处理。
+     * @param q 要联想的英文前缀，长度不超过 64 个字符（也支持使用参数名 word）。 (required)
+     * @param limit 最多返回多少条候选词。默认 10，最大 30。 (optional, default to 10)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 查询成功，返回单词推荐列表。如果没有匹配项，suggestions 将为空数组。 </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> 参数错误。例如 q 参数为空、长度超限，或 limit 不在合法范围内。 </td><td>  -  </td></tr>
+        <tr><td> 502 </td><td> 服务暂时不可用，请稍后重试。 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/get-dictionary-suggest">词典推荐语 Documentation</a>
+     */
+    public okhttp3.Call getDictionarySuggestAsync(@javax.annotation.Nonnull String q, @javax.annotation.Nullable Integer limit, final ApiCallback<GetDictionarySuggest200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getDictionarySuggestValidateBeforeCall(q, limit, _callback);
+        Type localVarReturnType = new TypeToken<GetDictionarySuggest200Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

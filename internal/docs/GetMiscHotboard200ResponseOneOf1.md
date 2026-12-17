@@ -2,6 +2,7 @@
 
 # GetMiscHotboard200ResponseOneOf1
 
+搜索模式
 
 ## Properties
 

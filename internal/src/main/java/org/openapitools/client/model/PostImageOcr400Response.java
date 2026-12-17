@@ -22,9 +22,9 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import org.openapitools.client.model.Base64;
 import org.openapitools.client.model.PostImageOcr400ResponseOneOf;
 import org.openapitools.client.model.PostImageOcr400ResponseOneOf1;
+import org.openapitools.client.model.PostImageOcr400ResponseOneOf2;
 
 
 
@@ -62,7 +62,7 @@ import com.google.gson.JsonParseException;
 
 import org.openapitools.client.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-06-29T17:01:09.525839700+08:00[Asia/Hong_Kong]", comments = "Generator version: 7.17.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T19:41:11.771960566Z[Etc/UTC]", comments = "Generator version: 7.17.0")
 public class PostImageOcr400Response extends AbstractOpenApiSchema {
     private static final Logger log = Logger.getLogger(PostImageOcr400Response.class.getName());
 
@@ -76,7 +76,7 @@ public class PostImageOcr400Response extends AbstractOpenApiSchema {
             final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
             final TypeAdapter<PostImageOcr400ResponseOneOf> adapterPostImageOcr400ResponseOneOf = gson.getDelegateAdapter(this, TypeToken.get(PostImageOcr400ResponseOneOf.class));
             final TypeAdapter<PostImageOcr400ResponseOneOf1> adapterPostImageOcr400ResponseOneOf1 = gson.getDelegateAdapter(this, TypeToken.get(PostImageOcr400ResponseOneOf1.class));
-            final TypeAdapter<Base64> adapterBase64 = gson.getDelegateAdapter(this, TypeToken.get(Base64.class));
+            final TypeAdapter<PostImageOcr400ResponseOneOf2> adapterPostImageOcr400ResponseOneOf2 = gson.getDelegateAdapter(this, TypeToken.get(PostImageOcr400ResponseOneOf2.class));
 
             return (TypeAdapter<T>) new TypeAdapter<PostImageOcr400Response>() {
                 @Override
@@ -98,13 +98,13 @@ public class PostImageOcr400Response extends AbstractOpenApiSchema {
                         elementAdapter.write(out, element);
                         return;
                     }
-                    // check if the actual instance is of the type `Base64`
-                    if (value.getActualInstance() instanceof Base64) {
-                        JsonElement element = adapterBase64.toJsonTree((Base64)value.getActualInstance());
+                    // check if the actual instance is of the type `PostImageOcr400ResponseOneOf2`
+                    if (value.getActualInstance() instanceof PostImageOcr400ResponseOneOf2) {
+                        JsonElement element = adapterPostImageOcr400ResponseOneOf2.toJsonTree((PostImageOcr400ResponseOneOf2)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
-                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: Base64, PostImageOcr400ResponseOneOf, PostImageOcr400ResponseOneOf1");
+                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: PostImageOcr400ResponseOneOf, PostImageOcr400ResponseOneOf1, PostImageOcr400ResponseOneOf2");
                 }
 
                 @Override
@@ -140,17 +140,17 @@ public class PostImageOcr400Response extends AbstractOpenApiSchema {
                         errorMessages.add(String.format(Locale.ROOT, "Deserialization for PostImageOcr400ResponseOneOf1 failed with `%s`.", e.getMessage()));
                         log.log(Level.FINER, "Input data does not match schema 'PostImageOcr400ResponseOneOf1'", e);
                     }
-                    // deserialize Base64
+                    // deserialize PostImageOcr400ResponseOneOf2
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        Base64.validateJsonElement(jsonElement);
-                        actualAdapter = adapterBase64;
+                        PostImageOcr400ResponseOneOf2.validateJsonElement(jsonElement);
+                        actualAdapter = adapterPostImageOcr400ResponseOneOf2;
                         match++;
-                        log.log(Level.FINER, "Input data matches schema 'Base64'");
+                        log.log(Level.FINER, "Input data matches schema 'PostImageOcr400ResponseOneOf2'");
                     } catch (Exception e) {
                         // deserialization failed, continue
-                        errorMessages.add(String.format(Locale.ROOT, "Deserialization for Base64 failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'Base64'", e);
+                        errorMessages.add(String.format(Locale.ROOT, "Deserialization for PostImageOcr400ResponseOneOf2 failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'PostImageOcr400ResponseOneOf2'", e);
                     }
 
                     if (match == 1) {
@@ -180,7 +180,7 @@ public class PostImageOcr400Response extends AbstractOpenApiSchema {
     static {
         schemas.put("PostImageOcr400ResponseOneOf", PostImageOcr400ResponseOneOf.class);
         schemas.put("PostImageOcr400ResponseOneOf1", PostImageOcr400ResponseOneOf1.class);
-        schemas.put("Base64", Base64.class);
+        schemas.put("PostImageOcr400ResponseOneOf2", PostImageOcr400ResponseOneOf2.class);
     }
 
     @Override
@@ -191,7 +191,7 @@ public class PostImageOcr400Response extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * Base64, PostImageOcr400ResponseOneOf, PostImageOcr400ResponseOneOf1
+     * PostImageOcr400ResponseOneOf, PostImageOcr400ResponseOneOf1, PostImageOcr400ResponseOneOf2
      *
      * It could be an instance of the 'oneOf' schemas.
      */
@@ -207,19 +207,19 @@ public class PostImageOcr400Response extends AbstractOpenApiSchema {
             return;
         }
 
-        if (instance instanceof Base64) {
+        if (instance instanceof PostImageOcr400ResponseOneOf2) {
             super.setActualInstance(instance);
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be Base64, PostImageOcr400ResponseOneOf, PostImageOcr400ResponseOneOf1");
+        throw new RuntimeException("Invalid instance type. Must be PostImageOcr400ResponseOneOf, PostImageOcr400ResponseOneOf1, PostImageOcr400ResponseOneOf2");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * Base64, PostImageOcr400ResponseOneOf, PostImageOcr400ResponseOneOf1
+     * PostImageOcr400ResponseOneOf, PostImageOcr400ResponseOneOf1, PostImageOcr400ResponseOneOf2
      *
-     * @return The actual instance (Base64, PostImageOcr400ResponseOneOf, PostImageOcr400ResponseOneOf1)
+     * @return The actual instance (PostImageOcr400ResponseOneOf, PostImageOcr400ResponseOneOf1, PostImageOcr400ResponseOneOf2)
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -250,14 +250,14 @@ public class PostImageOcr400Response extends AbstractOpenApiSchema {
     }
 
     /**
-     * Get the actual instance of `Base64`. If the actual instance is not `Base64`,
+     * Get the actual instance of `PostImageOcr400ResponseOneOf2`. If the actual instance is not `PostImageOcr400ResponseOneOf2`,
      * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `Base64`
-     * @throws ClassCastException if the instance is not `Base64`
+     * @return The actual instance of `PostImageOcr400ResponseOneOf2`
+     * @throws ClassCastException if the instance is not `PostImageOcr400ResponseOneOf2`
      */
-    public Base64 getBase64() throws ClassCastException {
-        return (Base64)super.getActualInstance();
+    public PostImageOcr400ResponseOneOf2 getPostImageOcr400ResponseOneOf2() throws ClassCastException {
+        return (PostImageOcr400ResponseOneOf2)super.getActualInstance();
     }
 
     /**
@@ -286,16 +286,16 @@ public class PostImageOcr400Response extends AbstractOpenApiSchema {
             errorMessages.add(String.format(Locale.ROOT, "Deserialization for PostImageOcr400ResponseOneOf1 failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
-        // validate the json string with Base64
+        // validate the json string with PostImageOcr400ResponseOneOf2
         try {
-            Base64.validateJsonElement(jsonElement);
+            PostImageOcr400ResponseOneOf2.validateJsonElement(jsonElement);
             validCount++;
         } catch (Exception e) {
-            errorMessages.add(String.format(Locale.ROOT, "Deserialization for Base64 failed with `%s`.", e.getMessage()));
+            errorMessages.add(String.format(Locale.ROOT, "Deserialization for PostImageOcr400ResponseOneOf2 failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
         if (validCount != 1) {
-            throw new IOException(String.format(Locale.ROOT, "The JSON string is invalid for PostImageOcr400Response with oneOf schemas: Base64, PostImageOcr400ResponseOneOf, PostImageOcr400ResponseOneOf1. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
+            throw new IOException(String.format(Locale.ROOT, "The JSON string is invalid for PostImageOcr400Response with oneOf schemas: PostImageOcr400ResponseOneOf, PostImageOcr400ResponseOneOf1, PostImageOcr400ResponseOneOf2. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
         }
     }
 

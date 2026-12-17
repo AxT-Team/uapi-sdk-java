@@ -21,6 +21,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -51,14 +52,19 @@ import java.util.Locale;
 import org.openapitools.client.JSON;
 
 /**
- * 分钟级降水预报（minutely&#x3D;true 时返回，仅国内城市可用，精确到2分钟）
+ * 分钟级降水预报（minutely&#x3D;true 时返回）。国内城市精确到2分钟，国际城市通常为15分钟粒度，部分欧洲城市可达5分钟
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-06-29T17:01:09.525839700+08:00[Asia/Hong_Kong]", comments = "Generator version: 7.17.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T19:41:11.771960566Z[Etc/UTC]", comments = "Generator version: 7.17.0")
 public class GetMiscWeather200ResponseMinutelyPrecip {
   public static final String SERIALIZED_NAME_DATA = "data";
   @SerializedName(SERIALIZED_NAME_DATA)
   @javax.annotation.Nullable
   private List<GetMiscWeather200ResponseMinutelyPrecipDataInner> data = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_GRANULARITY_MINUTES = "granularity_minutes";
+  @SerializedName(SERIALIZED_NAME_GRANULARITY_MINUTES)
+  @javax.annotation.Nullable
+  private BigDecimal granularityMinutes;
 
   public static final String SERIALIZED_NAME_SUMMARY = "summary";
   @SerializedName(SERIALIZED_NAME_SUMMARY)
@@ -87,7 +93,7 @@ public class GetMiscWeather200ResponseMinutelyPrecip {
   }
 
   /**
-   * 精确到2分钟的数据点
+   * 分钟级降水数据点，相邻点间隔见 granularity_minutes
    * @return data
    */
   @javax.annotation.Nullable
@@ -97,6 +103,25 @@ public class GetMiscWeather200ResponseMinutelyPrecip {
 
   public void setData(@javax.annotation.Nullable List<GetMiscWeather200ResponseMinutelyPrecipDataInner> data) {
     this.data = data;
+  }
+
+
+  public GetMiscWeather200ResponseMinutelyPrecip granularityMinutes(@javax.annotation.Nullable BigDecimal granularityMinutes) {
+    this.granularityMinutes = granularityMinutes;
+    return this;
+  }
+
+  /**
+   * 相邻数据点的时间间隔（分钟）。国内城市为1-2分钟，国际城市通常为15分钟，部分欧洲城市为5分钟
+   * @return granularityMinutes
+   */
+  @javax.annotation.Nullable
+  public BigDecimal getGranularityMinutes() {
+    return granularityMinutes;
+  }
+
+  public void setGranularityMinutes(@javax.annotation.Nullable BigDecimal granularityMinutes) {
+    this.granularityMinutes = granularityMinutes;
   }
 
 
@@ -149,13 +174,14 @@ public class GetMiscWeather200ResponseMinutelyPrecip {
     }
     GetMiscWeather200ResponseMinutelyPrecip getMiscWeather200ResponseMinutelyPrecip = (GetMiscWeather200ResponseMinutelyPrecip) o;
     return Objects.equals(this.data, getMiscWeather200ResponseMinutelyPrecip.data) &&
+        Objects.equals(this.granularityMinutes, getMiscWeather200ResponseMinutelyPrecip.granularityMinutes) &&
         Objects.equals(this.summary, getMiscWeather200ResponseMinutelyPrecip.summary) &&
         Objects.equals(this.updateTime, getMiscWeather200ResponseMinutelyPrecip.updateTime);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(data, summary, updateTime);
+    return Objects.hash(data, granularityMinutes, summary, updateTime);
   }
 
   @Override
@@ -163,6 +189,7 @@ public class GetMiscWeather200ResponseMinutelyPrecip {
     StringBuilder sb = new StringBuilder();
     sb.append("class GetMiscWeather200ResponseMinutelyPrecip {\n");
     sb.append("    data: ").append(toIndentedString(data)).append("\n");
+    sb.append("    granularityMinutes: ").append(toIndentedString(granularityMinutes)).append("\n");
     sb.append("    summary: ").append(toIndentedString(summary)).append("\n");
     sb.append("    updateTime: ").append(toIndentedString(updateTime)).append("\n");
     sb.append("}");
@@ -186,7 +213,7 @@ public class GetMiscWeather200ResponseMinutelyPrecip {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("data", "summary", "update_time"));
+    openapiFields = new HashSet<String>(Arrays.asList("data", "granularity_minutes", "summary", "update_time"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

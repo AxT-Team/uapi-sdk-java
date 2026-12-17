@@ -29,7 +29,6 @@ import java.util.List;
 import java.util.Map;
 import org.openapitools.client.model.GetGithubRepo200ResponseCollaboratorsInner;
 import org.openapitools.client.model.GetGithubRepo200ResponseLatestRelease;
-import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -58,7 +57,7 @@ import org.openapitools.client.JSON;
 /**
  * GetGithubRepo200Response
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-06-29T17:01:09.525839700+08:00[Asia/Hong_Kong]", comments = "Generator version: 7.17.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T19:41:11.771960566Z[Etc/UTC]", comments = "Generator version: 7.17.0")
 public class GetGithubRepo200Response {
   public static final String SERIALIZED_NAME_ARCHIVED = "archived";
   @SerializedName(SERIALIZED_NAME_ARCHIVED)
@@ -68,7 +67,7 @@ public class GetGithubRepo200Response {
   public static final String SERIALIZED_NAME_COLLABORATORS = "collaborators";
   @SerializedName(SERIALIZED_NAME_COLLABORATORS)
   @javax.annotation.Nullable
-  private List<GetGithubRepo200ResponseCollaboratorsInner> collaborators;
+  private List<GetGithubRepo200ResponseCollaboratorsInner> collaborators = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_CREATED_AT = "created_at";
   @SerializedName(SERIALIZED_NAME_CREATED_AT)
@@ -707,20 +706,9 @@ public class GetGithubRepo200Response {
         Objects.equals(this.watchers, getGithubRepo200Response.watchers);
   }
 
-  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
-    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
-  }
-
   @Override
   public int hashCode() {
     return Objects.hash(archived, collaborators, createdAt, defaultBranch, defaultBranchSha, description, disabled, fork, forks, fullName, homepage, language, languages, latestRelease, license, maintainers, openIssues, primaryBranch, pushedAt, stargazers, topics, updatedAt, visibility, watchers);
-  }
-
-  private static <T> int hashCodeNullable(JsonNullable<T> a) {
-    if (a == null) {
-      return 1;
-    }
-    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override

@@ -18,7 +18,8 @@
 |**groupId** | **String** | 群号 |  [optional] |
 |**groupMemo** | **String** | 群公告/简介（可选） |  [optional] |
 |**groupName** | **String** | 群名称 |  [optional] |
-|**joinUrl** | **String** | 加群链接（QR码URL） |  [optional] |
+|**joinQrcode** | **String** | 加群二维码图片 URL（内容同 &#x60;join_url&#x60;） |  [optional] |
+|**joinUrl** | **String** | 加群链接 |  [optional] |
 |**lastUpdated** | **String** | 最后更新时间（ISO 8601格式） |  [optional] |
 |**maxMemberCount** | **Integer** | 最大成员数 |  [optional] |
 |**memberCount** | **Integer** | 当前成员数 |  [optional] |

@@ -5,6 +5,7 @@ All URIs are relative to *https://uapis.cn*
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
 | [**getGameEpicFree**](GameApi.md#getGameEpicFree) | **GET** /game/epic-free | Epic 免费游戏 |
+| [**getGameMinecraftBedrockstatus**](GameApi.md#getGameMinecraftBedrockstatus) | **GET** /game/minecraft/bedrockstatus | 查询 MC 基岩版服务器 |
 | [**getGameMinecraftHistoryid**](GameApi.md#getGameMinecraftHistoryid) | **GET** /game/minecraft/historyid | 查询 MC 曾用名 |
 | [**getGameMinecraftMods**](GameApi.md#getGameMinecraftMods) | **GET** /game/minecraft/mods | 搜索 MC Mod/插件 |
 | [**getGameMinecraftServerstatus**](GameApi.md#getGameMinecraftServerstatus) | **GET** /game/minecraft/serverstatus | 查询 MC 服务器 |
@@ -72,6 +73,70 @@ No authorization required
 |-------------|-------------|------------------|
 | **200** | 获取成功！白嫖成功，返回当前Epic Games商店的免费游戏大礼包。 |  -  |
 | **500** | Epic Games 免费游戏服务暂时不可用，请稍后再试 |  -  |
+
+<a id="getGameMinecraftBedrockstatus"></a>
+# **getGameMinecraftBedrockstatus**
+> GetGameMinecraftBedrockstatus200Response getGameMinecraftBedrockstatus(server)
+
+查询 MC 基岩版服务器
+
+想实时监控 Minecraft 基岩版（Bedrock Edition）服务器的状态吗？由于基岩版采用了与 Java 版完全不同的底层网络通信协议（RakNet），这与 Java 版的查询截然不同。这个接口专门为您解决基岩版服务器的测速与监控需求。  ## 功能概述 只需提供基岩版服务器地址（域名或 IP），即可实时获取其在线状态。除了常规的在线人数、最大人数、协议版本外，还会返回基岩版特有的**双行 MOTD**（主标题与副标题）、**游戏模式**（如 Survival）以及服务端唯一的 **GUID**。  **离线与缺省字段处理** 当目标服务器离线或无法连通时，响应体中仅会返回 &#x60;online: false&#x60;，其余字段均会被自动省略。请务必在前端代码中做好对应字段的判空处理。  **延迟与测速** 响应中的 &#x60;latency_ms&#x60; 代表的是云端接口服务器到目标服务器的网络测速耗时，该数值仅供参考，并不代表最终用户直连该服务器时的真实游戏延迟。
+
+### Example
+```java
+// Import classes:
+import org.openapitools.client.ApiClient;
+import org.openapitools.client.ApiException;
+import org.openapitools.client.Configuration;
+import org.openapitools.client.models.*;
+import org.openapitools.client.api.GameApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://uapis.cn");
+
+    GameApi apiInstance = new GameApi(defaultClient);
+    String server = "mco.lbsg.net"; // String | 基岩版服务器的地址，支持域名或 IP:端口 的格式。若省略端口，则默认使用基岩版的标准端口 19132。
+    try {
+      GetGameMinecraftBedrockstatus200Response result = apiInstance.getGameMinecraftBedrockstatus(server);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling GameApi#getGameMinecraftBedrockstatus");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **server** | **String**| 基岩版服务器的地址，支持域名或 IP:端口 的格式。若省略端口，则默认使用基岩版的标准端口 19132。 | |
+
+### Return type
+
+[**GetGameMinecraftBedrockstatus200Response**](GetGameMinecraftBedrockstatus200Response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | 查询成功！返回基岩版服务器的详细状态信息。如果服务器处于离线状态，将仅返回 { \&quot;online\&quot;: false }。 |  -  |
+| **400** | 请求参数无效或地址无法被解析。 |  -  |
+| **500** | 服务器内部错误，查询服务暂时不可用。 |  -  |
 
 <a id="getGameMinecraftHistoryid"></a>
 # **getGameMinecraftHistoryid**

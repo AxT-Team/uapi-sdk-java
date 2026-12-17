@@ -52,7 +52,7 @@ import org.openapitools.client.JSON;
 /**
  * 包装对象。外层字段随 mode 不同而不同，语录本体统一放在 item 中。
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-06-29T17:01:09.525839700+08:00[Asia/Hong_Kong]", comments = "Generator version: 7.17.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T19:36:28.830783446Z[Etc/UTC]", comments = "Generator version: 7.17.0")
 public class DailyRecommendMoment {
   public static final String SERIALIZED_NAME_CURRENT_TIME = "currentTime";
   @SerializedName(SERIALIZED_NAME_CURRENT_TIME)

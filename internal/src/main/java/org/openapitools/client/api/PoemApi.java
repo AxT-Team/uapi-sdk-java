@@ -29,9 +29,15 @@ import java.io.IOException;
 
 import org.openapitools.client.model.GetSaying200Response;
 import org.openapitools.client.model.GetSaying500Response;
+import org.openapitools.client.model.GetSayingDaily200Response;
+import org.openapitools.client.model.GetSayingList200Response;
+import org.openapitools.client.model.GetSayingMoment200Response;
 import org.openapitools.client.model.GetSayingRandom200Response;
 import org.openapitools.client.model.GetSayingRandom400Response;
 import org.openapitools.client.model.GetSayingRandom404Response;
+import org.openapitools.client.model.GetSayingRecommend200Response;
+import org.openapitools.client.model.PostSayingMatch200Response;
+import org.openapitools.client.model.PostSayingMatchRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -206,6 +212,437 @@ public class PoemApi {
         return localVarCall;
     }
     /**
+     * Build call for getSayingDaily
+     * @param source 语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param category 语料分类过滤，支持逗号分隔多个值。 (optional)
+     * @param tag 语料标签过滤，支持逗号分隔多个值。 (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 成功返回每日语料 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/get-saying-daily">每日一言 Documentation</a>
+     */
+    public okhttp3.Call getSayingDailyCall(@javax.annotation.Nullable String source, @javax.annotation.Nullable String category, @javax.annotation.Nullable String tag, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/saying/daily";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (source != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("source", source));
+        }
+
+        if (category != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("category", category));
+        }
+
+        if (tag != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("tag", tag));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getSayingDailyValidateBeforeCall(@javax.annotation.Nullable String source, @javax.annotation.Nullable String category, @javax.annotation.Nullable String tag, final ApiCallback _callback) throws ApiException {
+        return getSayingDailyCall(source, category, tag, _callback);
+
+    }
+
+    /**
+     * 每日一言
+     * 返回与当前日期及调用凭证绑定的确定性每日语料。
+     * @param source 语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param category 语料分类过滤，支持逗号分隔多个值。 (optional)
+     * @param tag 语料标签过滤，支持逗号分隔多个值。 (optional)
+     * @return GetSayingDaily200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 成功返回每日语料 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/get-saying-daily">每日一言 Documentation</a>
+     */
+    public GetSayingDaily200Response getSayingDaily(@javax.annotation.Nullable String source, @javax.annotation.Nullable String category, @javax.annotation.Nullable String tag) throws ApiException {
+        ApiResponse<GetSayingDaily200Response> localVarResp = getSayingDailyWithHttpInfo(source, category, tag);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 每日一言
+     * 返回与当前日期及调用凭证绑定的确定性每日语料。
+     * @param source 语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param category 语料分类过滤，支持逗号分隔多个值。 (optional)
+     * @param tag 语料标签过滤，支持逗号分隔多个值。 (optional)
+     * @return ApiResponse&lt;GetSayingDaily200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 成功返回每日语料 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/get-saying-daily">每日一言 Documentation</a>
+     */
+    public ApiResponse<GetSayingDaily200Response> getSayingDailyWithHttpInfo(@javax.annotation.Nullable String source, @javax.annotation.Nullable String category, @javax.annotation.Nullable String tag) throws ApiException {
+        okhttp3.Call localVarCall = getSayingDailyValidateBeforeCall(source, category, tag, null);
+        Type localVarReturnType = new TypeToken<GetSayingDaily200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 每日一言 (asynchronously)
+     * 返回与当前日期及调用凭证绑定的确定性每日语料。
+     * @param source 语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param category 语料分类过滤，支持逗号分隔多个值。 (optional)
+     * @param tag 语料标签过滤，支持逗号分隔多个值。 (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 成功返回每日语料 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/get-saying-daily">每日一言 Documentation</a>
+     */
+    public okhttp3.Call getSayingDailyAsync(@javax.annotation.Nullable String source, @javax.annotation.Nullable String category, @javax.annotation.Nullable String tag, final ApiCallback<GetSayingDaily200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getSayingDailyValidateBeforeCall(source, category, tag, _callback);
+        Type localVarReturnType = new TypeToken<GetSayingDaily200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getSayingList
+     * @param source 按语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 成功返回语料库目录 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/get-saying-list">一言语料库目录 Documentation</a>
+     */
+    public okhttp3.Call getSayingListCall(@javax.annotation.Nullable String source, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/saying/list";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (source != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("source", source));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getSayingListValidateBeforeCall(@javax.annotation.Nullable String source, final ApiCallback _callback) throws ApiException {
+        return getSayingListCall(source, _callback);
+
+    }
+
+    /**
+     * 一言语料库目录
+     * 返回可用的语料库、分类与标签目录。
+     * @param source 按语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @return GetSayingList200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 成功返回语料库目录 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/get-saying-list">一言语料库目录 Documentation</a>
+     */
+    public GetSayingList200Response getSayingList(@javax.annotation.Nullable String source) throws ApiException {
+        ApiResponse<GetSayingList200Response> localVarResp = getSayingListWithHttpInfo(source);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 一言语料库目录
+     * 返回可用的语料库、分类与标签目录。
+     * @param source 按语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @return ApiResponse&lt;GetSayingList200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 成功返回语料库目录 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/get-saying-list">一言语料库目录 Documentation</a>
+     */
+    public ApiResponse<GetSayingList200Response> getSayingListWithHttpInfo(@javax.annotation.Nullable String source) throws ApiException {
+        okhttp3.Call localVarCall = getSayingListValidateBeforeCall(source, null);
+        Type localVarReturnType = new TypeToken<GetSayingList200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 一言语料库目录 (asynchronously)
+     * 返回可用的语料库、分类与标签目录。
+     * @param source 按语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 成功返回语料库目录 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/get-saying-list">一言语料库目录 Documentation</a>
+     */
+    public okhttp3.Call getSayingListAsync(@javax.annotation.Nullable String source, final ApiCallback<GetSayingList200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getSayingListValidateBeforeCall(source, _callback);
+        Type localVarReturnType = new TypeToken<GetSayingList200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getSayingMoment
+     * @param source 语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param category 语料分类过滤，支持逗号分隔多个值。 (optional)
+     * @param tag 语料标签过滤，支持逗号分隔多个值。 (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 成功返回当前时段推荐语料 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/get-saying-moment">按当前时段推荐一言 Documentation</a>
+     */
+    public okhttp3.Call getSayingMomentCall(@javax.annotation.Nullable String source, @javax.annotation.Nullable String category, @javax.annotation.Nullable String tag, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/saying/moment";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (source != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("source", source));
+        }
+
+        if (category != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("category", category));
+        }
+
+        if (tag != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("tag", tag));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getSayingMomentValidateBeforeCall(@javax.annotation.Nullable String source, @javax.annotation.Nullable String category, @javax.annotation.Nullable String tag, final ApiCallback _callback) throws ApiException {
+        return getSayingMomentCall(source, category, tag, _callback);
+
+    }
+
+    /**
+     * 按当前时段推荐一言
+     * 根据当前时间段自动推荐贴合心境的语料。
+     * @param source 语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param category 语料分类过滤，支持逗号分隔多个值。 (optional)
+     * @param tag 语料标签过滤，支持逗号分隔多个值。 (optional)
+     * @return GetSayingMoment200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 成功返回当前时段推荐语料 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/get-saying-moment">按当前时段推荐一言 Documentation</a>
+     */
+    public GetSayingMoment200Response getSayingMoment(@javax.annotation.Nullable String source, @javax.annotation.Nullable String category, @javax.annotation.Nullable String tag) throws ApiException {
+        ApiResponse<GetSayingMoment200Response> localVarResp = getSayingMomentWithHttpInfo(source, category, tag);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 按当前时段推荐一言
+     * 根据当前时间段自动推荐贴合心境的语料。
+     * @param source 语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param category 语料分类过滤，支持逗号分隔多个值。 (optional)
+     * @param tag 语料标签过滤，支持逗号分隔多个值。 (optional)
+     * @return ApiResponse&lt;GetSayingMoment200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 成功返回当前时段推荐语料 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/get-saying-moment">按当前时段推荐一言 Documentation</a>
+     */
+    public ApiResponse<GetSayingMoment200Response> getSayingMomentWithHttpInfo(@javax.annotation.Nullable String source, @javax.annotation.Nullable String category, @javax.annotation.Nullable String tag) throws ApiException {
+        okhttp3.Call localVarCall = getSayingMomentValidateBeforeCall(source, category, tag, null);
+        Type localVarReturnType = new TypeToken<GetSayingMoment200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 按当前时段推荐一言 (asynchronously)
+     * 根据当前时间段自动推荐贴合心境的语料。
+     * @param source 语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param category 语料分类过滤，支持逗号分隔多个值。 (optional)
+     * @param tag 语料标签过滤，支持逗号分隔多个值。 (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 成功返回当前时段推荐语料 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/get-saying-moment">按当前时段推荐一言 Documentation</a>
+     */
+    public okhttp3.Call getSayingMomentAsync(@javax.annotation.Nullable String source, @javax.annotation.Nullable String category, @javax.annotation.Nullable String tag, final ApiCallback<GetSayingMoment200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getSayingMomentValidateBeforeCall(source, category, tag, _callback);
+        Type localVarReturnType = new TypeToken<GetSayingMoment200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for getSayingRandom
      * @param mode 运行模式。不传或 random 为随机一言；可选 daily、recommend、moment。 (optional, default to random)
      * @param scene 推荐场景。当 mode&#x3D;recommend 时必填，例如 night、morning、work 等。请从[支持的场景列表](#enum-list)中选择。 (optional)
@@ -375,6 +812,298 @@ public class PoemApi {
 
         okhttp3.Call localVarCall = getSayingRandomValidateBeforeCall(mode, scene, source, category, tag, _callback);
         Type localVarReturnType = new TypeToken<GetSayingRandom200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getSayingRecommend
+     * @param scene 推荐场景标识。 (optional)
+     * @param source 语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param category 语料分类过滤，支持逗号分隔多个值。 (optional)
+     * @param tag 语料标签过滤，支持逗号分隔多个值。 (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 成功返回场景推荐语料 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/get-saying-recommend">按场景推荐一言 Documentation</a>
+     */
+    public okhttp3.Call getSayingRecommendCall(@javax.annotation.Nullable String scene, @javax.annotation.Nullable String source, @javax.annotation.Nullable String category, @javax.annotation.Nullable String tag, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/saying/recommend";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (scene != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("scene", scene));
+        }
+
+        if (source != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("source", source));
+        }
+
+        if (category != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("category", category));
+        }
+
+        if (tag != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("tag", tag));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getSayingRecommendValidateBeforeCall(@javax.annotation.Nullable String scene, @javax.annotation.Nullable String source, @javax.annotation.Nullable String category, @javax.annotation.Nullable String tag, final ApiCallback _callback) throws ApiException {
+        return getSayingRecommendCall(scene, source, category, tag, _callback);
+
+    }
+
+    /**
+     * 按场景推荐一言
+     * 根据传入的场景参数（scene）推荐匹配的语料。
+     * @param scene 推荐场景标识。 (optional)
+     * @param source 语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param category 语料分类过滤，支持逗号分隔多个值。 (optional)
+     * @param tag 语料标签过滤，支持逗号分隔多个值。 (optional)
+     * @return GetSayingRecommend200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 成功返回场景推荐语料 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/get-saying-recommend">按场景推荐一言 Documentation</a>
+     */
+    public GetSayingRecommend200Response getSayingRecommend(@javax.annotation.Nullable String scene, @javax.annotation.Nullable String source, @javax.annotation.Nullable String category, @javax.annotation.Nullable String tag) throws ApiException {
+        ApiResponse<GetSayingRecommend200Response> localVarResp = getSayingRecommendWithHttpInfo(scene, source, category, tag);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 按场景推荐一言
+     * 根据传入的场景参数（scene）推荐匹配的语料。
+     * @param scene 推荐场景标识。 (optional)
+     * @param source 语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param category 语料分类过滤，支持逗号分隔多个值。 (optional)
+     * @param tag 语料标签过滤，支持逗号分隔多个值。 (optional)
+     * @return ApiResponse&lt;GetSayingRecommend200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 成功返回场景推荐语料 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/get-saying-recommend">按场景推荐一言 Documentation</a>
+     */
+    public ApiResponse<GetSayingRecommend200Response> getSayingRecommendWithHttpInfo(@javax.annotation.Nullable String scene, @javax.annotation.Nullable String source, @javax.annotation.Nullable String category, @javax.annotation.Nullable String tag) throws ApiException {
+        okhttp3.Call localVarCall = getSayingRecommendValidateBeforeCall(scene, source, category, tag, null);
+        Type localVarReturnType = new TypeToken<GetSayingRecommend200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 按场景推荐一言 (asynchronously)
+     * 根据传入的场景参数（scene）推荐匹配的语料。
+     * @param scene 推荐场景标识。 (optional)
+     * @param source 语料库来源过滤，支持逗号分隔多个值。 (optional)
+     * @param category 语料分类过滤，支持逗号分隔多个值。 (optional)
+     * @param tag 语料标签过滤，支持逗号分隔多个值。 (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 成功返回场景推荐语料 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/get-saying-recommend">按场景推荐一言 Documentation</a>
+     */
+    public okhttp3.Call getSayingRecommendAsync(@javax.annotation.Nullable String scene, @javax.annotation.Nullable String source, @javax.annotation.Nullable String category, @javax.annotation.Nullable String tag, final ApiCallback<GetSayingRecommend200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getSayingRecommendValidateBeforeCall(scene, source, category, tag, _callback);
+        Type localVarReturnType = new TypeToken<GetSayingRecommend200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for postSayingMatch
+     * @param postSayingMatchRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 成功返回匹配结果 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/post-saying-match">按文本关键词匹配一言 Documentation</a>
+     */
+    public okhttp3.Call postSayingMatchCall(@javax.annotation.Nonnull PostSayingMatchRequest postSayingMatchRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = postSayingMatchRequest;
+
+        // create path and map variables
+        String localVarPath = "/saying/match";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call postSayingMatchValidateBeforeCall(@javax.annotation.Nonnull PostSayingMatchRequest postSayingMatchRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'postSayingMatchRequest' is set
+        if (postSayingMatchRequest == null) {
+            throw new ApiException("Missing the required parameter 'postSayingMatchRequest' when calling postSayingMatch(Async)");
+        }
+
+        return postSayingMatchCall(postSayingMatchRequest, _callback);
+
+    }
+
+    /**
+     * 按文本关键词匹配一言
+     * 按输入文本对语料库进行关键词匹配评分并返回最相关的语料列表。
+     * @param postSayingMatchRequest  (required)
+     * @return PostSayingMatch200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 成功返回匹配结果 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/post-saying-match">按文本关键词匹配一言 Documentation</a>
+     */
+    public PostSayingMatch200Response postSayingMatch(@javax.annotation.Nonnull PostSayingMatchRequest postSayingMatchRequest) throws ApiException {
+        ApiResponse<PostSayingMatch200Response> localVarResp = postSayingMatchWithHttpInfo(postSayingMatchRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 按文本关键词匹配一言
+     * 按输入文本对语料库进行关键词匹配评分并返回最相关的语料列表。
+     * @param postSayingMatchRequest  (required)
+     * @return ApiResponse&lt;PostSayingMatch200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 成功返回匹配结果 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/post-saying-match">按文本关键词匹配一言 Documentation</a>
+     */
+    public ApiResponse<PostSayingMatch200Response> postSayingMatchWithHttpInfo(@javax.annotation.Nonnull PostSayingMatchRequest postSayingMatchRequest) throws ApiException {
+        okhttp3.Call localVarCall = postSayingMatchValidateBeforeCall(postSayingMatchRequest, null);
+        Type localVarReturnType = new TypeToken<PostSayingMatch200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 按文本关键词匹配一言 (asynchronously)
+     * 按输入文本对语料库进行关键词匹配评分并返回最相关的语料列表。
+     * @param postSayingMatchRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 成功返回匹配结果 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/post-saying-match">按文本关键词匹配一言 Documentation</a>
+     */
+    public okhttp3.Call postSayingMatchAsync(@javax.annotation.Nonnull PostSayingMatchRequest postSayingMatchRequest, final ApiCallback<PostSayingMatch200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = postSayingMatchValidateBeforeCall(postSayingMatchRequest, _callback);
+        Type localVarReturnType = new TypeToken<PostSayingMatch200Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

@@ -68,7 +68,7 @@ import org.openapitools.client.JSON;
 /**
  * 18项生活指数（indices&#x3D;true 时返回），每项包含 level（等级名称）、brief（简短描述）、advice（详细建议）
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-06-29T17:01:09.525839700+08:00[Asia/Hong_Kong]", comments = "Generator version: 7.17.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T19:41:11.771960566Z[Etc/UTC]", comments = "Generator version: 7.17.0")
 public class GetMiscWeather200ResponseLifeIndices {
   public static final String SERIALIZED_NAME_AIR_CONDITIONER = "air_conditioner";
   @SerializedName(SERIALIZED_NAME_AIR_CONDITIONER)

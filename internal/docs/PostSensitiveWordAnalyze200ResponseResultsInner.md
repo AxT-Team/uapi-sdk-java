@@ -23,6 +23,7 @@
 | PORN | &quot;porn&quot; |
 | FRAUD | &quot;fraud&quot; |
 | INSULT | &quot;insult&quot; |
+| POLITICAL | &quot;political&quot; |
 
 
 

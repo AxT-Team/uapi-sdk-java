@@ -50,7 +50,7 @@ import org.openapitools.client.JSON;
 /**
  * 请求参数回显。
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-06-29T17:01:09.525839700+08:00[Asia/Hong_Kong]", comments = "Generator version: 7.17.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T19:41:11.771960566Z[Etc/UTC]", comments = "Generator version: 7.17.0")
 public class GetMiscHolidayCalendar200ResponseQuery {
   public static final String SERIALIZED_NAME_DATE = "date";
   @SerializedName(SERIALIZED_NAME_DATE)
@@ -81,6 +81,11 @@ public class GetMiscHolidayCalendar200ResponseQuery {
   @SerializedName(SERIALIZED_NAME_NEARBY_LIMIT)
   @javax.annotation.Nullable
   private Integer nearbyLimit;
+
+  public static final String SERIALIZED_NAME_REGION = "region";
+  @SerializedName(SERIALIZED_NAME_REGION)
+  @javax.annotation.Nullable
+  private String region;
 
   public static final String SERIALIZED_NAME_TIMEZONE = "timezone";
   @SerializedName(SERIALIZED_NAME_TIMEZONE)
@@ -209,6 +214,25 @@ public class GetMiscHolidayCalendar200ResponseQuery {
   }
 
 
+  public GetMiscHolidayCalendar200ResponseQuery region(@javax.annotation.Nullable String region) {
+    this.region = region;
+    return this;
+  }
+
+  /**
+   * 节假日地区：CN（中国大陆）或 HK（香港）。
+   * @return region
+   */
+  @javax.annotation.Nullable
+  public String getRegion() {
+    return region;
+  }
+
+  public void setRegion(@javax.annotation.Nullable String region) {
+    this.region = region;
+  }
+
+
   public GetMiscHolidayCalendar200ResponseQuery timezone(@javax.annotation.Nullable String timezone) {
     this.timezone = timezone;
     return this;
@@ -263,13 +287,14 @@ public class GetMiscHolidayCalendar200ResponseQuery {
         Objects.equals(this.includeNearby, getMiscHolidayCalendar200ResponseQuery.includeNearby) &&
         Objects.equals(this.month, getMiscHolidayCalendar200ResponseQuery.month) &&
         Objects.equals(this.nearbyLimit, getMiscHolidayCalendar200ResponseQuery.nearbyLimit) &&
+        Objects.equals(this.region, getMiscHolidayCalendar200ResponseQuery.region) &&
         Objects.equals(this.timezone, getMiscHolidayCalendar200ResponseQuery.timezone) &&
         Objects.equals(this.year, getMiscHolidayCalendar200ResponseQuery.year);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(date, excludePast, holidayType, includeNearby, month, nearbyLimit, timezone, year);
+    return Objects.hash(date, excludePast, holidayType, includeNearby, month, nearbyLimit, region, timezone, year);
   }
 
   @Override
@@ -282,6 +307,7 @@ public class GetMiscHolidayCalendar200ResponseQuery {
     sb.append("    includeNearby: ").append(toIndentedString(includeNearby)).append("\n");
     sb.append("    month: ").append(toIndentedString(month)).append("\n");
     sb.append("    nearbyLimit: ").append(toIndentedString(nearbyLimit)).append("\n");
+    sb.append("    region: ").append(toIndentedString(region)).append("\n");
     sb.append("    timezone: ").append(toIndentedString(timezone)).append("\n");
     sb.append("    year: ").append(toIndentedString(year)).append("\n");
     sb.append("}");
@@ -305,7 +331,7 @@ public class GetMiscHolidayCalendar200ResponseQuery {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("date", "exclude_past", "holiday_type", "include_nearby", "month", "nearby_limit", "timezone", "year"));
+    openapiFields = new HashSet<String>(Arrays.asList("date", "exclude_past", "holiday_type", "include_nearby", "month", "nearby_limit", "region", "timezone", "year"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -340,6 +366,9 @@ public class GetMiscHolidayCalendar200ResponseQuery {
       }
       if ((jsonObj.get("month") != null && !jsonObj.get("month").isJsonNull()) && !jsonObj.get("month").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `month` to be a primitive type in the JSON string but got `%s`", jsonObj.get("month").toString()));
+      }
+      if ((jsonObj.get("region") != null && !jsonObj.get("region").isJsonNull()) && !jsonObj.get("region").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `region` to be a primitive type in the JSON string but got `%s`", jsonObj.get("region").toString()));
       }
       if ((jsonObj.get("timezone") != null && !jsonObj.get("timezone").isJsonNull()) && !jsonObj.get("timezone").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `timezone` to be a primitive type in the JSON string but got `%s`", jsonObj.get("timezone").toString()));

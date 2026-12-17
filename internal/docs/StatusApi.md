@@ -4,17 +4,19 @@ All URIs are relative to *https://uapis.cn*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
+| [**getStatusInfo**](StatusApi.md#getStatusInfo) | **GET** /status/info | 获取应用版本信息 |
+| [**getStatusOverview**](StatusApi.md#getStatusOverview) | **GET** /status/overview | 获取公开状态概览 |
 | [**getStatusRatelimit**](StatusApi.md#getStatusRatelimit) | **GET** /status/ratelimit | 限流状态 |
 | [**getStatusUsage**](StatusApi.md#getStatusUsage) | **GET** /status/usage | 获取API端点使用统计 |
 
 
-<a id="getStatusRatelimit"></a>
-# **getStatusRatelimit**
-> GetStatusRatelimit200Response getStatusRatelimit(authorization)
+<a id="getStatusInfo"></a>
+# **getStatusInfo**
+> GetStatusInfo200Response getStatusInfo()
 
-限流状态
+获取应用版本信息
 
-想了解当前服务的运行状态吗？这个接口可以返回关键监控指标。  ## 功能概述 此接口用于查看当前服务状态，包括并发请求数、当前限制值、系统负载等信息，适合管理员排查运行情况。  &gt; [!IMPORTANT] &gt; 此接口为管理接口，需要提供有效的管理员级别API密钥才能访问。  ### 认证方式 请在请求头中添加 &#x60;Authorization: Bearer &lt;你的API密钥&gt;&#x60;。
+获取 UAPI 后端服务的版本号、Go 版本及运行平台等公开基本信息。
 
 ### Example
 ```java
@@ -29,6 +31,131 @@ public class Example {
   public static void main(String[] args) {
     ApiClient defaultClient = Configuration.getDefaultApiClient();
     defaultClient.setBasePath("https://uapis.cn");
+
+    StatusApi apiInstance = new StatusApi(defaultClient);
+    try {
+      GetStatusInfo200Response result = apiInstance.getStatusInfo();
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling StatusApi#getStatusInfo");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**GetStatusInfo200Response**](GetStatusInfo200Response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | 成功返回应用信息 |  -  |
+
+<a id="getStatusOverview"></a>
+# **getStatusOverview**
+> GetStatusOverview200Response getStatusOverview(days)
+
+获取公开状态概览
+
+获取系统整体健康状态、服务状态、接口分类与可用性历史。
+
+### Example
+```java
+// Import classes:
+import org.openapitools.client.ApiClient;
+import org.openapitools.client.ApiException;
+import org.openapitools.client.Configuration;
+import org.openapitools.client.models.*;
+import org.openapitools.client.api.StatusApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://uapis.cn");
+
+    StatusApi apiInstance = new StatusApi(defaultClient);
+    Integer days = 90; // Integer | 历史天数（1-90，默认 90）。
+    try {
+      GetStatusOverview200Response result = apiInstance.getStatusOverview(days);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling StatusApi#getStatusOverview");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **days** | **Integer**| 历史天数（1-90，默认 90）。 | [optional] [default to 90] |
+
+### Return type
+
+[**GetStatusOverview200Response**](GetStatusOverview200Response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | 成功返回公开状态概览 |  -  |
+
+<a id="getStatusRatelimit"></a>
+# **getStatusRatelimit**
+> GetStatusRatelimit200Response getStatusRatelimit(authorization)
+
+限流状态
+
+想了解当前服务的运行状态吗？这个接口可以返回关键监控指标。  ## 功能概述 此接口用于查看当前服务状态，包括并发请求数、当前限制值、系统负载等信息，适合管理员排查运行情况。  &gt; [!IMPORTANT] &gt; 此接口为管理接口，需要提供有效的管理员级别API密钥才能访问。  ### 认证方式 请在请求头中添加 &#x60;Authorization: Bearer &lt;你的API密钥&gt;&#x60;。  &gt; 注意：该接口在 &#x60;uapipro&#x60; 中属于 &#x60;ManagementStatus&#x60; 权限，仅限管理密钥（&#x60;Authorization: Bearer &lt;management_key&gt;&#x60;）调用，普通用户 API Key 无法访问。
+
+### Example
+```java
+// Import classes:
+import org.openapitools.client.ApiClient;
+import org.openapitools.client.ApiException;
+import org.openapitools.client.Configuration;
+import org.openapitools.client.auth.*;
+import org.openapitools.client.models.*;
+import org.openapitools.client.api.StatusApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://uapis.cn");
+    
+    // Configure HTTP bearer authorization: BearerAuth
+    HttpBearerAuth BearerAuth = (HttpBearerAuth) defaultClient.getAuthentication("BearerAuth");
+    BearerAuth.setBearerToken("BEARER TOKEN");
 
     StatusApi apiInstance = new StatusApi(defaultClient);
     String authorization = "Bearer sk-xxx"; // String | Bearer类型的API密钥认证头。例如：`Bearer sk-xxx`
@@ -58,7 +185,7 @@ public class Example {
 
 ### Authorization
 
-No authorization required
+[BearerAuth](../README.md#BearerAuth)
 
 ### HTTP request headers
 

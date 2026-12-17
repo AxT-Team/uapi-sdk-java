@@ -2,6 +2,7 @@
 
 # PostTextMarkdownToPdf400ResponseOneOf2
 
+包含原始 HTML
 
 ## Properties
 

@@ -52,7 +52,7 @@ import org.openapitools.client.JSON;
 /**
  * GetSocialQqUserinfo200Response
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-06-29T17:01:09.525839700+08:00[Asia/Hong_Kong]", comments = "Generator version: 7.17.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T19:41:11.771960566Z[Etc/UTC]", comments = "Generator version: 7.17.0")
 public class GetSocialQqUserinfo200Response {
   public static final String SERIALIZED_NAME_AGE = "age";
   @SerializedName(SERIALIZED_NAME_AGE)
@@ -142,7 +142,7 @@ public class GetSocialQqUserinfo200Response {
   public static final String SERIALIZED_NAME_QQ_LEVEL = "qq_level";
   @SerializedName(SERIALIZED_NAME_QQ_LEVEL)
   @javax.annotation.Nullable
-  private Integer qqLevel;
+  private Object qqLevel = null;
 
   public static final String SERIALIZED_NAME_REG_TIME = "reg_time";
   @SerializedName(SERIALIZED_NAME_REG_TIME)
@@ -505,7 +505,7 @@ public class GetSocialQqUserinfo200Response {
   }
 
 
-  public GetSocialQqUserinfo200Response qqLevel(@javax.annotation.Nullable Integer qqLevel) {
+  public GetSocialQqUserinfo200Response qqLevel(@javax.annotation.Nullable Object qqLevel) {
     this.qqLevel = qqLevel;
     return this;
   }
@@ -515,11 +515,11 @@ public class GetSocialQqUserinfo200Response {
    * @return qqLevel
    */
   @javax.annotation.Nullable
-  public Integer getQqLevel() {
+  public Object getQqLevel() {
     return qqLevel;
   }
 
-  public void setQqLevel(@javax.annotation.Nullable Integer qqLevel) {
+  public void setQqLevel(@javax.annotation.Nullable Object qqLevel) {
     this.qqLevel = qqLevel;
   }
 
@@ -530,7 +530,7 @@ public class GetSocialQqUserinfo200Response {
   }
 
   /**
-   * 注册时间（ISO 8601格式）
+   * QQ 注册时间（ISO 8601 格式）
    * @return regTime
    */
   @javax.annotation.Nullable
@@ -568,7 +568,7 @@ public class GetSocialQqUserinfo200Response {
   }
 
   /**
-   * 腾讯影视会员等级（可选）
+   * 腾讯影视会员等级（可选）。不需要额外传参；当上游未返回或等级为 0 时，该字段会省略
    * @return videoVipLevel
    */
   @javax.annotation.Nullable

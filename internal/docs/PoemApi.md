@@ -5,7 +5,12 @@ All URIs are relative to *https://uapis.cn*
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
 | [**getSaying**](PoemApi.md#getSaying) | **GET** /saying | 一言 |
+| [**getSayingDaily**](PoemApi.md#getSayingDaily) | **GET** /saying/daily | 每日一言 |
+| [**getSayingList**](PoemApi.md#getSayingList) | **GET** /saying/list | 一言语料库目录 |
+| [**getSayingMoment**](PoemApi.md#getSayingMoment) | **GET** /saying/moment | 按当前时段推荐一言 |
 | [**getSayingRandom**](PoemApi.md#getSayingRandom) | **GET** /saying/random | 一言（随机/每日/场景/此刻） |
+| [**getSayingRecommend**](PoemApi.md#getSayingRecommend) | **GET** /saying/recommend | 按场景推荐一言 |
+| [**postSayingMatch**](PoemApi.md#postSayingMatch) | **POST** /saying/match | 按文本关键词匹配一言 |
 
 
 <a id="getSaying"></a>
@@ -66,6 +71,200 @@ No authorization required
 |-------------|-------------|------------------|
 | **200** | 请求成功！返回一条随机的语录。 |  -  |
 | **500** | 当语料库为空或无法读取时。 |  -  |
+
+<a id="getSayingDaily"></a>
+# **getSayingDaily**
+> GetSayingDaily200Response getSayingDaily(source, category, tag)
+
+每日一言
+
+返回与当前日期及调用凭证绑定的确定性每日语料。
+
+### Example
+```java
+// Import classes:
+import org.openapitools.client.ApiClient;
+import org.openapitools.client.ApiException;
+import org.openapitools.client.Configuration;
+import org.openapitools.client.models.*;
+import org.openapitools.client.api.PoemApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://uapis.cn");
+
+    PoemApi apiInstance = new PoemApi(defaultClient);
+    String source = "source_example"; // String | 语料库来源过滤，支持逗号分隔多个值。
+    String category = "category_example"; // String | 语料分类过滤，支持逗号分隔多个值。
+    String tag = "tag_example"; // String | 语料标签过滤，支持逗号分隔多个值。
+    try {
+      GetSayingDaily200Response result = apiInstance.getSayingDaily(source, category, tag);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling PoemApi#getSayingDaily");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **source** | **String**| 语料库来源过滤，支持逗号分隔多个值。 | [optional] |
+| **category** | **String**| 语料分类过滤，支持逗号分隔多个值。 | [optional] |
+| **tag** | **String**| 语料标签过滤，支持逗号分隔多个值。 | [optional] |
+
+### Return type
+
+[**GetSayingDaily200Response**](GetSayingDaily200Response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | 成功返回每日语料 |  -  |
+
+<a id="getSayingList"></a>
+# **getSayingList**
+> GetSayingList200Response getSayingList(source)
+
+一言语料库目录
+
+返回可用的语料库、分类与标签目录。
+
+### Example
+```java
+// Import classes:
+import org.openapitools.client.ApiClient;
+import org.openapitools.client.ApiException;
+import org.openapitools.client.Configuration;
+import org.openapitools.client.models.*;
+import org.openapitools.client.api.PoemApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://uapis.cn");
+
+    PoemApi apiInstance = new PoemApi(defaultClient);
+    String source = "source_example"; // String | 按语料库来源过滤，支持逗号分隔多个值。
+    try {
+      GetSayingList200Response result = apiInstance.getSayingList(source);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling PoemApi#getSayingList");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **source** | **String**| 按语料库来源过滤，支持逗号分隔多个值。 | [optional] |
+
+### Return type
+
+[**GetSayingList200Response**](GetSayingList200Response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | 成功返回语料库目录 |  -  |
+
+<a id="getSayingMoment"></a>
+# **getSayingMoment**
+> GetSayingMoment200Response getSayingMoment(source, category, tag)
+
+按当前时段推荐一言
+
+根据当前时间段自动推荐贴合心境的语料。
+
+### Example
+```java
+// Import classes:
+import org.openapitools.client.ApiClient;
+import org.openapitools.client.ApiException;
+import org.openapitools.client.Configuration;
+import org.openapitools.client.models.*;
+import org.openapitools.client.api.PoemApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://uapis.cn");
+
+    PoemApi apiInstance = new PoemApi(defaultClient);
+    String source = "source_example"; // String | 语料库来源过滤，支持逗号分隔多个值。
+    String category = "category_example"; // String | 语料分类过滤，支持逗号分隔多个值。
+    String tag = "tag_example"; // String | 语料标签过滤，支持逗号分隔多个值。
+    try {
+      GetSayingMoment200Response result = apiInstance.getSayingMoment(source, category, tag);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling PoemApi#getSayingMoment");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **source** | **String**| 语料库来源过滤，支持逗号分隔多个值。 | [optional] |
+| **category** | **String**| 语料分类过滤，支持逗号分隔多个值。 | [optional] |
+| **tag** | **String**| 语料标签过滤，支持逗号分隔多个值。 | [optional] |
+
+### Return type
+
+[**GetSayingMoment200Response**](GetSayingMoment200Response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | 成功返回当前时段推荐语料 |  -  |
 
 <a id="getSayingRandom"></a>
 # **getSayingRandom**
@@ -138,4 +337,134 @@ No authorization required
 | **200** | 请求成功。&#x60;random&#x60; 模式直接返回语录对象；&#x60;daily&#x60; / &#x60;recommend&#x60; / &#x60;moment&#x60; 模式返回带模式信息的包装对象，语录本体在 &#x60;item&#x60; 字段中。 |  -  |
 | **400** | 参数无效。通常是由于指定的推荐场景不存在，或者过滤参数格式有误。 |  -  |
 | **404** | 未找到满足当前过滤条件的语录数据。 |  -  |
+
+<a id="getSayingRecommend"></a>
+# **getSayingRecommend**
+> GetSayingRecommend200Response getSayingRecommend(scene, source, category, tag)
+
+按场景推荐一言
+
+根据传入的场景参数（scene）推荐匹配的语料。
+
+### Example
+```java
+// Import classes:
+import org.openapitools.client.ApiClient;
+import org.openapitools.client.ApiException;
+import org.openapitools.client.Configuration;
+import org.openapitools.client.models.*;
+import org.openapitools.client.api.PoemApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://uapis.cn");
+
+    PoemApi apiInstance = new PoemApi(defaultClient);
+    String scene = "scene_example"; // String | 推荐场景标识。
+    String source = "source_example"; // String | 语料库来源过滤，支持逗号分隔多个值。
+    String category = "category_example"; // String | 语料分类过滤，支持逗号分隔多个值。
+    String tag = "tag_example"; // String | 语料标签过滤，支持逗号分隔多个值。
+    try {
+      GetSayingRecommend200Response result = apiInstance.getSayingRecommend(scene, source, category, tag);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling PoemApi#getSayingRecommend");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **scene** | **String**| 推荐场景标识。 | [optional] |
+| **source** | **String**| 语料库来源过滤，支持逗号分隔多个值。 | [optional] |
+| **category** | **String**| 语料分类过滤，支持逗号分隔多个值。 | [optional] |
+| **tag** | **String**| 语料标签过滤，支持逗号分隔多个值。 | [optional] |
+
+### Return type
+
+[**GetSayingRecommend200Response**](GetSayingRecommend200Response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | 成功返回场景推荐语料 |  -  |
+
+<a id="postSayingMatch"></a>
+# **postSayingMatch**
+> PostSayingMatch200Response postSayingMatch(postSayingMatchRequest)
+
+按文本关键词匹配一言
+
+按输入文本对语料库进行关键词匹配评分并返回最相关的语料列表。
+
+### Example
+```java
+// Import classes:
+import org.openapitools.client.ApiClient;
+import org.openapitools.client.ApiException;
+import org.openapitools.client.Configuration;
+import org.openapitools.client.models.*;
+import org.openapitools.client.api.PoemApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://uapis.cn");
+
+    PoemApi apiInstance = new PoemApi(defaultClient);
+    PostSayingMatchRequest postSayingMatchRequest = new PostSayingMatchRequest(); // PostSayingMatchRequest | 
+    try {
+      PostSayingMatch200Response result = apiInstance.postSayingMatch(postSayingMatchRequest);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling PoemApi#postSayingMatch");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **postSayingMatchRequest** | [**PostSayingMatchRequest**](PostSayingMatchRequest.md)|  | |
+
+### Return type
+
+[**PostSayingMatch200Response**](PostSayingMatch200Response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | 成功返回匹配结果 |  -  |
 

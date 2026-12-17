@@ -50,7 +50,7 @@ import org.openapitools.client.JSON;
 /**
  * PostSensitiveWordQuickCheckRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-06-29T17:01:09.525839700+08:00[Asia/Hong_Kong]", comments = "Generator version: 7.17.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T19:41:11.771960566Z[Etc/UTC]", comments = "Generator version: 7.17.0")
 public class PostSensitiveWordQuickCheckRequest {
   public static final String SERIALIZED_NAME_TEXT = "text";
   @SerializedName(SERIALIZED_NAME_TEXT)
@@ -66,7 +66,7 @@ public class PostSensitiveWordQuickCheckRequest {
   }
 
   /**
-   * 需要检测的文本内容。支持简体和繁体中文。
+   * 需要检测的文本内容。支持简体和繁体中文。单次请求文本上限为 256KB（按 UTF-8 编码字节数计，纯中文约 8.7 万字），超出将返回 413 错误。
    * @return text
    */
   @javax.annotation.Nonnull

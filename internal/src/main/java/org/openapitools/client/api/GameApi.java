@@ -29,6 +29,9 @@ import java.io.IOException;
 
 import org.openapitools.client.model.GetGameEpicFree200Response;
 import org.openapitools.client.model.GetGameEpicFree500Response;
+import org.openapitools.client.model.GetGameMinecraftBedrockstatus200Response;
+import org.openapitools.client.model.GetGameMinecraftBedrockstatus400Response;
+import org.openapitools.client.model.GetGameMinecraftBedrockstatus500Response;
 import org.openapitools.client.model.GetGameMinecraftHistoryid200Response;
 import org.openapitools.client.model.GetGameMinecraftHistoryid400Response;
 import org.openapitools.client.model.GetGameMinecraftHistoryid404Response;
@@ -219,6 +222,152 @@ public class GameApi {
 
         okhttp3.Call localVarCall = getGameEpicFreeValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<GetGameEpicFree200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getGameMinecraftBedrockstatus
+     * @param server 基岩版服务器的地址，支持域名或 IP:端口 的格式。若省略端口，则默认使用基岩版的标准端口 19132。 (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 查询成功！返回基岩版服务器的详细状态信息。如果服务器处于离线状态，将仅返回 { \&quot;online\&quot;: false }。 </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> 请求参数无效或地址无法被解析。 </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> 服务器内部错误，查询服务暂时不可用。 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/get-game-minecraft-bedrockstatus">查询 MC 基岩版服务器 Documentation</a>
+     */
+    public okhttp3.Call getGameMinecraftBedrockstatusCall(@javax.annotation.Nonnull String server, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/game/minecraft/bedrockstatus";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (server != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("server", server));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getGameMinecraftBedrockstatusValidateBeforeCall(@javax.annotation.Nonnull String server, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'server' is set
+        if (server == null) {
+            throw new ApiException("Missing the required parameter 'server' when calling getGameMinecraftBedrockstatus(Async)");
+        }
+
+        return getGameMinecraftBedrockstatusCall(server, _callback);
+
+    }
+
+    /**
+     * 查询 MC 基岩版服务器
+     * 想实时监控 Minecraft 基岩版（Bedrock Edition）服务器的状态吗？由于基岩版采用了与 Java 版完全不同的底层网络通信协议（RakNet），这与 Java 版的查询截然不同。这个接口专门为您解决基岩版服务器的测速与监控需求。  ## 功能概述 只需提供基岩版服务器地址（域名或 IP），即可实时获取其在线状态。除了常规的在线人数、最大人数、协议版本外，还会返回基岩版特有的**双行 MOTD**（主标题与副标题）、**游戏模式**（如 Survival）以及服务端唯一的 **GUID**。  **离线与缺省字段处理** 当目标服务器离线或无法连通时，响应体中仅会返回 &#x60;online: false&#x60;，其余字段均会被自动省略。请务必在前端代码中做好对应字段的判空处理。  **延迟与测速** 响应中的 &#x60;latency_ms&#x60; 代表的是云端接口服务器到目标服务器的网络测速耗时，该数值仅供参考，并不代表最终用户直连该服务器时的真实游戏延迟。
+     * @param server 基岩版服务器的地址，支持域名或 IP:端口 的格式。若省略端口，则默认使用基岩版的标准端口 19132。 (required)
+     * @return GetGameMinecraftBedrockstatus200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 查询成功！返回基岩版服务器的详细状态信息。如果服务器处于离线状态，将仅返回 { \&quot;online\&quot;: false }。 </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> 请求参数无效或地址无法被解析。 </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> 服务器内部错误，查询服务暂时不可用。 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/get-game-minecraft-bedrockstatus">查询 MC 基岩版服务器 Documentation</a>
+     */
+    public GetGameMinecraftBedrockstatus200Response getGameMinecraftBedrockstatus(@javax.annotation.Nonnull String server) throws ApiException {
+        ApiResponse<GetGameMinecraftBedrockstatus200Response> localVarResp = getGameMinecraftBedrockstatusWithHttpInfo(server);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 查询 MC 基岩版服务器
+     * 想实时监控 Minecraft 基岩版（Bedrock Edition）服务器的状态吗？由于基岩版采用了与 Java 版完全不同的底层网络通信协议（RakNet），这与 Java 版的查询截然不同。这个接口专门为您解决基岩版服务器的测速与监控需求。  ## 功能概述 只需提供基岩版服务器地址（域名或 IP），即可实时获取其在线状态。除了常规的在线人数、最大人数、协议版本外，还会返回基岩版特有的**双行 MOTD**（主标题与副标题）、**游戏模式**（如 Survival）以及服务端唯一的 **GUID**。  **离线与缺省字段处理** 当目标服务器离线或无法连通时，响应体中仅会返回 &#x60;online: false&#x60;，其余字段均会被自动省略。请务必在前端代码中做好对应字段的判空处理。  **延迟与测速** 响应中的 &#x60;latency_ms&#x60; 代表的是云端接口服务器到目标服务器的网络测速耗时，该数值仅供参考，并不代表最终用户直连该服务器时的真实游戏延迟。
+     * @param server 基岩版服务器的地址，支持域名或 IP:端口 的格式。若省略端口，则默认使用基岩版的标准端口 19132。 (required)
+     * @return ApiResponse&lt;GetGameMinecraftBedrockstatus200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 查询成功！返回基岩版服务器的详细状态信息。如果服务器处于离线状态，将仅返回 { \&quot;online\&quot;: false }。 </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> 请求参数无效或地址无法被解析。 </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> 服务器内部错误，查询服务暂时不可用。 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/get-game-minecraft-bedrockstatus">查询 MC 基岩版服务器 Documentation</a>
+     */
+    public ApiResponse<GetGameMinecraftBedrockstatus200Response> getGameMinecraftBedrockstatusWithHttpInfo(@javax.annotation.Nonnull String server) throws ApiException {
+        okhttp3.Call localVarCall = getGameMinecraftBedrockstatusValidateBeforeCall(server, null);
+        Type localVarReturnType = new TypeToken<GetGameMinecraftBedrockstatus200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 查询 MC 基岩版服务器 (asynchronously)
+     * 想实时监控 Minecraft 基岩版（Bedrock Edition）服务器的状态吗？由于基岩版采用了与 Java 版完全不同的底层网络通信协议（RakNet），这与 Java 版的查询截然不同。这个接口专门为您解决基岩版服务器的测速与监控需求。  ## 功能概述 只需提供基岩版服务器地址（域名或 IP），即可实时获取其在线状态。除了常规的在线人数、最大人数、协议版本外，还会返回基岩版特有的**双行 MOTD**（主标题与副标题）、**游戏模式**（如 Survival）以及服务端唯一的 **GUID**。  **离线与缺省字段处理** 当目标服务器离线或无法连通时，响应体中仅会返回 &#x60;online: false&#x60;，其余字段均会被自动省略。请务必在前端代码中做好对应字段的判空处理。  **延迟与测速** 响应中的 &#x60;latency_ms&#x60; 代表的是云端接口服务器到目标服务器的网络测速耗时，该数值仅供参考，并不代表最终用户直连该服务器时的真实游戏延迟。
+     * @param server 基岩版服务器的地址，支持域名或 IP:端口 的格式。若省略端口，则默认使用基岩版的标准端口 19132。 (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 查询成功！返回基岩版服务器的详细状态信息。如果服务器处于离线状态，将仅返回 { \&quot;online\&quot;: false }。 </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> 请求参数无效或地址无法被解析。 </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> 服务器内部错误，查询服务暂时不可用。 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/get-game-minecraft-bedrockstatus">查询 MC 基岩版服务器 Documentation</a>
+     */
+    public okhttp3.Call getGameMinecraftBedrockstatusAsync(@javax.annotation.Nonnull String server, final ApiCallback<GetGameMinecraftBedrockstatus200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getGameMinecraftBedrockstatusValidateBeforeCall(server, _callback);
+        Type localVarReturnType = new TypeToken<GetGameMinecraftBedrockstatus200Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

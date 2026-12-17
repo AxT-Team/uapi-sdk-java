@@ -22,13 +22,13 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import org.openapitools.client.model.HTML;
-import org.openapitools.client.model.Markdown;
 import org.openapitools.client.model.PostTextMarkdownToHtml400ResponseOneOf;
+import org.openapitools.client.model.PostTextMarkdownToHtml400ResponseOneOf1;
 import org.openapitools.client.model.PostTextMarkdownToPdf400ResponseOneOf;
 import org.openapitools.client.model.PostTextMarkdownToPdf400ResponseOneOf1;
 import org.openapitools.client.model.PostTextMarkdownToPdf400ResponseOneOf2;
 import org.openapitools.client.model.PostTextMarkdownToPdf400ResponseOneOf3;
+import org.openapitools.client.model.PostTextMarkdownToPdf400ResponseOneOf4;
 
 
 
@@ -66,7 +66,7 @@ import com.google.gson.JsonParseException;
 
 import org.openapitools.client.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-06-29T17:01:09.525839700+08:00[Asia/Hong_Kong]", comments = "Generator version: 7.17.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T19:41:11.771960566Z[Etc/UTC]", comments = "Generator version: 7.17.0")
 public class PostTextMarkdownToPdf400Response extends AbstractOpenApiSchema {
     private static final Logger log = Logger.getLogger(PostTextMarkdownToPdf400Response.class.getName());
 
@@ -79,12 +79,12 @@ public class PostTextMarkdownToPdf400Response extends AbstractOpenApiSchema {
             }
             final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
             final TypeAdapter<PostTextMarkdownToHtml400ResponseOneOf> adapterPostTextMarkdownToHtml400ResponseOneOf = gson.getDelegateAdapter(this, TypeToken.get(PostTextMarkdownToHtml400ResponseOneOf.class));
-            final TypeAdapter<Markdown> adapterMarkdown = gson.getDelegateAdapter(this, TypeToken.get(Markdown.class));
+            final TypeAdapter<PostTextMarkdownToHtml400ResponseOneOf1> adapterPostTextMarkdownToHtml400ResponseOneOf1 = gson.getDelegateAdapter(this, TypeToken.get(PostTextMarkdownToHtml400ResponseOneOf1.class));
             final TypeAdapter<PostTextMarkdownToPdf400ResponseOneOf> adapterPostTextMarkdownToPdf400ResponseOneOf = gson.getDelegateAdapter(this, TypeToken.get(PostTextMarkdownToPdf400ResponseOneOf.class));
             final TypeAdapter<PostTextMarkdownToPdf400ResponseOneOf1> adapterPostTextMarkdownToPdf400ResponseOneOf1 = gson.getDelegateAdapter(this, TypeToken.get(PostTextMarkdownToPdf400ResponseOneOf1.class));
-            final TypeAdapter<HTML> adapterHTML = gson.getDelegateAdapter(this, TypeToken.get(HTML.class));
             final TypeAdapter<PostTextMarkdownToPdf400ResponseOneOf2> adapterPostTextMarkdownToPdf400ResponseOneOf2 = gson.getDelegateAdapter(this, TypeToken.get(PostTextMarkdownToPdf400ResponseOneOf2.class));
             final TypeAdapter<PostTextMarkdownToPdf400ResponseOneOf3> adapterPostTextMarkdownToPdf400ResponseOneOf3 = gson.getDelegateAdapter(this, TypeToken.get(PostTextMarkdownToPdf400ResponseOneOf3.class));
+            final TypeAdapter<PostTextMarkdownToPdf400ResponseOneOf4> adapterPostTextMarkdownToPdf400ResponseOneOf4 = gson.getDelegateAdapter(this, TypeToken.get(PostTextMarkdownToPdf400ResponseOneOf4.class));
 
             return (TypeAdapter<T>) new TypeAdapter<PostTextMarkdownToPdf400Response>() {
                 @Override
@@ -100,9 +100,9 @@ public class PostTextMarkdownToPdf400Response extends AbstractOpenApiSchema {
                         elementAdapter.write(out, element);
                         return;
                     }
-                    // check if the actual instance is of the type `Markdown`
-                    if (value.getActualInstance() instanceof Markdown) {
-                        JsonElement element = adapterMarkdown.toJsonTree((Markdown)value.getActualInstance());
+                    // check if the actual instance is of the type `PostTextMarkdownToHtml400ResponseOneOf1`
+                    if (value.getActualInstance() instanceof PostTextMarkdownToHtml400ResponseOneOf1) {
+                        JsonElement element = adapterPostTextMarkdownToHtml400ResponseOneOf1.toJsonTree((PostTextMarkdownToHtml400ResponseOneOf1)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
@@ -118,12 +118,6 @@ public class PostTextMarkdownToPdf400Response extends AbstractOpenApiSchema {
                         elementAdapter.write(out, element);
                         return;
                     }
-                    // check if the actual instance is of the type `HTML`
-                    if (value.getActualInstance() instanceof HTML) {
-                        JsonElement element = adapterHTML.toJsonTree((HTML)value.getActualInstance());
-                        elementAdapter.write(out, element);
-                        return;
-                    }
                     // check if the actual instance is of the type `PostTextMarkdownToPdf400ResponseOneOf2`
                     if (value.getActualInstance() instanceof PostTextMarkdownToPdf400ResponseOneOf2) {
                         JsonElement element = adapterPostTextMarkdownToPdf400ResponseOneOf2.toJsonTree((PostTextMarkdownToPdf400ResponseOneOf2)value.getActualInstance());
@@ -136,7 +130,13 @@ public class PostTextMarkdownToPdf400Response extends AbstractOpenApiSchema {
                         elementAdapter.write(out, element);
                         return;
                     }
-                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: HTML, Markdown, PostTextMarkdownToHtml400ResponseOneOf, PostTextMarkdownToPdf400ResponseOneOf, PostTextMarkdownToPdf400ResponseOneOf1, PostTextMarkdownToPdf400ResponseOneOf2, PostTextMarkdownToPdf400ResponseOneOf3");
+                    // check if the actual instance is of the type `PostTextMarkdownToPdf400ResponseOneOf4`
+                    if (value.getActualInstance() instanceof PostTextMarkdownToPdf400ResponseOneOf4) {
+                        JsonElement element = adapterPostTextMarkdownToPdf400ResponseOneOf4.toJsonTree((PostTextMarkdownToPdf400ResponseOneOf4)value.getActualInstance());
+                        elementAdapter.write(out, element);
+                        return;
+                    }
+                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: PostTextMarkdownToHtml400ResponseOneOf, PostTextMarkdownToHtml400ResponseOneOf1, PostTextMarkdownToPdf400ResponseOneOf, PostTextMarkdownToPdf400ResponseOneOf1, PostTextMarkdownToPdf400ResponseOneOf2, PostTextMarkdownToPdf400ResponseOneOf3, PostTextMarkdownToPdf400ResponseOneOf4");
                 }
 
                 @Override
@@ -160,17 +160,17 @@ public class PostTextMarkdownToPdf400Response extends AbstractOpenApiSchema {
                         errorMessages.add(String.format(Locale.ROOT, "Deserialization for PostTextMarkdownToHtml400ResponseOneOf failed with `%s`.", e.getMessage()));
                         log.log(Level.FINER, "Input data does not match schema 'PostTextMarkdownToHtml400ResponseOneOf'", e);
                     }
-                    // deserialize Markdown
+                    // deserialize PostTextMarkdownToHtml400ResponseOneOf1
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        Markdown.validateJsonElement(jsonElement);
-                        actualAdapter = adapterMarkdown;
+                        PostTextMarkdownToHtml400ResponseOneOf1.validateJsonElement(jsonElement);
+                        actualAdapter = adapterPostTextMarkdownToHtml400ResponseOneOf1;
                         match++;
-                        log.log(Level.FINER, "Input data matches schema 'Markdown'");
+                        log.log(Level.FINER, "Input data matches schema 'PostTextMarkdownToHtml400ResponseOneOf1'");
                     } catch (Exception e) {
                         // deserialization failed, continue
-                        errorMessages.add(String.format(Locale.ROOT, "Deserialization for Markdown failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'Markdown'", e);
+                        errorMessages.add(String.format(Locale.ROOT, "Deserialization for PostTextMarkdownToHtml400ResponseOneOf1 failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'PostTextMarkdownToHtml400ResponseOneOf1'", e);
                     }
                     // deserialize PostTextMarkdownToPdf400ResponseOneOf
                     try {
@@ -196,18 +196,6 @@ public class PostTextMarkdownToPdf400Response extends AbstractOpenApiSchema {
                         errorMessages.add(String.format(Locale.ROOT, "Deserialization for PostTextMarkdownToPdf400ResponseOneOf1 failed with `%s`.", e.getMessage()));
                         log.log(Level.FINER, "Input data does not match schema 'PostTextMarkdownToPdf400ResponseOneOf1'", e);
                     }
-                    // deserialize HTML
-                    try {
-                        // validate the JSON object to see if any exception is thrown
-                        HTML.validateJsonElement(jsonElement);
-                        actualAdapter = adapterHTML;
-                        match++;
-                        log.log(Level.FINER, "Input data matches schema 'HTML'");
-                    } catch (Exception e) {
-                        // deserialization failed, continue
-                        errorMessages.add(String.format(Locale.ROOT, "Deserialization for HTML failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'HTML'", e);
-                    }
                     // deserialize PostTextMarkdownToPdf400ResponseOneOf2
                     try {
                         // validate the JSON object to see if any exception is thrown
@@ -231,6 +219,18 @@ public class PostTextMarkdownToPdf400Response extends AbstractOpenApiSchema {
                         // deserialization failed, continue
                         errorMessages.add(String.format(Locale.ROOT, "Deserialization for PostTextMarkdownToPdf400ResponseOneOf3 failed with `%s`.", e.getMessage()));
                         log.log(Level.FINER, "Input data does not match schema 'PostTextMarkdownToPdf400ResponseOneOf3'", e);
+                    }
+                    // deserialize PostTextMarkdownToPdf400ResponseOneOf4
+                    try {
+                        // validate the JSON object to see if any exception is thrown
+                        PostTextMarkdownToPdf400ResponseOneOf4.validateJsonElement(jsonElement);
+                        actualAdapter = adapterPostTextMarkdownToPdf400ResponseOneOf4;
+                        match++;
+                        log.log(Level.FINER, "Input data matches schema 'PostTextMarkdownToPdf400ResponseOneOf4'");
+                    } catch (Exception e) {
+                        // deserialization failed, continue
+                        errorMessages.add(String.format(Locale.ROOT, "Deserialization for PostTextMarkdownToPdf400ResponseOneOf4 failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'PostTextMarkdownToPdf400ResponseOneOf4'", e);
                     }
 
                     if (match == 1) {
@@ -259,12 +259,12 @@ public class PostTextMarkdownToPdf400Response extends AbstractOpenApiSchema {
 
     static {
         schemas.put("PostTextMarkdownToHtml400ResponseOneOf", PostTextMarkdownToHtml400ResponseOneOf.class);
-        schemas.put("Markdown", Markdown.class);
+        schemas.put("PostTextMarkdownToHtml400ResponseOneOf1", PostTextMarkdownToHtml400ResponseOneOf1.class);
         schemas.put("PostTextMarkdownToPdf400ResponseOneOf", PostTextMarkdownToPdf400ResponseOneOf.class);
         schemas.put("PostTextMarkdownToPdf400ResponseOneOf1", PostTextMarkdownToPdf400ResponseOneOf1.class);
-        schemas.put("HTML", HTML.class);
         schemas.put("PostTextMarkdownToPdf400ResponseOneOf2", PostTextMarkdownToPdf400ResponseOneOf2.class);
         schemas.put("PostTextMarkdownToPdf400ResponseOneOf3", PostTextMarkdownToPdf400ResponseOneOf3.class);
+        schemas.put("PostTextMarkdownToPdf400ResponseOneOf4", PostTextMarkdownToPdf400ResponseOneOf4.class);
     }
 
     @Override
@@ -275,7 +275,7 @@ public class PostTextMarkdownToPdf400Response extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * HTML, Markdown, PostTextMarkdownToHtml400ResponseOneOf, PostTextMarkdownToPdf400ResponseOneOf, PostTextMarkdownToPdf400ResponseOneOf1, PostTextMarkdownToPdf400ResponseOneOf2, PostTextMarkdownToPdf400ResponseOneOf3
+     * PostTextMarkdownToHtml400ResponseOneOf, PostTextMarkdownToHtml400ResponseOneOf1, PostTextMarkdownToPdf400ResponseOneOf, PostTextMarkdownToPdf400ResponseOneOf1, PostTextMarkdownToPdf400ResponseOneOf2, PostTextMarkdownToPdf400ResponseOneOf3, PostTextMarkdownToPdf400ResponseOneOf4
      *
      * It could be an instance of the 'oneOf' schemas.
      */
@@ -286,7 +286,7 @@ public class PostTextMarkdownToPdf400Response extends AbstractOpenApiSchema {
             return;
         }
 
-        if (instance instanceof Markdown) {
+        if (instance instanceof PostTextMarkdownToHtml400ResponseOneOf1) {
             super.setActualInstance(instance);
             return;
         }
@@ -301,11 +301,6 @@ public class PostTextMarkdownToPdf400Response extends AbstractOpenApiSchema {
             return;
         }
 
-        if (instance instanceof HTML) {
-            super.setActualInstance(instance);
-            return;
-        }
-
         if (instance instanceof PostTextMarkdownToPdf400ResponseOneOf2) {
             super.setActualInstance(instance);
             return;
@@ -316,14 +311,19 @@ public class PostTextMarkdownToPdf400Response extends AbstractOpenApiSchema {
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be HTML, Markdown, PostTextMarkdownToHtml400ResponseOneOf, PostTextMarkdownToPdf400ResponseOneOf, PostTextMarkdownToPdf400ResponseOneOf1, PostTextMarkdownToPdf400ResponseOneOf2, PostTextMarkdownToPdf400ResponseOneOf3");
+        if (instance instanceof PostTextMarkdownToPdf400ResponseOneOf4) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        throw new RuntimeException("Invalid instance type. Must be PostTextMarkdownToHtml400ResponseOneOf, PostTextMarkdownToHtml400ResponseOneOf1, PostTextMarkdownToPdf400ResponseOneOf, PostTextMarkdownToPdf400ResponseOneOf1, PostTextMarkdownToPdf400ResponseOneOf2, PostTextMarkdownToPdf400ResponseOneOf3, PostTextMarkdownToPdf400ResponseOneOf4");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * HTML, Markdown, PostTextMarkdownToHtml400ResponseOneOf, PostTextMarkdownToPdf400ResponseOneOf, PostTextMarkdownToPdf400ResponseOneOf1, PostTextMarkdownToPdf400ResponseOneOf2, PostTextMarkdownToPdf400ResponseOneOf3
+     * PostTextMarkdownToHtml400ResponseOneOf, PostTextMarkdownToHtml400ResponseOneOf1, PostTextMarkdownToPdf400ResponseOneOf, PostTextMarkdownToPdf400ResponseOneOf1, PostTextMarkdownToPdf400ResponseOneOf2, PostTextMarkdownToPdf400ResponseOneOf3, PostTextMarkdownToPdf400ResponseOneOf4
      *
-     * @return The actual instance (HTML, Markdown, PostTextMarkdownToHtml400ResponseOneOf, PostTextMarkdownToPdf400ResponseOneOf, PostTextMarkdownToPdf400ResponseOneOf1, PostTextMarkdownToPdf400ResponseOneOf2, PostTextMarkdownToPdf400ResponseOneOf3)
+     * @return The actual instance (PostTextMarkdownToHtml400ResponseOneOf, PostTextMarkdownToHtml400ResponseOneOf1, PostTextMarkdownToPdf400ResponseOneOf, PostTextMarkdownToPdf400ResponseOneOf1, PostTextMarkdownToPdf400ResponseOneOf2, PostTextMarkdownToPdf400ResponseOneOf3, PostTextMarkdownToPdf400ResponseOneOf4)
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -343,14 +343,14 @@ public class PostTextMarkdownToPdf400Response extends AbstractOpenApiSchema {
     }
 
     /**
-     * Get the actual instance of `Markdown`. If the actual instance is not `Markdown`,
+     * Get the actual instance of `PostTextMarkdownToHtml400ResponseOneOf1`. If the actual instance is not `PostTextMarkdownToHtml400ResponseOneOf1`,
      * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `Markdown`
-     * @throws ClassCastException if the instance is not `Markdown`
+     * @return The actual instance of `PostTextMarkdownToHtml400ResponseOneOf1`
+     * @throws ClassCastException if the instance is not `PostTextMarkdownToHtml400ResponseOneOf1`
      */
-    public Markdown getMarkdown() throws ClassCastException {
-        return (Markdown)super.getActualInstance();
+    public PostTextMarkdownToHtml400ResponseOneOf1 getPostTextMarkdownToHtml400ResponseOneOf1() throws ClassCastException {
+        return (PostTextMarkdownToHtml400ResponseOneOf1)super.getActualInstance();
     }
 
     /**
@@ -376,17 +376,6 @@ public class PostTextMarkdownToPdf400Response extends AbstractOpenApiSchema {
     }
 
     /**
-     * Get the actual instance of `HTML`. If the actual instance is not `HTML`,
-     * the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `HTML`
-     * @throws ClassCastException if the instance is not `HTML`
-     */
-    public HTML getHTML() throws ClassCastException {
-        return (HTML)super.getActualInstance();
-    }
-
-    /**
      * Get the actual instance of `PostTextMarkdownToPdf400ResponseOneOf2`. If the actual instance is not `PostTextMarkdownToPdf400ResponseOneOf2`,
      * the ClassCastException will be thrown.
      *
@@ -409,6 +398,17 @@ public class PostTextMarkdownToPdf400Response extends AbstractOpenApiSchema {
     }
 
     /**
+     * Get the actual instance of `PostTextMarkdownToPdf400ResponseOneOf4`. If the actual instance is not `PostTextMarkdownToPdf400ResponseOneOf4`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `PostTextMarkdownToPdf400ResponseOneOf4`
+     * @throws ClassCastException if the instance is not `PostTextMarkdownToPdf400ResponseOneOf4`
+     */
+    public PostTextMarkdownToPdf400ResponseOneOf4 getPostTextMarkdownToPdf400ResponseOneOf4() throws ClassCastException {
+        return (PostTextMarkdownToPdf400ResponseOneOf4)super.getActualInstance();
+    }
+
+    /**
      * Validates the JSON Element and throws an exception if issues found
      *
      * @param jsonElement JSON Element
@@ -426,12 +426,12 @@ public class PostTextMarkdownToPdf400Response extends AbstractOpenApiSchema {
             errorMessages.add(String.format(Locale.ROOT, "Deserialization for PostTextMarkdownToHtml400ResponseOneOf failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
-        // validate the json string with Markdown
+        // validate the json string with PostTextMarkdownToHtml400ResponseOneOf1
         try {
-            Markdown.validateJsonElement(jsonElement);
+            PostTextMarkdownToHtml400ResponseOneOf1.validateJsonElement(jsonElement);
             validCount++;
         } catch (Exception e) {
-            errorMessages.add(String.format(Locale.ROOT, "Deserialization for Markdown failed with `%s`.", e.getMessage()));
+            errorMessages.add(String.format(Locale.ROOT, "Deserialization for PostTextMarkdownToHtml400ResponseOneOf1 failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
         // validate the json string with PostTextMarkdownToPdf400ResponseOneOf
@@ -450,14 +450,6 @@ public class PostTextMarkdownToPdf400Response extends AbstractOpenApiSchema {
             errorMessages.add(String.format(Locale.ROOT, "Deserialization for PostTextMarkdownToPdf400ResponseOneOf1 failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
-        // validate the json string with HTML
-        try {
-            HTML.validateJsonElement(jsonElement);
-            validCount++;
-        } catch (Exception e) {
-            errorMessages.add(String.format(Locale.ROOT, "Deserialization for HTML failed with `%s`.", e.getMessage()));
-            // continue to the next one
-        }
         // validate the json string with PostTextMarkdownToPdf400ResponseOneOf2
         try {
             PostTextMarkdownToPdf400ResponseOneOf2.validateJsonElement(jsonElement);
@@ -474,8 +466,16 @@ public class PostTextMarkdownToPdf400Response extends AbstractOpenApiSchema {
             errorMessages.add(String.format(Locale.ROOT, "Deserialization for PostTextMarkdownToPdf400ResponseOneOf3 failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
+        // validate the json string with PostTextMarkdownToPdf400ResponseOneOf4
+        try {
+            PostTextMarkdownToPdf400ResponseOneOf4.validateJsonElement(jsonElement);
+            validCount++;
+        } catch (Exception e) {
+            errorMessages.add(String.format(Locale.ROOT, "Deserialization for PostTextMarkdownToPdf400ResponseOneOf4 failed with `%s`.", e.getMessage()));
+            // continue to the next one
+        }
         if (validCount != 1) {
-            throw new IOException(String.format(Locale.ROOT, "The JSON string is invalid for PostTextMarkdownToPdf400Response with oneOf schemas: HTML, Markdown, PostTextMarkdownToHtml400ResponseOneOf, PostTextMarkdownToPdf400ResponseOneOf, PostTextMarkdownToPdf400ResponseOneOf1, PostTextMarkdownToPdf400ResponseOneOf2, PostTextMarkdownToPdf400ResponseOneOf3. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
+            throw new IOException(String.format(Locale.ROOT, "The JSON string is invalid for PostTextMarkdownToPdf400Response with oneOf schemas: PostTextMarkdownToHtml400ResponseOneOf, PostTextMarkdownToHtml400ResponseOneOf1, PostTextMarkdownToPdf400ResponseOneOf, PostTextMarkdownToPdf400ResponseOneOf1, PostTextMarkdownToPdf400ResponseOneOf2, PostTextMarkdownToPdf400ResponseOneOf3, PostTextMarkdownToPdf400ResponseOneOf4. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
         }
     }
 

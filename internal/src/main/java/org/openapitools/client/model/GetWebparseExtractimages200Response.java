@@ -52,7 +52,7 @@ import org.openapitools.client.JSON;
 /**
  * GetWebparseExtractimages200Response
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-06-29T17:01:09.525839700+08:00[Asia/Hong_Kong]", comments = "Generator version: 7.17.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T19:41:11.771960566Z[Etc/UTC]", comments = "Generator version: 7.17.0")
 public class GetWebparseExtractimages200Response {
   public static final String SERIALIZED_NAME_IMAGE_URLS = "image_urls";
   @SerializedName(SERIALIZED_NAME_IMAGE_URLS)

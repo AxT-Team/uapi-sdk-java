@@ -24,11 +24,11 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import org.openapitools.client.model.DailyRecommendMoment;
-import org.openapitools.client.model.DailyRecommendMomentItem;
-import org.openapitools.client.model.DailyRecommendMomentScene;
-import org.openapitools.client.model.Random;
-import org.openapitools.client.model.RandomAuthorinfo;
+import org.openapitools.client.model.GetSayingRandom200ResponseOneOf;
+import org.openapitools.client.model.GetSayingRandom200ResponseOneOf1;
+import org.openapitools.client.model.GetSayingRandom200ResponseOneOf1Item;
+import org.openapitools.client.model.GetSayingRandom200ResponseOneOf1Scene;
+import org.openapitools.client.model.GetSayingRandom200ResponseOneOfAuthorinfo;
 
 
 
@@ -66,7 +66,7 @@ import com.google.gson.JsonParseException;
 
 import org.openapitools.client.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-06-29T17:01:09.525839700+08:00[Asia/Hong_Kong]", comments = "Generator version: 7.17.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T19:41:11.771960566Z[Etc/UTC]", comments = "Generator version: 7.17.0")
 public class GetSayingRandom200Response extends AbstractOpenApiSchema {
     private static final Logger log = Logger.getLogger(GetSayingRandom200Response.class.getName());
 
@@ -78,8 +78,8 @@ public class GetSayingRandom200Response extends AbstractOpenApiSchema {
                 return null; // this class only serializes 'GetSayingRandom200Response' and its subtypes
             }
             final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-            final TypeAdapter<Random> adapterRandom = gson.getDelegateAdapter(this, TypeToken.get(Random.class));
-            final TypeAdapter<DailyRecommendMoment> adapterDailyRecommendMoment = gson.getDelegateAdapter(this, TypeToken.get(DailyRecommendMoment.class));
+            final TypeAdapter<GetSayingRandom200ResponseOneOf> adapterGetSayingRandom200ResponseOneOf = gson.getDelegateAdapter(this, TypeToken.get(GetSayingRandom200ResponseOneOf.class));
+            final TypeAdapter<GetSayingRandom200ResponseOneOf1> adapterGetSayingRandom200ResponseOneOf1 = gson.getDelegateAdapter(this, TypeToken.get(GetSayingRandom200ResponseOneOf1.class));
 
             return (TypeAdapter<T>) new TypeAdapter<GetSayingRandom200Response>() {
                 @Override
@@ -89,19 +89,19 @@ public class GetSayingRandom200Response extends AbstractOpenApiSchema {
                         return;
                     }
 
-                    // check if the actual instance is of the type `Random`
-                    if (value.getActualInstance() instanceof Random) {
-                        JsonElement element = adapterRandom.toJsonTree((Random)value.getActualInstance());
+                    // check if the actual instance is of the type `GetSayingRandom200ResponseOneOf`
+                    if (value.getActualInstance() instanceof GetSayingRandom200ResponseOneOf) {
+                        JsonElement element = adapterGetSayingRandom200ResponseOneOf.toJsonTree((GetSayingRandom200ResponseOneOf)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
-                    // check if the actual instance is of the type `DailyRecommendMoment`
-                    if (value.getActualInstance() instanceof DailyRecommendMoment) {
-                        JsonElement element = adapterDailyRecommendMoment.toJsonTree((DailyRecommendMoment)value.getActualInstance());
+                    // check if the actual instance is of the type `GetSayingRandom200ResponseOneOf1`
+                    if (value.getActualInstance() instanceof GetSayingRandom200ResponseOneOf1) {
+                        JsonElement element = adapterGetSayingRandom200ResponseOneOf1.toJsonTree((GetSayingRandom200ResponseOneOf1)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
-                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: DailyRecommendMoment, Random");
+                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: GetSayingRandom200ResponseOneOf, GetSayingRandom200ResponseOneOf1");
                 }
 
                 @Override
@@ -113,29 +113,29 @@ public class GetSayingRandom200Response extends AbstractOpenApiSchema {
                     ArrayList<String> errorMessages = new ArrayList<>();
                     TypeAdapter actualAdapter = elementAdapter;
 
-                    // deserialize Random
+                    // deserialize GetSayingRandom200ResponseOneOf
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        Random.validateJsonElement(jsonElement);
-                        actualAdapter = adapterRandom;
+                        GetSayingRandom200ResponseOneOf.validateJsonElement(jsonElement);
+                        actualAdapter = adapterGetSayingRandom200ResponseOneOf;
                         match++;
-                        log.log(Level.FINER, "Input data matches schema 'Random'");
+                        log.log(Level.FINER, "Input data matches schema 'GetSayingRandom200ResponseOneOf'");
                     } catch (Exception e) {
                         // deserialization failed, continue
-                        errorMessages.add(String.format(Locale.ROOT, "Deserialization for Random failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'Random'", e);
+                        errorMessages.add(String.format(Locale.ROOT, "Deserialization for GetSayingRandom200ResponseOneOf failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'GetSayingRandom200ResponseOneOf'", e);
                     }
-                    // deserialize DailyRecommendMoment
+                    // deserialize GetSayingRandom200ResponseOneOf1
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        DailyRecommendMoment.validateJsonElement(jsonElement);
-                        actualAdapter = adapterDailyRecommendMoment;
+                        GetSayingRandom200ResponseOneOf1.validateJsonElement(jsonElement);
+                        actualAdapter = adapterGetSayingRandom200ResponseOneOf1;
                         match++;
-                        log.log(Level.FINER, "Input data matches schema 'DailyRecommendMoment'");
+                        log.log(Level.FINER, "Input data matches schema 'GetSayingRandom200ResponseOneOf1'");
                     } catch (Exception e) {
                         // deserialization failed, continue
-                        errorMessages.add(String.format(Locale.ROOT, "Deserialization for DailyRecommendMoment failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'DailyRecommendMoment'", e);
+                        errorMessages.add(String.format(Locale.ROOT, "Deserialization for GetSayingRandom200ResponseOneOf1 failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'GetSayingRandom200ResponseOneOf1'", e);
                     }
 
                     if (match == 1) {
@@ -163,8 +163,8 @@ public class GetSayingRandom200Response extends AbstractOpenApiSchema {
     }
 
     static {
-        schemas.put("Random", Random.class);
-        schemas.put("DailyRecommendMoment", DailyRecommendMoment.class);
+        schemas.put("GetSayingRandom200ResponseOneOf", GetSayingRandom200ResponseOneOf.class);
+        schemas.put("GetSayingRandom200ResponseOneOf1", GetSayingRandom200ResponseOneOf1.class);
     }
 
     @Override
@@ -175,30 +175,30 @@ public class GetSayingRandom200Response extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * DailyRecommendMoment, Random
+     * GetSayingRandom200ResponseOneOf, GetSayingRandom200ResponseOneOf1
      *
      * It could be an instance of the 'oneOf' schemas.
      */
     @Override
     public void setActualInstance(Object instance) {
-        if (instance instanceof Random) {
+        if (instance instanceof GetSayingRandom200ResponseOneOf) {
             super.setActualInstance(instance);
             return;
         }
 
-        if (instance instanceof DailyRecommendMoment) {
+        if (instance instanceof GetSayingRandom200ResponseOneOf1) {
             super.setActualInstance(instance);
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be DailyRecommendMoment, Random");
+        throw new RuntimeException("Invalid instance type. Must be GetSayingRandom200ResponseOneOf, GetSayingRandom200ResponseOneOf1");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * DailyRecommendMoment, Random
+     * GetSayingRandom200ResponseOneOf, GetSayingRandom200ResponseOneOf1
      *
-     * @return The actual instance (DailyRecommendMoment, Random)
+     * @return The actual instance (GetSayingRandom200ResponseOneOf, GetSayingRandom200ResponseOneOf1)
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -207,25 +207,25 @@ public class GetSayingRandom200Response extends AbstractOpenApiSchema {
     }
 
     /**
-     * Get the actual instance of `Random`. If the actual instance is not `Random`,
+     * Get the actual instance of `GetSayingRandom200ResponseOneOf`. If the actual instance is not `GetSayingRandom200ResponseOneOf`,
      * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `Random`
-     * @throws ClassCastException if the instance is not `Random`
+     * @return The actual instance of `GetSayingRandom200ResponseOneOf`
+     * @throws ClassCastException if the instance is not `GetSayingRandom200ResponseOneOf`
      */
-    public Random getRandom() throws ClassCastException {
-        return (Random)super.getActualInstance();
+    public GetSayingRandom200ResponseOneOf getGetSayingRandom200ResponseOneOf() throws ClassCastException {
+        return (GetSayingRandom200ResponseOneOf)super.getActualInstance();
     }
 
     /**
-     * Get the actual instance of `DailyRecommendMoment`. If the actual instance is not `DailyRecommendMoment`,
+     * Get the actual instance of `GetSayingRandom200ResponseOneOf1`. If the actual instance is not `GetSayingRandom200ResponseOneOf1`,
      * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `DailyRecommendMoment`
-     * @throws ClassCastException if the instance is not `DailyRecommendMoment`
+     * @return The actual instance of `GetSayingRandom200ResponseOneOf1`
+     * @throws ClassCastException if the instance is not `GetSayingRandom200ResponseOneOf1`
      */
-    public DailyRecommendMoment getDailyRecommendMoment() throws ClassCastException {
-        return (DailyRecommendMoment)super.getActualInstance();
+    public GetSayingRandom200ResponseOneOf1 getGetSayingRandom200ResponseOneOf1() throws ClassCastException {
+        return (GetSayingRandom200ResponseOneOf1)super.getActualInstance();
     }
 
     /**
@@ -238,24 +238,24 @@ public class GetSayingRandom200Response extends AbstractOpenApiSchema {
         // validate oneOf schemas one by one
         int validCount = 0;
         ArrayList<String> errorMessages = new ArrayList<>();
-        // validate the json string with Random
+        // validate the json string with GetSayingRandom200ResponseOneOf
         try {
-            Random.validateJsonElement(jsonElement);
+            GetSayingRandom200ResponseOneOf.validateJsonElement(jsonElement);
             validCount++;
         } catch (Exception e) {
-            errorMessages.add(String.format(Locale.ROOT, "Deserialization for Random failed with `%s`.", e.getMessage()));
+            errorMessages.add(String.format(Locale.ROOT, "Deserialization for GetSayingRandom200ResponseOneOf failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
-        // validate the json string with DailyRecommendMoment
+        // validate the json string with GetSayingRandom200ResponseOneOf1
         try {
-            DailyRecommendMoment.validateJsonElement(jsonElement);
+            GetSayingRandom200ResponseOneOf1.validateJsonElement(jsonElement);
             validCount++;
         } catch (Exception e) {
-            errorMessages.add(String.format(Locale.ROOT, "Deserialization for DailyRecommendMoment failed with `%s`.", e.getMessage()));
+            errorMessages.add(String.format(Locale.ROOT, "Deserialization for GetSayingRandom200ResponseOneOf1 failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
         if (validCount != 1) {
-            throw new IOException(String.format(Locale.ROOT, "The JSON string is invalid for GetSayingRandom200Response with oneOf schemas: DailyRecommendMoment, Random. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
+            throw new IOException(String.format(Locale.ROOT, "The JSON string is invalid for GetSayingRandom200Response with oneOf schemas: GetSayingRandom200ResponseOneOf, GetSayingRandom200ResponseOneOf1. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
         }
     }
 

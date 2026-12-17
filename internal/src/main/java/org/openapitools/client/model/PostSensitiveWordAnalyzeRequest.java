@@ -52,17 +52,41 @@ import org.openapitools.client.JSON;
 /**
  * PostSensitiveWordAnalyzeRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-06-29T17:01:09.525839700+08:00[Asia/Hong_Kong]", comments = "Generator version: 7.17.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T19:41:11.771960566Z[Etc/UTC]", comments = "Generator version: 7.17.0")
 public class PostSensitiveWordAnalyzeRequest {
+  public static final String SERIALIZED_NAME_KEYWORD = "keyword";
+  @SerializedName(SERIALIZED_NAME_KEYWORD)
+  @javax.annotation.Nullable
+  private String keyword;
+
   public static final String SERIALIZED_NAME_KEYWORDS = "keywords";
   @SerializedName(SERIALIZED_NAME_KEYWORDS)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private List<String> keywords = new ArrayList<>();
 
   public PostSensitiveWordAnalyzeRequest() {
   }
 
-  public PostSensitiveWordAnalyzeRequest keywords(@javax.annotation.Nonnull List<String> keywords) {
+  public PostSensitiveWordAnalyzeRequest keyword(@javax.annotation.Nullable String keyword) {
+    this.keyword = keyword;
+    return this;
+  }
+
+  /**
+   * 要分析的单个关键词。最长 1,000 字符。
+   * @return keyword
+   */
+  @javax.annotation.Nullable
+  public String getKeyword() {
+    return keyword;
+  }
+
+  public void setKeyword(@javax.annotation.Nullable String keyword) {
+    this.keyword = keyword;
+  }
+
+
+  public PostSensitiveWordAnalyzeRequest keywords(@javax.annotation.Nullable List<String> keywords) {
     this.keywords = keywords;
     return this;
   }
@@ -76,15 +100,15 @@ public class PostSensitiveWordAnalyzeRequest {
   }
 
   /**
-   * 要分析的关键词列表，单次最多100个。单条关键词最多1,000字符，总字符数最多20,000。
+   * 待分析的关键词列表（兼容批量模式，单条最多 1000 字符，整次请求合计最多 20000 字符；若同时传入 keyword 则优先使用 keyword）。
    * @return keywords
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public List<String> getKeywords() {
     return keywords;
   }
 
-  public void setKeywords(@javax.annotation.Nonnull List<String> keywords) {
+  public void setKeywords(@javax.annotation.Nullable List<String> keywords) {
     this.keywords = keywords;
   }
 
@@ -99,18 +123,20 @@ public class PostSensitiveWordAnalyzeRequest {
       return false;
     }
     PostSensitiveWordAnalyzeRequest postSensitiveWordAnalyzeRequest = (PostSensitiveWordAnalyzeRequest) o;
-    return Objects.equals(this.keywords, postSensitiveWordAnalyzeRequest.keywords);
+    return Objects.equals(this.keyword, postSensitiveWordAnalyzeRequest.keyword) &&
+        Objects.equals(this.keywords, postSensitiveWordAnalyzeRequest.keywords);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(keywords);
+    return Objects.hash(keyword, keywords);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class PostSensitiveWordAnalyzeRequest {\n");
+    sb.append("    keyword: ").append(toIndentedString(keyword)).append("\n");
     sb.append("    keywords: ").append(toIndentedString(keywords)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -133,10 +159,10 @@ public class PostSensitiveWordAnalyzeRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("keywords"));
+    openapiFields = new HashSet<String>(Arrays.asList("keyword", "keywords"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("keywords"));
+    openapiRequiredFields = new HashSet<String>(0);
   }
 
   /**
@@ -159,18 +185,12 @@ public class PostSensitiveWordAnalyzeRequest {
           throw new IllegalArgumentException(String.format(Locale.ROOT, "The field `%s` in the JSON string is not defined in the `PostSensitiveWordAnalyzeRequest` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
         }
       }
-
-      // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : PostSensitiveWordAnalyzeRequest.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
-        }
-      }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      // ensure the required json array is present
-      if (jsonObj.get("keywords") == null) {
-        throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
-      } else if (!jsonObj.get("keywords").isJsonArray()) {
+      if ((jsonObj.get("keyword") != null && !jsonObj.get("keyword").isJsonNull()) && !jsonObj.get("keyword").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `keyword` to be a primitive type in the JSON string but got `%s`", jsonObj.get("keyword").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("keywords") != null && !jsonObj.get("keywords").isJsonNull() && !jsonObj.get("keywords").isJsonArray()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `keywords` to be an array in the JSON string but got `%s`", jsonObj.get("keywords").toString()));
       }
   }

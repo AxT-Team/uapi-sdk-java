@@ -50,7 +50,7 @@ import org.openapitools.client.JSON;
 /**
  * GetSocialQqGroupinfo200Response
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-06-29T17:01:09.525839700+08:00[Asia/Hong_Kong]", comments = "Generator version: 7.17.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T19:41:11.771960566Z[Etc/UTC]", comments = "Generator version: 7.17.0")
 public class GetSocialQqGroupinfo200Response {
   public static final String SERIALIZED_NAME_ACTIVE_MEMBER_NUM = "active_member_num";
   @SerializedName(SERIALIZED_NAME_ACTIVE_MEMBER_NUM)
@@ -106,6 +106,11 @@ public class GetSocialQqGroupinfo200Response {
   @SerializedName(SERIALIZED_NAME_GROUP_NAME)
   @javax.annotation.Nullable
   private String groupName;
+
+  public static final String SERIALIZED_NAME_JOIN_QRCODE = "join_qrcode";
+  @SerializedName(SERIALIZED_NAME_JOIN_QRCODE)
+  @javax.annotation.Nullable
+  private String joinQrcode;
 
   public static final String SERIALIZED_NAME_JOIN_URL = "join_url";
   @SerializedName(SERIALIZED_NAME_JOIN_URL)
@@ -354,13 +359,32 @@ public class GetSocialQqGroupinfo200Response {
   }
 
 
+  public GetSocialQqGroupinfo200Response joinQrcode(@javax.annotation.Nullable String joinQrcode) {
+    this.joinQrcode = joinQrcode;
+    return this;
+  }
+
+  /**
+   * 加群二维码图片 URL（内容同 &#x60;join_url&#x60;）
+   * @return joinQrcode
+   */
+  @javax.annotation.Nullable
+  public String getJoinQrcode() {
+    return joinQrcode;
+  }
+
+  public void setJoinQrcode(@javax.annotation.Nullable String joinQrcode) {
+    this.joinQrcode = joinQrcode;
+  }
+
+
   public GetSocialQqGroupinfo200Response joinUrl(@javax.annotation.Nullable String joinUrl) {
     this.joinUrl = joinUrl;
     return this;
   }
 
   /**
-   * 加群链接（QR码URL）
+   * 加群链接
    * @return joinUrl
    */
   @javax.annotation.Nullable
@@ -508,6 +532,7 @@ public class GetSocialQqGroupinfo200Response {
         Objects.equals(this.groupId, getSocialQqGroupinfo200Response.groupId) &&
         Objects.equals(this.groupMemo, getSocialQqGroupinfo200Response.groupMemo) &&
         Objects.equals(this.groupName, getSocialQqGroupinfo200Response.groupName) &&
+        Objects.equals(this.joinQrcode, getSocialQqGroupinfo200Response.joinQrcode) &&
         Objects.equals(this.joinUrl, getSocialQqGroupinfo200Response.joinUrl) &&
         Objects.equals(this.lastUpdated, getSocialQqGroupinfo200Response.lastUpdated) &&
         Objects.equals(this.maxMemberCount, getSocialQqGroupinfo200Response.maxMemberCount) &&
@@ -519,7 +544,7 @@ public class GetSocialQqGroupinfo200Response {
 
   @Override
   public int hashCode() {
-    return Objects.hash(activeMemberNum, avatarUrl, certText, certType, createTime, createTimeStr, description, groupGrade, groupId, groupMemo, groupName, joinUrl, lastUpdated, maxMemberCount, memberCount, ownerUid, ownerUin, tag);
+    return Objects.hash(activeMemberNum, avatarUrl, certText, certType, createTime, createTimeStr, description, groupGrade, groupId, groupMemo, groupName, joinQrcode, joinUrl, lastUpdated, maxMemberCount, memberCount, ownerUid, ownerUin, tag);
   }
 
   @Override
@@ -537,6 +562,7 @@ public class GetSocialQqGroupinfo200Response {
     sb.append("    groupId: ").append(toIndentedString(groupId)).append("\n");
     sb.append("    groupMemo: ").append(toIndentedString(groupMemo)).append("\n");
     sb.append("    groupName: ").append(toIndentedString(groupName)).append("\n");
+    sb.append("    joinQrcode: ").append(toIndentedString(joinQrcode)).append("\n");
     sb.append("    joinUrl: ").append(toIndentedString(joinUrl)).append("\n");
     sb.append("    lastUpdated: ").append(toIndentedString(lastUpdated)).append("\n");
     sb.append("    maxMemberCount: ").append(toIndentedString(maxMemberCount)).append("\n");
@@ -565,7 +591,7 @@ public class GetSocialQqGroupinfo200Response {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("active_member_num", "avatar_url", "cert_text", "cert_type", "create_time", "create_time_str", "description", "group_grade", "group_id", "group_memo", "group_name", "join_url", "last_updated", "max_member_count", "member_count", "owner_uid", "owner_uin", "tag"));
+    openapiFields = new HashSet<String>(Arrays.asList("active_member_num", "avatar_url", "cert_text", "cert_type", "create_time", "create_time_str", "description", "group_grade", "group_id", "group_memo", "group_name", "join_qrcode", "join_url", "last_updated", "max_member_count", "member_count", "owner_uid", "owner_uin", "tag"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -612,6 +638,9 @@ public class GetSocialQqGroupinfo200Response {
       }
       if ((jsonObj.get("group_name") != null && !jsonObj.get("group_name").isJsonNull()) && !jsonObj.get("group_name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `group_name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("group_name").toString()));
+      }
+      if ((jsonObj.get("join_qrcode") != null && !jsonObj.get("join_qrcode").isJsonNull()) && !jsonObj.get("join_qrcode").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `join_qrcode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("join_qrcode").toString()));
       }
       if ((jsonObj.get("join_url") != null && !jsonObj.get("join_url").isJsonNull()) && !jsonObj.get("join_url").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `join_url` to be a primitive type in the JSON string but got `%s`", jsonObj.get("join_url").toString()));

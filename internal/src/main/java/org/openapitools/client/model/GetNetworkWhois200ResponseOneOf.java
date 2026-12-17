@@ -50,8 +50,13 @@ import org.openapitools.client.JSON;
 /**
  * ### 文本格式响应 当 &#x60;format&#x3D;text&#x60; 或未指定时，&#x60;whois&#x60; 字段包含原始的WHOIS查询文本。这保留了最完整的信息，适合需要自行解析或展示原始数据的场景。
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-06-29T17:01:09.525839700+08:00[Asia/Hong_Kong]", comments = "Generator version: 7.17.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T19:41:11.771960566Z[Etc/UTC]", comments = "Generator version: 7.17.0")
 public class GetNetworkWhois200ResponseOneOf {
+  public static final String SERIALIZED_NAME_REGISTERED = "registered";
+  @SerializedName(SERIALIZED_NAME_REGISTERED)
+  @javax.annotation.Nullable
+  private Boolean registered;
+
   public static final String SERIALIZED_NAME_WHOIS = "whois";
   @SerializedName(SERIALIZED_NAME_WHOIS)
   @javax.annotation.Nullable
@@ -59,6 +64,25 @@ public class GetNetworkWhois200ResponseOneOf {
 
   public GetNetworkWhois200ResponseOneOf() {
   }
+
+  public GetNetworkWhois200ResponseOneOf registered(@javax.annotation.Nullable Boolean registered) {
+    this.registered = registered;
+    return this;
+  }
+
+  /**
+   * 域名当前是否已注册。未注册域名仍返回 HTTP 200，并保留原始 WHOIS 文本。
+   * @return registered
+   */
+  @javax.annotation.Nullable
+  public Boolean getRegistered() {
+    return registered;
+  }
+
+  public void setRegistered(@javax.annotation.Nullable Boolean registered) {
+    this.registered = registered;
+  }
+
 
   public GetNetworkWhois200ResponseOneOf whois(@javax.annotation.Nullable String whois) {
     this.whois = whois;
@@ -89,18 +113,20 @@ public class GetNetworkWhois200ResponseOneOf {
       return false;
     }
     GetNetworkWhois200ResponseOneOf getNetworkWhois200ResponseOneOf = (GetNetworkWhois200ResponseOneOf) o;
-    return Objects.equals(this.whois, getNetworkWhois200ResponseOneOf.whois);
+    return Objects.equals(this.registered, getNetworkWhois200ResponseOneOf.registered) &&
+        Objects.equals(this.whois, getNetworkWhois200ResponseOneOf.whois);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(whois);
+    return Objects.hash(registered, whois);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class GetNetworkWhois200ResponseOneOf {\n");
+    sb.append("    registered: ").append(toIndentedString(registered)).append("\n");
     sb.append("    whois: ").append(toIndentedString(whois)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -123,7 +149,7 @@ public class GetNetworkWhois200ResponseOneOf {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("whois"));
+    openapiFields = new HashSet<String>(Arrays.asList("registered", "whois"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

@@ -2,6 +2,7 @@
 
 # PostTextMarkdownToPdf400ResponseOneOf3
 
+图片地址不支持
 
 ## Properties
 

@@ -35,7 +35,6 @@ import org.openapitools.client.model.GetSocialBilibiliVideoinfo200ResponseStaffI
 import org.openapitools.client.model.GetSocialBilibiliVideoinfo200ResponseStat;
 import org.openapitools.client.model.GetSocialBilibiliVideoinfo200ResponseSubtitle;
 import org.openapitools.client.model.GetSocialBilibiliVideoinfo200ResponseUgcSeason;
-import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -64,7 +63,7 @@ import org.openapitools.client.JSON;
 /**
  * GetSocialBilibiliVideoinfo200Response
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-06-29T17:01:09.525839700+08:00[Asia/Hong_Kong]", comments = "Generator version: 7.17.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T19:41:11.771960566Z[Etc/UTC]", comments = "Generator version: 7.17.0")
 public class GetSocialBilibiliVideoinfo200Response {
   public static final String SERIALIZED_NAME_AID = "aid";
   @SerializedName(SERIALIZED_NAME_AID)
@@ -930,20 +929,9 @@ public class GetSocialBilibiliVideoinfo200Response {
         Objects.equals(this.videos, getSocialBilibiliVideoinfo200Response.videos);
   }
 
-  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
-    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
-  }
-
   @Override
   public int hashCode() {
     return Objects.hash(aid, bvid, cid, copyright, ctime, desc, descV2, dimension, duration, dynamic, honorReply, isChargeableSeason, isStory, isUpowerExclusive, isUpowerExclusiveWithQa, isUpowerPlay, isUpowerPreview, noCache, owner, pages, payType, pic, pubdate, rights, staff, stat, state, subtitle, tid, title, tname, ugcSeason, videos);
-  }
-
-  private static <T> int hashCodeNullable(JsonNullable<T> a) {
-    if (a == null) {
-      return 1;
-    }
-    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override

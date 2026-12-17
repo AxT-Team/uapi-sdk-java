@@ -24,7 +24,6 @@ import java.io.IOException;
 import java.util.Arrays;
 import org.openapitools.client.model.GetSocialBilibiliLiveroom200ResponseNewPendantsBadge;
 import org.openapitools.client.model.GetSocialBilibiliLiveroom200ResponseNewPendantsFrame;
-import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -53,7 +52,7 @@ import org.openapitools.client.JSON;
 /**
  * 主播佩戴信息。
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-06-29T17:01:09.525839700+08:00[Asia/Hong_Kong]", comments = "Generator version: 7.17.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T19:41:11.771960566Z[Etc/UTC]", comments = "Generator version: 7.17.0")
 public class GetSocialBilibiliLiveroom200ResponseNewPendants {
   public static final String SERIALIZED_NAME_BADGE = "badge";
   @SerializedName(SERIALIZED_NAME_BADGE)
@@ -120,20 +119,9 @@ public class GetSocialBilibiliLiveroom200ResponseNewPendants {
         Objects.equals(this.frame, getSocialBilibiliLiveroom200ResponseNewPendants.frame);
   }
 
-  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
-    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
-  }
-
   @Override
   public int hashCode() {
     return Objects.hash(badge, frame);
-  }
-
-  private static <T> int hashCodeNullable(JsonNullable<T> a) {
-    if (a == null) {
-      return 1;
-    }
-    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override

@@ -51,7 +51,7 @@ import org.openapitools.client.JSON;
 /**
  * 仓库最新发布版本信息，如果没有 Release 则为 null。可用于实现应用更新检查功能。
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-06-29T17:01:09.525839700+08:00[Asia/Hong_Kong]", comments = "Generator version: 7.17.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T19:41:11.771960566Z[Etc/UTC]", comments = "Generator version: 7.17.0")
 public class GetGithubRepo200ResponseLatestRelease {
   public static final String SERIALIZED_NAME_DRAFT = "draft";
   @SerializedName(SERIALIZED_NAME_DRAFT)

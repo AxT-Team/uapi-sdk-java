@@ -29,6 +29,12 @@ import java.io.IOException;
 
 import org.openapitools.client.model.GetSearchEngines200Response;
 import org.openapitools.client.model.GetSensitiveWordAnalyzeQuery400Response;
+import org.openapitools.client.model.PostExecutionRun200Response;
+import org.openapitools.client.model.PostExecutionRun400Response;
+import org.openapitools.client.model.PostExecutionRun413Response;
+import org.openapitools.client.model.PostExecutionRun503Response;
+import org.openapitools.client.model.PostExecutionRun504Response;
+import org.openapitools.client.model.PostExecutionRunRequest;
 import org.openapitools.client.model.PostSearchAggregate200Response;
 import org.openapitools.client.model.PostSearchAggregate400Response;
 import org.openapitools.client.model.PostSearchAggregate401Response;
@@ -41,6 +47,7 @@ import org.openapitools.client.model.PostSensitiveWordAnalyze401Response;
 import org.openapitools.client.model.PostSensitiveWordAnalyze429Response;
 import org.openapitools.client.model.PostSensitiveWordAnalyzeRequest;
 import org.openapitools.client.model.PostSensitiveWordQuickCheck200Response;
+import org.openapitools.client.model.PostSensitiveWordQuickCheck413Response;
 import org.openapitools.client.model.PostSensitiveWordQuickCheckRequest;
 import org.openapitools.client.model.PostTextAnalyze400Response;
 
@@ -359,6 +366,157 @@ public class DefaultApi {
         return localVarCall;
     }
     /**
+     * Build call for postExecutionRun
+     * @param postExecutionRunRequest 包含了编程语言、源代码主体及各项执行策略参数。必须采用严格 JSON 格式校验。 (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 云端执行服务成功处理了任务。请通过响应体内的 status 字段判断代码真实运行结果。 </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> 请求参数错误或 JSON 语法校验失败（例如：携带了未定义的未知字段、长度越界等）。 </td><td>  -  </td></tr>
+        <tr><td> 413 </td><td> 提交的内容过大。可能是源码 (code) 或输入流 (stdin) 超出了 65536 字节的限制。 </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> 代码执行沙盒服务暂时不可用或排队队列已满，请稍后重试。 </td><td>  -  </td></tr>
+        <tr><td> 504 </td><td> 服务等待执行结果超时，通常由于系统处于高负载状态导致。 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/post-execution-run">在线运行代码 Documentation</a>
+     */
+    public okhttp3.Call postExecutionRunCall(@javax.annotation.Nonnull PostExecutionRunRequest postExecutionRunRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = postExecutionRunRequest;
+
+        // create path and map variables
+        String localVarPath = "/execution/run";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "BearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call postExecutionRunValidateBeforeCall(@javax.annotation.Nonnull PostExecutionRunRequest postExecutionRunRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'postExecutionRunRequest' is set
+        if (postExecutionRunRequest == null) {
+            throw new ApiException("Missing the required parameter 'postExecutionRunRequest' when calling postExecutionRun(Async)");
+        }
+
+        return postExecutionRunCall(postExecutionRunRequest, _callback);
+
+    }
+
+    /**
+     * 在线运行代码
+     * 想给你的编程学习网站、算法刷题平台或者聊天机器人加一个“在线运行代码”的功能？这个接口为你提供了一个安全、隔离的云端代码执行环境。  ## 功能概述 提交一段源代码，指定对应的编程语言（支持 Python、JS、C/C++、Go 等），系统会在云端沙盒中编译并执行它，随后返回完整的标准输出（&#x60;stdout&#x60;）、标准错误（&#x60;stderr&#x60;）以及程序的运行耗时和退出状态。  **灵活的输入控制** 你可以通过 &#x60;stdin&#x60; 参数，向用户程序传递所需的标准输入流，完美支持算法题的用例测试场景。  **安全受控的网络策略** 代码默认在断网的封闭环境下运行（&#x60;offline&#x60; 模式）。如果用户的代码需要拉取外部数据，你可以开启 &#x60;public&#x60; 模式，并严格限制允许访问的公网主机（如 &#x60;api.github.com&#x60;）和端口，从根源上杜绝恶意网络探测；也可以使用 &#x60;internal&#x60; 模式自由访问网络。  **第三方库运行包** 通过 &#x60;packs&#x60; 参数可以为代码加载常用第三方库（如 Python 的 &#x60;requests&#x60;、Node 的 &#x60;axios&#x60; 等），开箱即用，无需安装。  ## 使用须知 &gt; [!IMPORTANT] &gt; 接口返回 HTTP &#x60;200&#x60; 仅仅代表“云端成功接收并跑完了这个任务”，**并不代表用户的代码成功运行**。请务必在前端业务逻辑中，严格依靠响应体内的 &#x60;status&#x60; 字段来判断结果（&#x60;success&#x60; 为成功，其余可能为 &#x60;compile_error&#x60;、&#x60;runtime_error&#x60; 或 &#x60;timeout&#x60;）。  **容量限制**： - 传入的源代码（&#x60;code&#x60;）以及标准输入（&#x60;stdin&#x60;）最大均不可超过 65536 字节（按 UTF-8 编码计算）。 - 执行超时时间最高可设置为 30000 毫秒（30秒）。
+     * @param postExecutionRunRequest 包含了编程语言、源代码主体及各项执行策略参数。必须采用严格 JSON 格式校验。 (required)
+     * @return PostExecutionRun200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 云端执行服务成功处理了任务。请通过响应体内的 status 字段判断代码真实运行结果。 </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> 请求参数错误或 JSON 语法校验失败（例如：携带了未定义的未知字段、长度越界等）。 </td><td>  -  </td></tr>
+        <tr><td> 413 </td><td> 提交的内容过大。可能是源码 (code) 或输入流 (stdin) 超出了 65536 字节的限制。 </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> 代码执行沙盒服务暂时不可用或排队队列已满，请稍后重试。 </td><td>  -  </td></tr>
+        <tr><td> 504 </td><td> 服务等待执行结果超时，通常由于系统处于高负载状态导致。 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/post-execution-run">在线运行代码 Documentation</a>
+     */
+    public PostExecutionRun200Response postExecutionRun(@javax.annotation.Nonnull PostExecutionRunRequest postExecutionRunRequest) throws ApiException {
+        ApiResponse<PostExecutionRun200Response> localVarResp = postExecutionRunWithHttpInfo(postExecutionRunRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 在线运行代码
+     * 想给你的编程学习网站、算法刷题平台或者聊天机器人加一个“在线运行代码”的功能？这个接口为你提供了一个安全、隔离的云端代码执行环境。  ## 功能概述 提交一段源代码，指定对应的编程语言（支持 Python、JS、C/C++、Go 等），系统会在云端沙盒中编译并执行它，随后返回完整的标准输出（&#x60;stdout&#x60;）、标准错误（&#x60;stderr&#x60;）以及程序的运行耗时和退出状态。  **灵活的输入控制** 你可以通过 &#x60;stdin&#x60; 参数，向用户程序传递所需的标准输入流，完美支持算法题的用例测试场景。  **安全受控的网络策略** 代码默认在断网的封闭环境下运行（&#x60;offline&#x60; 模式）。如果用户的代码需要拉取外部数据，你可以开启 &#x60;public&#x60; 模式，并严格限制允许访问的公网主机（如 &#x60;api.github.com&#x60;）和端口，从根源上杜绝恶意网络探测；也可以使用 &#x60;internal&#x60; 模式自由访问网络。  **第三方库运行包** 通过 &#x60;packs&#x60; 参数可以为代码加载常用第三方库（如 Python 的 &#x60;requests&#x60;、Node 的 &#x60;axios&#x60; 等），开箱即用，无需安装。  ## 使用须知 &gt; [!IMPORTANT] &gt; 接口返回 HTTP &#x60;200&#x60; 仅仅代表“云端成功接收并跑完了这个任务”，**并不代表用户的代码成功运行**。请务必在前端业务逻辑中，严格依靠响应体内的 &#x60;status&#x60; 字段来判断结果（&#x60;success&#x60; 为成功，其余可能为 &#x60;compile_error&#x60;、&#x60;runtime_error&#x60; 或 &#x60;timeout&#x60;）。  **容量限制**： - 传入的源代码（&#x60;code&#x60;）以及标准输入（&#x60;stdin&#x60;）最大均不可超过 65536 字节（按 UTF-8 编码计算）。 - 执行超时时间最高可设置为 30000 毫秒（30秒）。
+     * @param postExecutionRunRequest 包含了编程语言、源代码主体及各项执行策略参数。必须采用严格 JSON 格式校验。 (required)
+     * @return ApiResponse&lt;PostExecutionRun200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 云端执行服务成功处理了任务。请通过响应体内的 status 字段判断代码真实运行结果。 </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> 请求参数错误或 JSON 语法校验失败（例如：携带了未定义的未知字段、长度越界等）。 </td><td>  -  </td></tr>
+        <tr><td> 413 </td><td> 提交的内容过大。可能是源码 (code) 或输入流 (stdin) 超出了 65536 字节的限制。 </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> 代码执行沙盒服务暂时不可用或排队队列已满，请稍后重试。 </td><td>  -  </td></tr>
+        <tr><td> 504 </td><td> 服务等待执行结果超时，通常由于系统处于高负载状态导致。 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/post-execution-run">在线运行代码 Documentation</a>
+     */
+    public ApiResponse<PostExecutionRun200Response> postExecutionRunWithHttpInfo(@javax.annotation.Nonnull PostExecutionRunRequest postExecutionRunRequest) throws ApiException {
+        okhttp3.Call localVarCall = postExecutionRunValidateBeforeCall(postExecutionRunRequest, null);
+        Type localVarReturnType = new TypeToken<PostExecutionRun200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 在线运行代码 (asynchronously)
+     * 想给你的编程学习网站、算法刷题平台或者聊天机器人加一个“在线运行代码”的功能？这个接口为你提供了一个安全、隔离的云端代码执行环境。  ## 功能概述 提交一段源代码，指定对应的编程语言（支持 Python、JS、C/C++、Go 等），系统会在云端沙盒中编译并执行它，随后返回完整的标准输出（&#x60;stdout&#x60;）、标准错误（&#x60;stderr&#x60;）以及程序的运行耗时和退出状态。  **灵活的输入控制** 你可以通过 &#x60;stdin&#x60; 参数，向用户程序传递所需的标准输入流，完美支持算法题的用例测试场景。  **安全受控的网络策略** 代码默认在断网的封闭环境下运行（&#x60;offline&#x60; 模式）。如果用户的代码需要拉取外部数据，你可以开启 &#x60;public&#x60; 模式，并严格限制允许访问的公网主机（如 &#x60;api.github.com&#x60;）和端口，从根源上杜绝恶意网络探测；也可以使用 &#x60;internal&#x60; 模式自由访问网络。  **第三方库运行包** 通过 &#x60;packs&#x60; 参数可以为代码加载常用第三方库（如 Python 的 &#x60;requests&#x60;、Node 的 &#x60;axios&#x60; 等），开箱即用，无需安装。  ## 使用须知 &gt; [!IMPORTANT] &gt; 接口返回 HTTP &#x60;200&#x60; 仅仅代表“云端成功接收并跑完了这个任务”，**并不代表用户的代码成功运行**。请务必在前端业务逻辑中，严格依靠响应体内的 &#x60;status&#x60; 字段来判断结果（&#x60;success&#x60; 为成功，其余可能为 &#x60;compile_error&#x60;、&#x60;runtime_error&#x60; 或 &#x60;timeout&#x60;）。  **容量限制**： - 传入的源代码（&#x60;code&#x60;）以及标准输入（&#x60;stdin&#x60;）最大均不可超过 65536 字节（按 UTF-8 编码计算）。 - 执行超时时间最高可设置为 30000 毫秒（30秒）。
+     * @param postExecutionRunRequest 包含了编程语言、源代码主体及各项执行策略参数。必须采用严格 JSON 格式校验。 (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 云端执行服务成功处理了任务。请通过响应体内的 status 字段判断代码真实运行结果。 </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> 请求参数错误或 JSON 语法校验失败（例如：携带了未定义的未知字段、长度越界等）。 </td><td>  -  </td></tr>
+        <tr><td> 413 </td><td> 提交的内容过大。可能是源码 (code) 或输入流 (stdin) 超出了 65536 字节的限制。 </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> 代码执行沙盒服务暂时不可用或排队队列已满，请稍后重试。 </td><td>  -  </td></tr>
+        <tr><td> 504 </td><td> 服务等待执行结果超时，通常由于系统处于高负载状态导致。 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/post-execution-run">在线运行代码 Documentation</a>
+     */
+    public okhttp3.Call postExecutionRunAsync(@javax.annotation.Nonnull PostExecutionRunRequest postExecutionRunRequest, final ApiCallback<PostExecutionRun200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = postExecutionRunValidateBeforeCall(postExecutionRunRequest, _callback);
+        Type localVarReturnType = new TypeToken<PostExecutionRun200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for postSearchAggregate
      * @param postSearchAggregateRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -511,7 +669,7 @@ public class DefaultApi {
     }
     /**
      * Build call for postSensitiveWordAnalyze
-     * @param postSensitiveWordAnalyzeRequest 包含待检测关键词列表 &#x60;keywords&#x60; 的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。 (required)
+     * @param postSensitiveWordAnalyzeRequest 包含待检测关键词 &#x60;keyword&#x60; 的 JSON 对象。最长 1,000 字符。 (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -585,8 +743,8 @@ public class DefaultApi {
 
     /**
      * 分析敏感词
-     * 分析单个或多个关键词的敏感程度，返回标准化风险标签与置信度结果。  ## 功能概述  - **风险分析**: 结合文本内容给出语义层面的风险判断。 - **响应稳定**: 兼顾高频调用场景下的处理效率和响应速度。 - **并发支持**: 支持批量并发处理，单次最多可分析100个关键词。 - **输入限制**: 单条关键词最多 1,000 字符，总字符数最多 20,000。 - **标准标签**: 返回 &#x60;label&#x60; 字段，明确区分 &#x60;sensitive&#x60; 与 &#x60;normal&#x60;。 - **分类清晰**: 返回 &#x60;category&#x60; 字段，用于标识具体风险类别。 - **置信度输出**: 返回 &#x60;confidence&#x60; 字段，范围为0.0到1.0。  ## 响应字段说明  | 字段 | 类型 | 说明 | |------|------|------| | &#x60;results&#x60; | array | 分析结果对象的数组。 | | &#x60;results[].k&#x60; | string | 您在请求中提供的原始关键词。 | | &#x60;results[].label&#x60; | string | 核心判断字段：&#x60;sensitive&#x60;(敏感)、&#x60;normal&#x60;(正常)。 | | &#x60;results[].category&#x60; | string | 风险分类：&#x60;safe&#x60;(安全)、&#x60;threat&#x60;(威胁)、&#x60;porn&#x60;(色情)、&#x60;fraud&#x60;(欺诈)、&#x60;insult&#x60;(辱骂)。 | | &#x60;results[].confidence&#x60; | number | 当前分类的置信度，范围0.0到1.0。 | | &#x60;total&#x60; | integer | 本次请求成功分析的关键词总数。 |       
-     * @param postSensitiveWordAnalyzeRequest 包含待检测关键词列表 &#x60;keywords&#x60; 的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。 (required)
+     * 分析单个或多个关键词的敏感程度，返回标准化风险标签与置信度结果。  ## 功能概述  - **风险分析**: 结合文本内容给出语义层面的风险判断。 - **响应稳定**: 兼顾高频调用场景下的处理效率和响应速度。 - **并发支持**: 支持批量并发处理，单次最多可分析100个关键词。 - **输入限制**: 单条关键词最多 1,000 字符，总字符数最多 20,000。 - **标准标签**: 返回 &#x60;label&#x60; 字段，明确区分 &#x60;sensitive&#x60; 与 &#x60;normal&#x60;。 - **分类清晰**: 返回 &#x60;category&#x60; 字段，用于标识具体风险类别。 - **置信度输出**: 返回 &#x60;confidence&#x60; 字段，范围为0.0到1.0。  ## 响应字段说明  | 字段 | 类型 | 说明 | |------|------|------| | &#x60;results&#x60; | array | 分析结果对象的数组。 | | &#x60;results[].k&#x60; | string | 您在请求中提供的原始关键词。 | | &#x60;results[].label&#x60; | string | 核心判断字段：&#x60;sensitive&#x60;(敏感)、&#x60;normal&#x60;(正常)。 | | &#x60;results[].category&#x60; | string | 风险分类：&#x60;safe&#x60;(安全)、&#x60;threat&#x60;(威胁)、&#x60;porn&#x60;(色情)、&#x60;fraud&#x60;(欺诈)、&#x60;insult&#x60;(辱骂)、&#x60;political&#x60;(政治敏感)。 | | &#x60;results[].confidence&#x60; | number | 当前分类的置信度，范围0.0到1.0。 | | &#x60;total&#x60; | integer | 本次请求成功分析的关键词总数。 |       
+     * @param postSensitiveWordAnalyzeRequest 包含待检测关键词 &#x60;keyword&#x60; 的 JSON 对象。最长 1,000 字符。 (required)
      * @return PostSensitiveWordAnalyze200Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -608,8 +766,8 @@ public class DefaultApi {
 
     /**
      * 分析敏感词
-     * 分析单个或多个关键词的敏感程度，返回标准化风险标签与置信度结果。  ## 功能概述  - **风险分析**: 结合文本内容给出语义层面的风险判断。 - **响应稳定**: 兼顾高频调用场景下的处理效率和响应速度。 - **并发支持**: 支持批量并发处理，单次最多可分析100个关键词。 - **输入限制**: 单条关键词最多 1,000 字符，总字符数最多 20,000。 - **标准标签**: 返回 &#x60;label&#x60; 字段，明确区分 &#x60;sensitive&#x60; 与 &#x60;normal&#x60;。 - **分类清晰**: 返回 &#x60;category&#x60; 字段，用于标识具体风险类别。 - **置信度输出**: 返回 &#x60;confidence&#x60; 字段，范围为0.0到1.0。  ## 响应字段说明  | 字段 | 类型 | 说明 | |------|------|------| | &#x60;results&#x60; | array | 分析结果对象的数组。 | | &#x60;results[].k&#x60; | string | 您在请求中提供的原始关键词。 | | &#x60;results[].label&#x60; | string | 核心判断字段：&#x60;sensitive&#x60;(敏感)、&#x60;normal&#x60;(正常)。 | | &#x60;results[].category&#x60; | string | 风险分类：&#x60;safe&#x60;(安全)、&#x60;threat&#x60;(威胁)、&#x60;porn&#x60;(色情)、&#x60;fraud&#x60;(欺诈)、&#x60;insult&#x60;(辱骂)。 | | &#x60;results[].confidence&#x60; | number | 当前分类的置信度，范围0.0到1.0。 | | &#x60;total&#x60; | integer | 本次请求成功分析的关键词总数。 |       
-     * @param postSensitiveWordAnalyzeRequest 包含待检测关键词列表 &#x60;keywords&#x60; 的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。 (required)
+     * 分析单个或多个关键词的敏感程度，返回标准化风险标签与置信度结果。  ## 功能概述  - **风险分析**: 结合文本内容给出语义层面的风险判断。 - **响应稳定**: 兼顾高频调用场景下的处理效率和响应速度。 - **并发支持**: 支持批量并发处理，单次最多可分析100个关键词。 - **输入限制**: 单条关键词最多 1,000 字符，总字符数最多 20,000。 - **标准标签**: 返回 &#x60;label&#x60; 字段，明确区分 &#x60;sensitive&#x60; 与 &#x60;normal&#x60;。 - **分类清晰**: 返回 &#x60;category&#x60; 字段，用于标识具体风险类别。 - **置信度输出**: 返回 &#x60;confidence&#x60; 字段，范围为0.0到1.0。  ## 响应字段说明  | 字段 | 类型 | 说明 | |------|------|------| | &#x60;results&#x60; | array | 分析结果对象的数组。 | | &#x60;results[].k&#x60; | string | 您在请求中提供的原始关键词。 | | &#x60;results[].label&#x60; | string | 核心判断字段：&#x60;sensitive&#x60;(敏感)、&#x60;normal&#x60;(正常)。 | | &#x60;results[].category&#x60; | string | 风险分类：&#x60;safe&#x60;(安全)、&#x60;threat&#x60;(威胁)、&#x60;porn&#x60;(色情)、&#x60;fraud&#x60;(欺诈)、&#x60;insult&#x60;(辱骂)、&#x60;political&#x60;(政治敏感)。 | | &#x60;results[].confidence&#x60; | number | 当前分类的置信度，范围0.0到1.0。 | | &#x60;total&#x60; | integer | 本次请求成功分析的关键词总数。 |       
+     * @param postSensitiveWordAnalyzeRequest 包含待检测关键词 &#x60;keyword&#x60; 的 JSON 对象。最长 1,000 字符。 (required)
      * @return ApiResponse&lt;PostSensitiveWordAnalyze200Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -632,8 +790,8 @@ public class DefaultApi {
 
     /**
      * 分析敏感词 (asynchronously)
-     * 分析单个或多个关键词的敏感程度，返回标准化风险标签与置信度结果。  ## 功能概述  - **风险分析**: 结合文本内容给出语义层面的风险判断。 - **响应稳定**: 兼顾高频调用场景下的处理效率和响应速度。 - **并发支持**: 支持批量并发处理，单次最多可分析100个关键词。 - **输入限制**: 单条关键词最多 1,000 字符，总字符数最多 20,000。 - **标准标签**: 返回 &#x60;label&#x60; 字段，明确区分 &#x60;sensitive&#x60; 与 &#x60;normal&#x60;。 - **分类清晰**: 返回 &#x60;category&#x60; 字段，用于标识具体风险类别。 - **置信度输出**: 返回 &#x60;confidence&#x60; 字段，范围为0.0到1.0。  ## 响应字段说明  | 字段 | 类型 | 说明 | |------|------|------| | &#x60;results&#x60; | array | 分析结果对象的数组。 | | &#x60;results[].k&#x60; | string | 您在请求中提供的原始关键词。 | | &#x60;results[].label&#x60; | string | 核心判断字段：&#x60;sensitive&#x60;(敏感)、&#x60;normal&#x60;(正常)。 | | &#x60;results[].category&#x60; | string | 风险分类：&#x60;safe&#x60;(安全)、&#x60;threat&#x60;(威胁)、&#x60;porn&#x60;(色情)、&#x60;fraud&#x60;(欺诈)、&#x60;insult&#x60;(辱骂)。 | | &#x60;results[].confidence&#x60; | number | 当前分类的置信度，范围0.0到1.0。 | | &#x60;total&#x60; | integer | 本次请求成功分析的关键词总数。 |       
-     * @param postSensitiveWordAnalyzeRequest 包含待检测关键词列表 &#x60;keywords&#x60; 的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。 (required)
+     * 分析单个或多个关键词的敏感程度，返回标准化风险标签与置信度结果。  ## 功能概述  - **风险分析**: 结合文本内容给出语义层面的风险判断。 - **响应稳定**: 兼顾高频调用场景下的处理效率和响应速度。 - **并发支持**: 支持批量并发处理，单次最多可分析100个关键词。 - **输入限制**: 单条关键词最多 1,000 字符，总字符数最多 20,000。 - **标准标签**: 返回 &#x60;label&#x60; 字段，明确区分 &#x60;sensitive&#x60; 与 &#x60;normal&#x60;。 - **分类清晰**: 返回 &#x60;category&#x60; 字段，用于标识具体风险类别。 - **置信度输出**: 返回 &#x60;confidence&#x60; 字段，范围为0.0到1.0。  ## 响应字段说明  | 字段 | 类型 | 说明 | |------|------|------| | &#x60;results&#x60; | array | 分析结果对象的数组。 | | &#x60;results[].k&#x60; | string | 您在请求中提供的原始关键词。 | | &#x60;results[].label&#x60; | string | 核心判断字段：&#x60;sensitive&#x60;(敏感)、&#x60;normal&#x60;(正常)。 | | &#x60;results[].category&#x60; | string | 风险分类：&#x60;safe&#x60;(安全)、&#x60;threat&#x60;(威胁)、&#x60;porn&#x60;(色情)、&#x60;fraud&#x60;(欺诈)、&#x60;insult&#x60;(辱骂)、&#x60;political&#x60;(政治敏感)。 | | &#x60;results[].confidence&#x60; | number | 当前分类的置信度，范围0.0到1.0。 | | &#x60;total&#x60; | integer | 本次请求成功分析的关键词总数。 |       
+     * @param postSensitiveWordAnalyzeRequest 包含待检测关键词 &#x60;keyword&#x60; 的 JSON 对象。最长 1,000 字符。 (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -668,6 +826,7 @@ public class DefaultApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> 成功响应 </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> 请求体无效或文本为空 </td><td>  -  </td></tr>
+        <tr><td> 413 </td><td> 文本超过大小限制（单次请求最大 256KB） </td><td>  -  </td></tr>
      </table>
      * Interactive API reference
      * @see <a href="https://uapis.cn/docs/api-reference/post-sensitive-word-quick-check">敏感词检测（快速） Documentation</a>
@@ -740,6 +899,7 @@ public class DefaultApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> 成功响应 </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> 请求体无效或文本为空 </td><td>  -  </td></tr>
+        <tr><td> 413 </td><td> 文本超过大小限制（单次请求最大 256KB） </td><td>  -  </td></tr>
      </table>
      * Interactive API reference
      * @see <a href="https://uapis.cn/docs/api-reference/post-sensitive-word-quick-check">敏感词检测（快速） Documentation</a>
@@ -761,6 +921,7 @@ public class DefaultApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> 成功响应 </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> 请求体无效或文本为空 </td><td>  -  </td></tr>
+        <tr><td> 413 </td><td> 文本超过大小限制（单次请求最大 256KB） </td><td>  -  </td></tr>
      </table>
      * Interactive API reference
      * @see <a href="https://uapis.cn/docs/api-reference/post-sensitive-word-quick-check">敏感词检测（快速） Documentation</a>
@@ -784,6 +945,7 @@ public class DefaultApi {
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> 成功响应 </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> 请求体无效或文本为空 </td><td>  -  </td></tr>
+        <tr><td> 413 </td><td> 文本超过大小限制（单次请求最大 256KB） </td><td>  -  </td></tr>
      </table>
      * Interactive API reference
      * @see <a href="https://uapis.cn/docs/api-reference/post-sensitive-word-quick-check">敏感词检测（快速） Documentation</a>

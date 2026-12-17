@@ -111,7 +111,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **targetLang** | **String**| 目标语言代码。请从[支持的语言列表](#enum-list)中选择一个语言代码。 | [enum: sq, ga, et, ar, am, az, be, bg, eu, is, pl, bs-Latn, fa, da, de, ru, fr, tl, fi, fy, km, ka, gu, ht, ko, ha, kk, nl, gl, ca, cs, ky, kn, tlh, hr, otq, co, ku, la, lo, lv, lt, ro, lb, mg, mt, mr, ms, ml, mi, mk, mn, bn, my, mww, hmn, xh, zu, ne, false, pa, ps, pt, ny, ja, sv, sr-Latn, sr-Cyrl, st, sm, si, eo, sk, sl, sw, gd, so, ceb, te, ta, th, tg, tr, cy, zh-lzh, ur, uk, uz, haw, es, he, el, sd, hu, sn, hy, ig, it, yi, hi, id, en, su, jw, yua, yo, vi, zh, zh-TW] |
+| **targetLang** | **String**| 目标语言代码。请从[支持的语言列表](#enum-list)中选择一个语言代码。 | [enum: sq, ga, et, ar, am, az, be, bg, eu, is, pl, bs-Latn, fa, da, de, ru, fr, tl, fi, fy, km, ka, gu, ht, ko, ha, kk, nl, gl, ca, cs, ky, kn, tlh, hr, otq, co, ku, la, lo, lv, lt, ro, lb, mg, mt, mr, ms, ml, mi, mk, mn, bn, my, mww, hmn, xh, zu, ne, no, pa, ps, pt, ny, ja, sv, sr-Latn, sr-Cyrl, st, sm, si, eo, sk, sl, sw, gd, so, ceb, te, ta, th, tg, tr, cy, zh-lzh, ur, uk, uz, haw, es, he, el, sd, hu, sn, hy, ig, it, yi, hi, id, en, su, jw, yua, yo, vi, zh, zh-TW] |
 | **postAiTranslateRequest** | [**PostAiTranslateRequest**](PostAiTranslateRequest.md)|  | |
 
 ### Return type
@@ -133,6 +133,7 @@ No authorization required
 | **200** | 翻译成功！返回翻译结果和性能统计。 |  -  |
 | **400** | 请求参数错误。请检查必填参数和参数格式是否正确。 |  -  |
 | **401** | 认证失败。请检查API密钥是否有效。 |  -  |
+| **422** | 翻译内容被安全策略拒绝。请修改内容后重试。 |  -  |
 | **429** | 请求频率过高。请稍后重试。 |  -  |
 | **500** | 翻译服务内部错误。请稍后重试或联系技术支持。 |  -  |
 
@@ -243,7 +244,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **toLang** | **String**| 目标语言代码。请从[支持的语言列表](#enum-list)中选择一个语言代码。 | [enum: sq, ga, et, ar, am, az, be, bg, eu, is, pl, bs-Latn, fa, da, de, ru, fr, tl, fi, fy, km, ka, gu, ht, ko, ha, kk, nl, gl, ca, cs, ky, kn, tlh, hr, otq, co, ku, la, lo, lv, lt, ro, lb, mg, mt, mr, ms, ml, mi, mk, mn, bn, my, mww, hmn, xh, zu, ne, false, pa, ps, pt, ny, ja, sv, sr-Latn, sr-Cyrl, st, sm, si, eo, sk, sl, sw, gd, so, ceb, te, ta, th, tg, tr, cy, zh-lzh, ur, uk, uz, haw, es, he, el, sd, hu, sn, hy, ig, it, yi, hi, id, en, su, jw, yua, yo, vi, zh, zh-TW] |
+| **toLang** | **String**| 目标语言代码。请从[支持的语言列表](#enum-list)中选择一个语言代码。 | [enum: sq, ga, et, ar, am, az, be, bg, eu, is, pl, bs-Latn, fa, da, de, ru, fr, tl, fi, fy, km, ka, gu, ht, ko, ha, kk, nl, gl, ca, cs, ky, kn, tlh, hr, otq, co, ku, la, lo, lv, lt, ro, lb, mg, mt, mr, ms, ml, mi, mk, mn, bn, my, mww, hmn, xh, zu, ne, no, pa, ps, pt, ny, ja, sv, sr-Latn, sr-Cyrl, st, sm, si, eo, sk, sl, sw, gd, so, ceb, te, ta, th, tg, tr, cy, zh-lzh, ur, uk, uz, haw, es, he, el, sd, hu, sn, hy, ig, it, yi, hi, id, en, su, jw, yua, yo, vi, zh, zh-TW] |
 | **postTranslateTextRequest** | [**PostTranslateTextRequest**](PostTranslateTextRequest.md)|  | |
 
 ### Return type

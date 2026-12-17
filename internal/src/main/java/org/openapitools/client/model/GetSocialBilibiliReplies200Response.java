@@ -56,37 +56,37 @@ import org.openapitools.client.JSON;
 /**
  * GetSocialBilibiliReplies200Response
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-06-29T17:01:09.525839700+08:00[Asia/Hong_Kong]", comments = "Generator version: 7.17.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T19:41:11.771960566Z[Etc/UTC]", comments = "Generator version: 7.17.0")
 public class GetSocialBilibiliReplies200Response {
   public static final String SERIALIZED_NAME_CONFIG = "config";
   @SerializedName(SERIALIZED_NAME_CONFIG)
   @javax.annotation.Nullable
-  private Object config;
+  private Object config = null;
 
   public static final String SERIALIZED_NAME_CONTROL = "control";
   @SerializedName(SERIALIZED_NAME_CONTROL)
   @javax.annotation.Nullable
-  private Object control;
+  private Object control = null;
 
   public static final String SERIALIZED_NAME_CURSOR = "cursor";
   @SerializedName(SERIALIZED_NAME_CURSOR)
   @javax.annotation.Nullable
-  private Object cursor;
+  private Object cursor = null;
 
   public static final String SERIALIZED_NAME_FOLDER = "folder";
   @SerializedName(SERIALIZED_NAME_FOLDER)
   @javax.annotation.Nullable
-  private Object folder;
+  private Object folder = null;
 
   public static final String SERIALIZED_NAME_HOTS = "hots";
   @SerializedName(SERIALIZED_NAME_HOTS)
   @javax.annotation.Nullable
-  private List<Object> hots;
+  private List<Object> hots = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_NOTICE = "notice";
   @SerializedName(SERIALIZED_NAME_NOTICE)
   @javax.annotation.Nullable
-  private Object notice;
+  private Object notice = null;
 
   public static final String SERIALIZED_NAME_PAGE = "page";
   @SerializedName(SERIALIZED_NAME_PAGE)
@@ -101,12 +101,12 @@ public class GetSocialBilibiliReplies200Response {
   public static final String SERIALIZED_NAME_TOP = "top";
   @SerializedName(SERIALIZED_NAME_TOP)
   @javax.annotation.Nullable
-  private Object top;
+  private Object top = null;
 
   public static final String SERIALIZED_NAME_UPPER = "upper";
   @SerializedName(SERIALIZED_NAME_UPPER)
   @javax.annotation.Nullable
-  private Object upper;
+  private Object upper = null;
 
   public static final String SERIALIZED_NAME_VOTE = "vote";
   @SerializedName(SERIALIZED_NAME_VOTE)

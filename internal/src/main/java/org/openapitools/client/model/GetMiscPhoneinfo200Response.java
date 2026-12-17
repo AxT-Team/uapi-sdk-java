@@ -50,8 +50,13 @@ import org.openapitools.client.JSON;
 /**
  * GetMiscPhoneinfo200Response
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-06-29T17:01:09.525839700+08:00[Asia/Hong_Kong]", comments = "Generator version: 7.17.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-17T19:41:11.771960566Z[Etc/UTC]", comments = "Generator version: 7.17.0")
 public class GetMiscPhoneinfo200Response {
+  public static final String SERIALIZED_NAME_AREA_CODE = "area_code";
+  @SerializedName(SERIALIZED_NAME_AREA_CODE)
+  @javax.annotation.Nullable
+  private String areaCode;
+
   public static final String SERIALIZED_NAME_CITY = "city";
   @SerializedName(SERIALIZED_NAME_CITY)
   @javax.annotation.Nullable
@@ -69,6 +74,25 @@ public class GetMiscPhoneinfo200Response {
 
   public GetMiscPhoneinfo200Response() {
   }
+
+  public GetMiscPhoneinfo200Response areaCode(@javax.annotation.Nullable String areaCode) {
+    this.areaCode = areaCode;
+    return this;
+  }
+
+  /**
+   * 归属城市的固定电话区号，带前导 0 的字符串（如 &#x60;010&#x60;、&#x60;0755&#x60;）。直辖市统一返回北京 &#x60;010&#x60;、上海 &#x60;021&#x60;、天津 &#x60;022&#x60;、重庆 &#x60;023&#x60;；港澳台、特殊号段或无法识别城市时返回空字符串。
+   * @return areaCode
+   */
+  @javax.annotation.Nullable
+  public String getAreaCode() {
+    return areaCode;
+  }
+
+  public void setAreaCode(@javax.annotation.Nullable String areaCode) {
+    this.areaCode = areaCode;
+  }
+
 
   public GetMiscPhoneinfo200Response city(@javax.annotation.Nullable String city) {
     this.city = city;
@@ -137,20 +161,22 @@ public class GetMiscPhoneinfo200Response {
       return false;
     }
     GetMiscPhoneinfo200Response getMiscPhoneinfo200Response = (GetMiscPhoneinfo200Response) o;
-    return Objects.equals(this.city, getMiscPhoneinfo200Response.city) &&
+    return Objects.equals(this.areaCode, getMiscPhoneinfo200Response.areaCode) &&
+        Objects.equals(this.city, getMiscPhoneinfo200Response.city) &&
         Objects.equals(this.province, getMiscPhoneinfo200Response.province) &&
         Objects.equals(this.sp, getMiscPhoneinfo200Response.sp);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(city, province, sp);
+    return Objects.hash(areaCode, city, province, sp);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class GetMiscPhoneinfo200Response {\n");
+    sb.append("    areaCode: ").append(toIndentedString(areaCode)).append("\n");
     sb.append("    city: ").append(toIndentedString(city)).append("\n");
     sb.append("    province: ").append(toIndentedString(province)).append("\n");
     sb.append("    sp: ").append(toIndentedString(sp)).append("\n");
@@ -175,7 +201,7 @@ public class GetMiscPhoneinfo200Response {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("city", "province", "sp"));
+    openapiFields = new HashSet<String>(Arrays.asList("area_code", "city", "province", "sp"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -202,6 +228,9 @@ public class GetMiscPhoneinfo200Response {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("area_code") != null && !jsonObj.get("area_code").isJsonNull()) && !jsonObj.get("area_code").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `area_code` to be a primitive type in the JSON string but got `%s`", jsonObj.get("area_code").toString()));
+      }
       if ((jsonObj.get("city") != null && !jsonObj.get("city").isJsonNull()) && !jsonObj.get("city").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(Locale.ROOT, "Expected the field `city` to be a primitive type in the JSON string but got `%s`", jsonObj.get("city").toString()));
       }

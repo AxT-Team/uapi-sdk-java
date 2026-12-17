@@ -31,6 +31,7 @@ import org.openapitools.client.model.GetAiTranslateLanguages200Response;
 import org.openapitools.client.model.PostAiTranslate200Response;
 import org.openapitools.client.model.PostAiTranslate400Response;
 import org.openapitools.client.model.PostAiTranslate401Response;
+import org.openapitools.client.model.PostAiTranslate422Response;
 import org.openapitools.client.model.PostAiTranslate429Response;
 import org.openapitools.client.model.PostAiTranslate500Response;
 import org.openapitools.client.model.PostAiTranslateRequest;
@@ -224,6 +225,7 @@ public class TranslateApi {
         <tr><td> 200 </td><td> 翻译成功！返回翻译结果和性能统计。 </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> 请求参数错误。请检查必填参数和参数格式是否正确。 </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> 认证失败。请检查API密钥是否有效。 </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> 翻译内容被安全策略拒绝。请修改内容后重试。 </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> 请求频率过高。请稍后重试。 </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> 翻译服务内部错误。请稍后重试或联系技术支持。 </td><td>  -  </td></tr>
      </table>
@@ -309,6 +311,7 @@ public class TranslateApi {
         <tr><td> 200 </td><td> 翻译成功！返回翻译结果和性能统计。 </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> 请求参数错误。请检查必填参数和参数格式是否正确。 </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> 认证失败。请检查API密钥是否有效。 </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> 翻译内容被安全策略拒绝。请修改内容后重试。 </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> 请求频率过高。请稍后重试。 </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> 翻译服务内部错误。请稍后重试或联系技术支持。 </td><td>  -  </td></tr>
      </table>
@@ -334,6 +337,7 @@ public class TranslateApi {
         <tr><td> 200 </td><td> 翻译成功！返回翻译结果和性能统计。 </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> 请求参数错误。请检查必填参数和参数格式是否正确。 </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> 认证失败。请检查API密钥是否有效。 </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> 翻译内容被安全策略拒绝。请修改内容后重试。 </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> 请求频率过高。请稍后重试。 </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> 翻译服务内部错误。请稍后重试或联系技术支持。 </td><td>  -  </td></tr>
      </table>
@@ -361,6 +365,7 @@ public class TranslateApi {
         <tr><td> 200 </td><td> 翻译成功！返回翻译结果和性能统计。 </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> 请求参数错误。请检查必填参数和参数格式是否正确。 </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> 认证失败。请检查API密钥是否有效。 </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> 翻译内容被安全策略拒绝。请修改内容后重试。 </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> 请求频率过高。请稍后重试。 </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> 翻译服务内部错误。请稍后重试或联系技术支持。 </td><td>  -  </td></tr>
      </table>

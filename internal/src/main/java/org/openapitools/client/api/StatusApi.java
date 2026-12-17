@@ -27,6 +27,8 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import org.openapitools.client.model.GetStatusInfo200Response;
+import org.openapitools.client.model.GetStatusOverview200Response;
 import org.openapitools.client.model.GetStatusRatelimit200Response;
 import org.openapitools.client.model.GetStatusRatelimit401Response;
 import org.openapitools.client.model.GetStatusUsage200Response;
@@ -75,6 +77,264 @@ public class StatusApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    /**
+     * Build call for getStatusInfo
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 成功返回应用信息 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/get-status-info">获取应用版本信息 Documentation</a>
+     */
+    public okhttp3.Call getStatusInfoCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/status/info";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getStatusInfoValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        return getStatusInfoCall(_callback);
+
+    }
+
+    /**
+     * 获取应用版本信息
+     * 获取 UAPI 后端服务的版本号、Go 版本及运行平台等公开基本信息。
+     * @return GetStatusInfo200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 成功返回应用信息 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/get-status-info">获取应用版本信息 Documentation</a>
+     */
+    public GetStatusInfo200Response getStatusInfo() throws ApiException {
+        ApiResponse<GetStatusInfo200Response> localVarResp = getStatusInfoWithHttpInfo();
+        return localVarResp.getData();
+    }
+
+    /**
+     * 获取应用版本信息
+     * 获取 UAPI 后端服务的版本号、Go 版本及运行平台等公开基本信息。
+     * @return ApiResponse&lt;GetStatusInfo200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 成功返回应用信息 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/get-status-info">获取应用版本信息 Documentation</a>
+     */
+    public ApiResponse<GetStatusInfo200Response> getStatusInfoWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = getStatusInfoValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<GetStatusInfo200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 获取应用版本信息 (asynchronously)
+     * 获取 UAPI 后端服务的版本号、Go 版本及运行平台等公开基本信息。
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 成功返回应用信息 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/get-status-info">获取应用版本信息 Documentation</a>
+     */
+    public okhttp3.Call getStatusInfoAsync(final ApiCallback<GetStatusInfo200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getStatusInfoValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<GetStatusInfo200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getStatusOverview
+     * @param days 历史天数（1-90，默认 90）。 (optional, default to 90)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 成功返回公开状态概览 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/get-status-overview">获取公开状态概览 Documentation</a>
+     */
+    public okhttp3.Call getStatusOverviewCall(@javax.annotation.Nullable Integer days, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/status/overview";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (days != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("days", days));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getStatusOverviewValidateBeforeCall(@javax.annotation.Nullable Integer days, final ApiCallback _callback) throws ApiException {
+        return getStatusOverviewCall(days, _callback);
+
+    }
+
+    /**
+     * 获取公开状态概览
+     * 获取系统整体健康状态、服务状态、接口分类与可用性历史。
+     * @param days 历史天数（1-90，默认 90）。 (optional, default to 90)
+     * @return GetStatusOverview200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 成功返回公开状态概览 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/get-status-overview">获取公开状态概览 Documentation</a>
+     */
+    public GetStatusOverview200Response getStatusOverview(@javax.annotation.Nullable Integer days) throws ApiException {
+        ApiResponse<GetStatusOverview200Response> localVarResp = getStatusOverviewWithHttpInfo(days);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 获取公开状态概览
+     * 获取系统整体健康状态、服务状态、接口分类与可用性历史。
+     * @param days 历史天数（1-90，默认 90）。 (optional, default to 90)
+     * @return ApiResponse&lt;GetStatusOverview200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 成功返回公开状态概览 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/get-status-overview">获取公开状态概览 Documentation</a>
+     */
+    public ApiResponse<GetStatusOverview200Response> getStatusOverviewWithHttpInfo(@javax.annotation.Nullable Integer days) throws ApiException {
+        okhttp3.Call localVarCall = getStatusOverviewValidateBeforeCall(days, null);
+        Type localVarReturnType = new TypeToken<GetStatusOverview200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 获取公开状态概览 (asynchronously)
+     * 获取系统整体健康状态、服务状态、接口分类与可用性历史。
+     * @param days 历史天数（1-90，默认 90）。 (optional, default to 90)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 成功返回公开状态概览 </td><td>  -  </td></tr>
+     </table>
+     * Interactive API reference
+     * @see <a href="https://uapis.cn/docs/api-reference/get-status-overview">获取公开状态概览 Documentation</a>
+     */
+    public okhttp3.Call getStatusOverviewAsync(@javax.annotation.Nullable Integer days, final ApiCallback<GetStatusOverview200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getStatusOverviewValidateBeforeCall(days, _callback);
+        Type localVarReturnType = new TypeToken<GetStatusOverview200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
     /**
      * Build call for getStatusRatelimit
      * @param authorization Bearer类型的API密钥认证头。例如：&#x60;Bearer sk-xxx&#x60; (required)
@@ -136,7 +396,7 @@ public class StatusApi {
         }
 
 
-        String[] localVarAuthNames = new String[] {  };
+        String[] localVarAuthNames = new String[] { "BearerAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
@@ -153,7 +413,7 @@ public class StatusApi {
 
     /**
      * 限流状态
-     * 想了解当前服务的运行状态吗？这个接口可以返回关键监控指标。  ## 功能概述 此接口用于查看当前服务状态，包括并发请求数、当前限制值、系统负载等信息，适合管理员排查运行情况。  &gt; [!IMPORTANT] &gt; 此接口为管理接口，需要提供有效的管理员级别API密钥才能访问。  ### 认证方式 请在请求头中添加 &#x60;Authorization: Bearer &lt;你的API密钥&gt;&#x60;。
+     * 想了解当前服务的运行状态吗？这个接口可以返回关键监控指标。  ## 功能概述 此接口用于查看当前服务状态，包括并发请求数、当前限制值、系统负载等信息，适合管理员排查运行情况。  &gt; [!IMPORTANT] &gt; 此接口为管理接口，需要提供有效的管理员级别API密钥才能访问。  ### 认证方式 请在请求头中添加 &#x60;Authorization: Bearer &lt;你的API密钥&gt;&#x60;。  &gt; 注意：该接口在 &#x60;uapipro&#x60; 中属于 &#x60;ManagementStatus&#x60; 权限，仅限管理密钥（&#x60;Authorization: Bearer &lt;management_key&gt;&#x60;）调用，普通用户 API Key 无法访问。
      * @param authorization Bearer类型的API密钥认证头。例如：&#x60;Bearer sk-xxx&#x60; (required)
      * @return GetStatusRatelimit200Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -174,7 +434,7 @@ public class StatusApi {
 
     /**
      * 限流状态
-     * 想了解当前服务的运行状态吗？这个接口可以返回关键监控指标。  ## 功能概述 此接口用于查看当前服务状态，包括并发请求数、当前限制值、系统负载等信息，适合管理员排查运行情况。  &gt; [!IMPORTANT] &gt; 此接口为管理接口，需要提供有效的管理员级别API密钥才能访问。  ### 认证方式 请在请求头中添加 &#x60;Authorization: Bearer &lt;你的API密钥&gt;&#x60;。
+     * 想了解当前服务的运行状态吗？这个接口可以返回关键监控指标。  ## 功能概述 此接口用于查看当前服务状态，包括并发请求数、当前限制值、系统负载等信息，适合管理员排查运行情况。  &gt; [!IMPORTANT] &gt; 此接口为管理接口，需要提供有效的管理员级别API密钥才能访问。  ### 认证方式 请在请求头中添加 &#x60;Authorization: Bearer &lt;你的API密钥&gt;&#x60;。  &gt; 注意：该接口在 &#x60;uapipro&#x60; 中属于 &#x60;ManagementStatus&#x60; 权限，仅限管理密钥（&#x60;Authorization: Bearer &lt;management_key&gt;&#x60;）调用，普通用户 API Key 无法访问。
      * @param authorization Bearer类型的API密钥认证头。例如：&#x60;Bearer sk-xxx&#x60; (required)
      * @return ApiResponse&lt;GetStatusRatelimit200Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -196,7 +456,7 @@ public class StatusApi {
 
     /**
      * 限流状态 (asynchronously)
-     * 想了解当前服务的运行状态吗？这个接口可以返回关键监控指标。  ## 功能概述 此接口用于查看当前服务状态，包括并发请求数、当前限制值、系统负载等信息，适合管理员排查运行情况。  &gt; [!IMPORTANT] &gt; 此接口为管理接口，需要提供有效的管理员级别API密钥才能访问。  ### 认证方式 请在请求头中添加 &#x60;Authorization: Bearer &lt;你的API密钥&gt;&#x60;。
+     * 想了解当前服务的运行状态吗？这个接口可以返回关键监控指标。  ## 功能概述 此接口用于查看当前服务状态，包括并发请求数、当前限制值、系统负载等信息，适合管理员排查运行情况。  &gt; [!IMPORTANT] &gt; 此接口为管理接口，需要提供有效的管理员级别API密钥才能访问。  ### 认证方式 请在请求头中添加 &#x60;Authorization: Bearer &lt;你的API密钥&gt;&#x60;。  &gt; 注意：该接口在 &#x60;uapipro&#x60; 中属于 &#x60;ManagementStatus&#x60; 权限，仅限管理密钥（&#x60;Authorization: Bearer &lt;management_key&gt;&#x60;）调用，普通用户 API Key 无法访问。
      * @param authorization Bearer类型的API密钥认证头。例如：&#x60;Bearer sk-xxx&#x60; (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

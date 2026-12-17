@@ -24,10 +24,10 @@
 |**privilegeIcons** | [**GetSocialQqUserinfo200ResponsePrivilegeIcons**](GetSocialQqUserinfo200ResponsePrivilegeIcons.md) |  |  [optional] |
 |**qid** | **String** | QQ个性域名 |  [optional] |
 |**qq** | **String** | QQ号 |  [optional] |
-|**qqLevel** | **Integer** | QQ等级。用户隐藏时返回 null |  [optional] |
-|**regTime** | **String** | 注册时间（ISO 8601格式） |  [optional] |
+|**qqLevel** | **Object** | QQ等级。用户隐藏时返回 null |  [optional] |
+|**regTime** | **String** | QQ 注册时间（ISO 8601 格式） |  [optional] |
 |**sex** | **String** | 性别 |  [optional] |
-|**videoVipLevel** | **Integer** | 腾讯影视会员等级（可选） |  [optional] |
+|**videoVipLevel** | **Integer** | 腾讯影视会员等级（可选）。不需要额外传参；当上游未返回或等级为 0 时，该字段会省略 |  [optional] |
 |**vipLevel** | **Integer** | VIP等级 |  [optional] |
 |**vipStatus** | **Integer** | 会员开通状态 |  [optional] |
 |**vipType** | **Integer** | 会员类型 |  [optional] |
